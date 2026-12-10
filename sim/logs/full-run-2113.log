@@ -1,0 +1,73 @@
+54 designs from the previous results.json join the final check
+mode default: {'N': 120, 'bench_budget': 36000, 'bench_seeds': 4, 'main_runs': 8, 'main_budget': 40000, 'n_screen': 8000, 'polish_k': 8, 'polish_budget': 2400, 'polish_N': 360, 'log_rate': 0.2}
+benchmark: {
+ "baseline": {
+  "evals_requested": 36000,
+  "evals_actual": [
+   36000,
+   36000,
+   36000,
+   36000
+  ],
+  "runs": 4,
+  "best": [
+   4.9766,
+   3.3967,
+   0.5334,
+   0.4576
+  ],
+  "median": 1.965,
+  "feasible_runs": 4,
+  "first_feasible_eval": [
+   9182,
+   13214,
+   6000,
+   8222
+  ],
+  "seconds": [
+   131.0,
+   135.3,
+   130.0,
+   133.7
+  ],
+  "evals_per_s": 272.0
+ },
+ "de": {
+  "evals_requested": 36000,
+  "evals_actual": [
+   36000,
+   36000,
+   36000,
+   36000
+  ],
+  "runs": 4,
+  "best": [
+   0.138,
+   0.1347,
+   0.3924,
+   0.1411
+  ],
+  "median": 0.1396,
+  "feasible_runs": 4,
+  "first_feasible_eval": [
+   9566,
+   8606,
+   6000,
+   8222
+  ],
+  "seconds": [
+   135.9,
+   142.0,
+   147.5,
+   146.8
+  ],
+  "evals_per_s": 252.0
+ }
+}
+main runs best: [0.1427, 0.1467, 0.1256, 0.1733, 0.417, 1.4249, 0.1312, 0.5934]
+polish: [{'search_score': 0.1256, 'before': 0.1256, 'after': 0.1136, 'evals': 2401}, {'search_score': 0.1312, 'before': 0.1312, 'after': 0.1296, 'evals': 2401}, {'search_score': 0.1427, 'before': 0.1427, 'after': 0.1401, 'evals': 2401}, {'search_score': 0.1733, 'before': 0.1733, 'after': 0.1576, 'evals': 2401}, {'search_score': 0.2077, 'before': 0.1906, 'after': 0.1814, 'evals': 2401}, {'search_score': 0.2531, 'before': 0.2531, 'after': 0.1635, 'evals': 2401}, {'search_score': 0.2778, 'before': 0.2356, 'after': 0.1701, 'evals': 2401}, {'search_score': 0.3155, 'before': 0.3155, 'after': 0.2311, 'evals': 2401}]
+720-frame check: 100 of 130 candidates pass
+8 designs written to results.json / presets.js; 608000 evaluations, 177535 logged rows, 399.7 s
+opt 1: stride in band 61, lift 33, touchdown 5.0, duty 0.20, reach 141 (score 0.11) {"Emax": 6.5, "E": 6.5, "p2x": 0.0, "p2z": 25.0, "B26": 10.300382, "F47": 10.300382, "B68": 50.316364, "bendB": 105.916058, "D": 24.251393, "F79": 59.387638, "bendF": 175.178677, "G": 34.37173, "Gfoot": 89.788528, "bendG": 0.0}
+opt 2: stride in band 60, lift 32, touchdown 5.0, duty 0.21, reach 138 (score 0.13) {"Emax": 6.5, "E": 6.5, "p2x": 0.0, "p2z": 25.0, "B26": 9.145133, "F47": 9.145133, "B68": 52.624601, "bendB": -100.026939, "D": 25.597974, "F79": 58.39441, "bendF": 174.932435, "G": 34.220407, "Gfoot": 89.979141, "bendG": 0.0}
+opt 3: stride in band 60, lift 37, touchdown 4.9, duty 0.20, reach 140 (score 0.13) {"Emax": 6.5, "E": 6.5, "p2x": 0.0, "p2z": 25.0, "B26": 8.610291, "F47": 8.610291, "B68": 54.985011, "bendB": 105.66856, "D": 25.521396, "F79": 59.465832, "bendF": -174.039827, "G": 31.243204, "Gfoot": 87.553105, "bendG": 0.0}

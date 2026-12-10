@@ -1,0 +1,98 @@
+## handedness (signed volume; sign flips for a mirror image)
+  SRC B_EndLegs (1539.3, [30.77, 30.64, 8.0, 6.82])
+  SRC B_EndLegs_Mirror (-1539.3, [30.77, 30.64, 8.0, 6.82])
+  SRC B_MidLegs (1208.8, [31.44, 31.09, 11.02, 5.79])
+  SRC B_MidLegs_Mirror (-1208.8, [31.44, 31.09, 11.02, 5.79])
+  SRC F_EndLegs (1575.4, [30.88, 28.71, 10.11, 9.36])
+  SRC F_EndLegs_Mirror (-1575.4, [30.88, 28.71, 10.11, 9.36])
+  SRC F_MidLegs (102.9, [28.94, 28.12, 7.92, 5.77])
+  SRC F_MidLegs_Mirror (-102.9, [28.94, 28.12, 7.92, 5.77])
+  SRC G_EndLegs (-127.8, [6.06, 20.08, 30.75])
+  SRC G_EndLegs_Mirror (127.8, [6.06, 20.08, 30.75])
+  SRC G_MidLegs (-14.5, [7.1, 19.96, 31.29])
+  SRC G_MidLegs_Mirror (14.5, [7.1, 19.96, 31.29])
+SLICEVOL D_EndLegs slices 858.5 (bad 0)  brep.Volume 858.5
+SLICEVOL F_MidLegs slices 1980.8 (bad 0)  brep.Volume 2010.6
+SLICEVOL G_MidLegs slices 1424.2 (bad 0)  brep.Volume 1487.1
+SLICEVOL G_EndLegs slices 1460.1 (bad 0)  brep.Volume 1492.5
+SLICEVOL B_EndLegs slices 2079.9 (bad 0)  brep.Volume 2068.6
+  ASM Leg1_B_B 1539.3 -> matches original
+  ASM Leg1_B_F 1575.4 -> matches original
+  ASM Leg1_B_G -127.8 -> matches original
+  ASM Leg1_A_B -1539.3 -> matches MIRROR
+  ASM Leg1_A_F -1575.4 -> matches MIRROR
+  ASM Leg1_A_G 127.8 -> matches MIRROR
+  ASM Leg2_B_B 1208.8 -> matches original
+  ASM Leg2_B_F 102.9 -> matches original
+  ASM Leg2_B_G -14.5 -> matches original
+  ASM Leg2_A_B -1208.8 -> matches MIRROR
+  ASM Leg2_A_F -102.9 -> matches MIRROR
+  ASM Leg2_A_G 14.5 -> matches MIRROR
+  ASM Leg3_B_B -1208.8 -> matches MIRROR
+  ASM Leg3_B_F -102.9 -> matches MIRROR
+  ASM Leg3_B_G 14.5 -> matches MIRROR
+  ASM Leg3_A_B 1208.8 -> matches original
+  ASM Leg3_A_F 102.9 -> matches original
+  ASM Leg3_A_G -14.5 -> matches original
+  ASM Leg4_B_B -1539.3 -> matches MIRROR
+  ASM Leg4_B_F -1575.4 -> matches MIRROR
+  ASM Leg4_B_G 127.8 -> matches MIRROR
+  ASM Leg4_A_B 1539.3 -> matches original
+  ASM Leg4_A_F 1575.4 -> matches original
+  ASM Leg4_A_G -127.8 -> matches original
+## bowl: material spans along x at slot/lid-recess corner (B-side slot y 31.6..42.4)
+  y=33.0 z=0.3 solid x-spans []
+  y=33.0 z=0.8 solid x-spans [(-5.5, -5.0)]
+  y=33.0 z=1.4 solid x-spans [(-5.5, -4.4)]
+  y=33.0 z=1.9 solid x-spans [(-5.5, -4.3)]
+  y=33.0 z=2.5 solid x-spans [(-6.3, -4.3)]
+  y=37.0 z=0.3 solid x-spans []
+  y=37.0 z=0.8 solid x-spans [(-5.5, -5.0)]
+  y=37.0 z=1.4 solid x-spans [(-5.5, -4.4)]
+  y=37.0 z=1.9 solid x-spans [(-5.5, -4.3)]
+  y=37.0 z=2.5 solid x-spans [(-6.3, -4.3)]
+  y=41.0 z=0.3 solid x-spans []
+  y=41.0 z=0.8 solid x-spans [(-5.5, -5.0)]
+  y=41.0 z=1.4 solid x-spans [(-5.5, -4.4)]
+  y=41.0 z=1.9 solid x-spans [(-5.5, -4.3)]
+  y=41.0 z=2.5 solid x-spans [(-6.3, -4.3)]
+  y=42.2 z=0.3 solid x-spans []
+  y=42.2 z=0.8 solid x-spans [(-5.5, -5.0), (-0.79, -0.47)]
+  y=42.2 z=1.4 solid x-spans [(-5.5, -4.4), (-2.58, -0.41)]
+  y=42.2 z=1.9 solid x-spans [(-5.5, -3.6), (-2.87, -0.41)]
+  y=42.2 z=2.5 solid x-spans [(-6.3, -3.6), (-2.87, -0.41)]
+  y=43.2 z=0.3 solid x-spans [(-2.11, -0.9)]
+  y=43.2 z=0.8 solid x-spans [(-5.5, -5.0), (-3.59, -0.47)]
+  y=43.2 z=1.4 solid x-spans [(-5.5, -0.3)]
+  y=43.2 z=1.9 solid x-spans [(-5.5, -0.3)]
+  y=43.2 z=2.5 solid x-spans [(-6.3, -0.3)]
+  y=45.0 z=0.3 solid x-spans [(-5.5, -0.9)]
+  y=45.0 z=0.8 solid x-spans [(-5.5, -0.47)]
+  y=45.0 z=1.4 solid x-spans [(-5.5, -0.3)]
+  y=45.0 z=1.9 solid x-spans [(-5.5, -0.3)]
+  y=45.0 z=2.5 solid x-spans [(-6.3, -0.3)]
+  y=20.0 z=0.3 solid x-spans []
+  y=20.0 z=0.8 solid x-spans []
+  y=20.0 z=1.4 solid x-spans []
+  y=20.0 z=1.9 solid x-spans []
+  y=20.0 z=2.5 solid x-spans []
+## bowl: material spans along y at bottom rim, x=-40
+  z=0.3 y-spans [(-9.15, -8.55)]
+  z=1.0 y-spans [(-9.66, -8.55)]
+  z=1.9 y-spans [(-9.75, -8.55)]
+  z=2.5 y-spans [(-9.75, -7.75)]
+  z=10.0 y-spans [(-9.75, -7.75)]
+## body: tab screw line into the wall (x=21.125 z=27), y 45.5 -> 30
+  solid y-spans [(23.0, 45.5)]
+## body: front/rear face openings: is material present along x at y=22.75+5, z=38-32.5 (old box channel position)
+  y=27.75 z=5.50 solid x-spans [(0.0, 92.25)]
+  y=27.00 z=6.50 solid x-spans [(0.0, 6.63), (10.63, 31.63), (35.63, 56.63), (60.63, 81.63), (85.63, 92.25)]
+  y=26.00 z=4.00 solid x-spans [(0.0, 6.63), (10.63, 31.63), (35.63, 56.63), (60.63, 81.63), (85.63, 92.25)]
+## servo bar: wall under insert pocket at x=7.375, column z
+  y=53.5 z-spans [(35.7, 36.75), (40.25, 42.5)]
+  y=55.0 z-spans [(35.7, 36.75), (40.25, 42.5)]
+  y=56.3 z-spans [(35.83, 36.75), (40.25, 42.37)]
+CableChannel props [('AttachmentOffset', 'Placement [Pos=(0,0,0), Yaw-Pitch-Roll=(0,0,0)]'), ('Height', '5.0 mm'), ('Length', '92.25 mm'), ('MapMode', 'Deactivated'), ('Placement', 'Placement [Pos=(81.625,30.5,2.75), Yaw-Pitch-Roll=(0,0,0)]'), ('Refine', 'True'), ('Suppressed', 'True'), ('Width', '4.0 mm')] state ['Up-to-date']
+body feature order ['Block', 'FlangePocket1', 'ServoCavity1', 'ScrewHoleFront1', 'ScrewHoleBack1', 'CableExit1', 'FlangePocket2', 'ServoCavity2', 'ScrewHoleFront2', 'ScrewHoleBack2', 'CableExit2', 'FlangePocket3', 'ServoCavity3', 'ScrewHoleFront3', 'ScrewHoleBack3', 'CableExit3', 'FlangePocket4', 'ServoCavity4', 'ScrewHoleFront4', 'ScrewHoleBack4', 'CableExit4', 'CableChannel', 'ScrewTeardropFront1', 'ScrewTeardropBack1', 'ScrewTeardropFront2', 'ScrewTeardropBack2', 'ScrewTeardropFront3', 'ScrewTeardropBack3', 'ScrewTeardropFront4', 'ScrewTeardropBack4', 'ChannelArch', 'ChannelArchPoint', 'RailSketch', 'Rail', 'RailTopBevel', 'RailBottomBevel', 'RailCornerBevel']
+tip RailCornerBevel
+DONE

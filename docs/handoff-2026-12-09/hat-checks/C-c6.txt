@@ -1,0 +1,69 @@
+source /home/null/Projects/spider-bot/cad/spoide_assembly.FCStd  sha256 7644698d1750eb4c  (copy /tmp/hat/c/copies/spoide_assembly.FCStd, never saved)
+C6 bars and body. Base faces {'Plane': 68, 'Cylinder': 3} (analytic: exact distances allowed)
+PASS  base to ServoBar_A (exact)                                     measured 0.2500 (overlap 0.000000) base (62.800, 0.250, 38.000) bar (62.800, -0.000, 38.000)   limit 0.25 ± 0.01
+PASS  base to ServoBar_B (exact)                                     measured 0.2500 (overlap 0.000000) base (62.800, 45.250, 38.000) bar (62.800, 45.500, 38.000)   limit 0.25 ± 0.01
+PASS  base ∩ HalfA_placed                                            measured 0.000000 mm3   limit 0
+PASS  base ∩ HalfB                                                   measured 0.000000 mm3   limit 0
+INFO  base sits on z 38: base underside area / contact area with the halves' tops 1296.976 / 1296.545 mm2 (100.0 %)
+INFO  base lowest z                                                  38.000000
+INFO  Dome (being dropped, excluded) ∩ base                          1604.254 mm3 in 1 pieces
+PASS  base and shell ∩ the eight servos and the abdomen parts (all 22 pairs) measured max 0.000000 mm3   limit 0
+INFO  base to ServoA1 (exact)                                        48.1150  base (62.80, 0.25, 38.00)  other (14.75, 0.25, 35.50)
+INFO  base to ServoA2 (exact)                                        23.1852  base (62.80, 0.25, 38.00)  other (39.75, 0.25, 35.50)
+INFO  base to ServoA3 (exact)                                        2.5000  base (62.80, 0.25, 38.00)  other (62.80, 0.25, 35.50)
+INFO  base to ServoA4 (exact)                                        2.5000  base (77.50, 2.50, 38.00)  other (77.50, 2.50, 35.50)
+INFO  base to ServoB1 (exact)                                        48.1150  base (62.80, 45.25, 38.00)  other (14.75, 45.25, 35.50)
+INFO  base to ServoB2 (exact)                                        23.1852  base (62.80, 45.25, 38.00)  other (39.75, 45.25, 35.50)
+INFO  base to ServoB3 (exact)                                        2.5000  base (62.80, 45.25, 38.00)  other (62.80, 45.25, 35.50)
+INFO  base to ServoB4 (exact)                                        2.5000  base (77.50, 43.00, 38.00)  other (77.50, 43.00, 35.50)
+INFO  base to Abdomen_Bowl (exact)                                   63.3072  base (62.80, 0.25, 38.00)  other (-0.32, 0.25, 33.13)
+INFO  base to Abdomen_Lid (exact)                                    76.7109  base (62.80, 0.25, 38.00)  other (-6.45, 0.25, 5.00)
+INFO  base to Abdomen_Hourglass (exact)                              80.9929  base (62.80, 32.98, 38.00)  other (-18.19, 32.98, 37.74)
+point clouds for the shell distances (no distToShape against the brim): hat at 0.3 spacing; each body part
+cropped to the hat's box grown by 15 mm and sampled at 0.3 there; parts with nothing in that box sampled whole at 1.5
+  ServoBar_A         cropped: 2292271 points
+  ServoBar_B         cropped: 2292317 points
+  HalfA_placed       cropped: 354174 points
+  HalfB              cropped: 354052 points
+  ServoA1            nothing within 15 mm of the hat box: whole part at 1.5 spacing, 21005 points
+  ServoA2            cropped: 29300 points
+  ServoA3            cropped: 80606 points
+  ServoA4            cropped: 80606 points
+  ServoB1            nothing within 15 mm of the hat box: whole part at 1.5 spacing, 21005 points
+  ServoB2            cropped: 29300 points
+  ServoB3            cropped: 80606 points
+  ServoB4            cropped: 80606 points
+  Abdomen_Bowl       nothing within 15 mm of the hat box: whole part at 1.5 spacing, 299685 points
+  Abdomen_Lid        nothing within 15 mm of the hat box: whole part at 1.5 spacing, 49300 points
+  Abdomen_Hourglass  nothing within 15 mm of the hat box: whole part at 1.5 spacing, 3436 points
+PASS  shell to ServoBar_A (points)                                   measured 12.1579  shell (59.45, 3.52, 53.80)  other (59.45, -0.74, 42.41)  [568583 x 2292271 points]   limit >= 9
+PASS  shell to ServoBar_B (points)                                   measured 12.1579  shell (71.11, 41.98, 53.79)  other (71.11, 46.24, 42.41)  [568583 x 2292317 points]   limit >= 9
+PASS  shell to HalfA_placed (points)                                 measured 14.0000  shell (92.25, 22.75, 52.00)  other (92.25, 22.75, 38.00)  [568583 x 354174 points]   limit >= 9
+PASS  shell to HalfB (points)                                        measured 14.0000  shell (92.25, 22.75, 52.00)  other (92.25, 22.75, 38.00)  [568583 x 354052 points]   limit >= 9
+INFO  shell to ServoA1 (points)                                      41.7941  shell (50.56, 21.34, 52.00)  other (14.75, 20.00, 30.50)  [568583 x 21005 points]
+INFO  shell to ServoA2 (points)                                      23.2507  shell (53.21, 11.45, 52.21)  other (39.75, 2.50, 35.50)  [568583 x 29300 points]
+INFO  shell to ServoA3 (points)                                      17.8711  shell (60.09, 6.40, 52.94)  other (60.08, 2.50, 35.50)  [568583 x 80606 points]
+INFO  shell to ServoA4 (points)                                      17.8711  shell (80.79, 6.40, 52.94)  other (80.79, 2.50, 35.50)  [568583 x 80606 points]
+INFO  shell to ServoB1 (points)                                      41.8044  shell (50.56, 23.79, 52.00)  other (14.75, 25.50, 30.50)  [568583 x 21005 points]
+INFO  shell to ServoB2 (points)                                      23.2435  shell (53.48, 34.58, 52.26)  other (39.75, 43.00, 35.50)  [568583 x 29300 points]
+INFO  shell to ServoB3 (points)                                      17.8711  shell (60.09, 39.10, 52.94)  other (60.08, 43.00, 35.50)  [568583 x 80606 points]
+INFO  shell to ServoB4 (points)                                      17.8711  shell (80.79, 39.10, 52.94)  other (80.79, 43.00, 35.50)  [568583 x 80606 points]
+INFO  shell to Abdomen_Bowl (points)                                 54.0166  shell (50.53, 23.05, 52.00)  other (-0.58, 23.12, 34.52)  [568583 x 299685 points]
+INFO  shell to Abdomen_Lid (points)                                  73.8610  shell (50.53, 23.05, 52.00)  other (-6.45, 22.75, 5.00)  [568583 x 49300 points]
+INFO  shell to Abdomen_Hourglass (points)                            70.1007  shell (50.53, 23.05, 52.00)  other (-18.34, 22.75, 38.93)  [568583 x 3436 points]
+INFO  base to ServoBar_A (points, cross-check of the exact value)    0.2500
+INFO  base to ServoBar_B (points, cross-check of the exact value)    0.2500
+INFO  base to HalfA_placed (points, cross-check of the exact value)  0.0000
+INFO  base to HalfB (points, cross-check of the exact value)         0.0000
+INFO  base to ServoA1 (points, cross-check of the exact value)       48.1150
+INFO  base to ServoA2 (points, cross-check of the exact value)       23.1852
+INFO  base to ServoA3 (points, cross-check of the exact value)       2.5000
+INFO  base to ServoA4 (points, cross-check of the exact value)       2.5000
+INFO  base to ServoB1 (points, cross-check of the exact value)       48.1150
+INFO  base to ServoB2 (points, cross-check of the exact value)       23.1852
+INFO  base to ServoB3 (points, cross-check of the exact value)       2.5000
+INFO  base to ServoB4 (points, cross-check of the exact value)       2.5000
+INFO  base to Abdomen_Bowl (points, cross-check of the exact value)  63.3086
+INFO  base to Abdomen_Lid (points, cross-check of the exact value)   76.7109
+INFO  base to Abdomen_Hourglass (points, cross-check of the exact value) 80.9929
+---- c6: 9 checks, 0 FAIL, 130.3 s

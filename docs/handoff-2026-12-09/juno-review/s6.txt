@@ -1,0 +1,329 @@
+raytest {4: (-5.0, 0.0, 0.0)} {4: (-5.0, 0.0, 0.0)} {6: (5.0, 0.0, 0.0)}
+STL abdomen3_bowl.stl bb=[-79.30 -9.75 -0.00|-0.30 55.25 39.12] {'facets': 5380, 'vol': 53575.82, 'area': 26046.5, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=89 mm2 overhang>45deg=3958 mm2 (15% of area) height=39.1
+   ORIENT down=+Z bed=34 mm2 overhang>45deg=4728 mm2 (18% of area) height=39.1
+   ORIENT down=-Y bed=1892 mm2 overhang>45deg=2542 mm2 (10% of area) height=65.0
+   ORIENT down=+Y bed=1888 mm2 overhang>45deg=2544 mm2 (10% of area) height=65.0
+   ORIENT down=-X bed=1197 mm2 overhang>45deg=1790 mm2 (7% of area) height=79.0
+   ORIENT down=+X bed=1105 mm2 overhang>45deg=2364 mm2 (9% of area) height=79.0
+   THICK samples 9554 nohit 0 thin<1.2 opposed 1 (0.01%) hist(0.4mm bins) [9553, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] t=7s
+     CL n=1 tmin=0.00 tmed=0.00 at x -5.2..-5.2 y 15.7..15.7 z 0.1..0.1
+STL abdomen3_hourglass.stl bb=[-18.00 -11.23 0.00|18.00 11.23 1.20] {'facets': 380, 'vol': 564.64, 'area': 1092.2, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=471 mm2 overhang>45deg=0 mm2 (0% of area) height=1.2
+   ORIENT down=+Z bed=471 mm2 overhang>45deg=0 mm2 (0% of area) height=1.2
+   ORIENT down=-Y bed=0 mm2 overhang>45deg=49 mm2 (4% of area) height=22.5
+   ORIENT down=+Y bed=0 mm2 overhang>45deg=49 mm2 (4% of area) height=22.5
+   ORIENT down=-X bed=25 mm2 overhang>45deg=2 mm2 (0% of area) height=36.0
+   ORIENT down=+X bed=25 mm2 overhang>45deg=2 mm2 (0% of area) height=36.0
+   THICK samples 1118 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [1118, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=0s
+STL abdomen3_lid.stl bb=[-77.95 -8.40 0.00|-5.65 53.90 5.00] {'facets': 92, 'vol': 9702.81, 'area': 10977.5, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=4474 mm2 overhang>45deg=0 mm2 (0% of area) height=5.0
+   ORIENT down=+Z bed=251 mm2 overhang>45deg=4223 mm2 (38% of area) height=5.0
+   ORIENT down=-Y bed=129 mm2 overhang>45deg=381 mm2 (3% of area) height=62.3
+   ORIENT down=+Y bed=129 mm2 overhang>45deg=381 mm2 (3% of area) height=62.3
+   ORIENT down=-X bed=109 mm2 overhang>45deg=321 mm2 (3% of area) height=72.3
+   ORIENT down=+X bed=109 mm2 overhang>45deg=321 mm2 (3% of area) height=72.3
+   THICK samples 9001 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [9001, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=0s
+STL body_halfA_rail.stl bb=[-3.80 -0.00 -0.00|92.25 22.75 38.00] {'facets': 1984, 'vol': 54597.69, 'area': 19270.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1637 mm2 overhang>45deg=997 mm2 (5% of area) height=38.0
+   ORIENT down=+Z bed=2099 mm2 overhang>45deg=1039 mm2 (5% of area) height=38.0
+   ORIENT down=-Y bed=1889 mm2 overhang>45deg=1788 mm2 (9% of area) height=22.8
+   ORIENT down=+Y bed=2853 mm2 overhang>45deg=540 mm2 (3% of area) height=22.8
+   ORIENT down=-X bed=228 mm2 overhang>45deg=2679 mm2 (14% of area) height=96.0
+   ORIENT down=+X bed=842 mm2 overhang>45deg=2062 mm2 (11% of area) height=96.0
+   THICK samples 9195 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [9195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=2s
+STL body_halfB_rail.stl bb=[-3.80 22.75 -0.00|92.25 45.50 38.00] {'facets': 1984, 'vol': 54597.65, 'area': 19270.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1637 mm2 overhang>45deg=997 mm2 (5% of area) height=38.0
+   ORIENT down=+Z bed=2099 mm2 overhang>45deg=1039 mm2 (5% of area) height=38.0
+   ORIENT down=-Y bed=2853 mm2 overhang>45deg=540 mm2 (3% of area) height=22.8
+   ORIENT down=+Y bed=1889 mm2 overhang>45deg=1788 mm2 (9% of area) height=22.8
+   ORIENT down=-X bed=228 mm2 overhang>45deg=2679 mm2 (14% of area) height=96.0
+   ORIENT down=+X bed=842 mm2 overhang>45deg=2062 mm2 (11% of area) height=96.0
+   THICK samples 9164 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [9164, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=2s
+STL leg_B_EndLegs.stl bb=[95.08 2.25 -20.09|144.50 24.85 29.50] {'facets': 31576, 'vol': 2076.55, 'area': 1856.6, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=200 mm2 (11% of area) height=49.6
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=188 mm2 (10% of area) height=49.6
+   ORIENT down=-Y bed=28 mm2 overhang>45deg=470 mm2 (25% of area) height=22.6
+   ORIENT down=+Y bed=30 mm2 overhang>45deg=469 mm2 (25% of area) height=22.6
+   ORIENT down=-X bed=0 mm2 overhang>45deg=203 mm2 (11% of area) height=49.4
+   ORIENT down=+X bed=1 mm2 overhang>45deg=188 mm2 (10% of area) height=49.4
+   THICK samples 3679 nohit 0 thin<1.2 opposed 1 (0.03%) hist(0.4mm bins) [3679, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=18s
+     CL n=1 tmin=0.01 tmed=0.01 at x 106.4..106.4 y 13.5..13.5 z 10.0..10.0
+STL leg_B_EndLegs_Mirror.stl bb=[163.43 2.25 -20.09|185.54 24.85 46.16] {'facets': 31576, 'vol': 2076.56, 'area': 1856.6, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=108 mm2 (6% of area) height=66.3
+   ORIENT down=+Z bed=1 mm2 overhang>45deg=122 mm2 (7% of area) height=66.3
+   ORIENT down=-Y bed=28 mm2 overhang>45deg=470 mm2 (25% of area) height=22.6
+   ORIENT down=+Y bed=30 mm2 overhang>45deg=469 mm2 (25% of area) height=22.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=268 mm2 (14% of area) height=22.1
+   ORIENT down=+X bed=1 mm2 overhang>45deg=280 mm2 (15% of area) height=22.1
+STL leg_B_MidLegs.stl bb=[114.91 2.25 117.07|144.50 44.85 169.50] {'facets': 32436, 'vol': 2104.11, 'area': 1882.6, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=215 mm2 (11% of area) height=52.4
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=215 mm2 (11% of area) height=52.4
+   ORIENT down=-Y bed=26 mm2 overhang>45deg=311 mm2 (17% of area) height=42.6
+   ORIENT down=+Y bed=25 mm2 overhang>45deg=309 mm2 (16% of area) height=42.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=298 mm2 (16% of area) height=29.6
+   ORIENT down=+X bed=1 mm2 overhang>45deg=293 mm2 (16% of area) height=29.6
+   THICK samples 3346 nohit 0 thin<1.2 opposed 1 (0.03%) hist(0.4mm bins) [3346, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=15s
+     CL n=1 tmin=0.00 tmed=0.00 at x 116.9..116.9 y 30.0..30.0 z 149.3..149.3
+STL leg_B_MidLegs_Mirror.stl bb=[165.91 2.25 117.07|194.34 44.85 170.22] {'facets': 32436, 'vol': 2103.62, 'area': 1882.6, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=214 mm2 (11% of area) height=53.2
+   ORIENT down=+Z bed=1 mm2 overhang>45deg=216 mm2 (11% of area) height=53.2
+   ORIENT down=-Y bed=26 mm2 overhang>45deg=311 mm2 (17% of area) height=42.6
+   ORIENT down=+Y bed=25 mm2 overhang>45deg=309 mm2 (16% of area) height=42.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=292 mm2 (15% of area) height=28.4
+   ORIENT down=+X bed=2 mm2 overhang>45deg=297 mm2 (16% of area) height=28.4
+STL leg_F_EndLegs.stl bb=[-41.39 3.25 24.15|9.33 24.85 70.15] {'facets': 27822, 'vol': 2107.3, 'area': 1884.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=215 mm2 (11% of area) height=46.0
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=197 mm2 (10% of area) height=46.0
+   ORIENT down=-Y bed=26 mm2 overhang>45deg=465 mm2 (25% of area) height=21.6
+   ORIENT down=+Y bed=31 mm2 overhang>45deg=462 mm2 (24% of area) height=21.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=199 mm2 (11% of area) height=50.7
+   ORIENT down=+X bed=1 mm2 overhang>45deg=185 mm2 (10% of area) height=50.7
+   THICK samples 3858 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [3858, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=16s
+STL leg_F_EndLegs_Mirror.stl bb=[28.61 3.25 24.15|57.87 24.85 86.74] {'facets': 27822, 'vol': 2107.14, 'area': 1884.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=124 mm2 (7% of area) height=62.6
+   ORIENT down=+Z bed=1 mm2 overhang>45deg=128 mm2 (7% of area) height=62.6
+   ORIENT down=-Y bed=26 mm2 overhang>45deg=465 mm2 (25% of area) height=21.6
+   ORIENT down=+Y bed=31 mm2 overhang>45deg=462 mm2 (24% of area) height=21.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=274 mm2 (15% of area) height=29.3
+   ORIENT down=+X bed=2 mm2 overhang>45deg=266 mm2 (14% of area) height=29.3
+STL leg_F_MidLegs.stl bb=[-17.99 3.25 161.02|5.85 44.85 208.14] {'facets': 28374, 'vol': 1978.46, 'area': 1855.5, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=198 mm2 (11% of area) height=47.1
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=207 mm2 (11% of area) height=47.1
+   ORIENT down=-Y bed=25 mm2 overhang>45deg=309 mm2 (17% of area) height=41.6
+   ORIENT down=+Y bed=27 mm2 overhang>45deg=319 mm2 (17% of area) height=41.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=325 mm2 (18% of area) height=23.8
+   ORIENT down=+X bed=0 mm2 overhang>45deg=354 mm2 (19% of area) height=23.8
+   THICK samples 3350 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [3350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=13s
+STL leg_F_MidLegs_Mirror.stl bb=[44.32 3.25 161.02|63.55 44.85 210.20] {'facets': 28372, 'vol': 1978.47, 'area': 1855.5, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=222 mm2 (12% of area) height=49.2
+   ORIENT down=+Z bed=1 mm2 overhang>45deg=240 mm2 (13% of area) height=49.2
+   ORIENT down=-Y bed=25 mm2 overhang>45deg=309 mm2 (17% of area) height=41.6
+   ORIENT down=+Y bed=27 mm2 overhang>45deg=319 mm2 (17% of area) height=41.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=308 mm2 (17% of area) height=19.2
+   ORIENT down=+X bed=1 mm2 overhang>45deg=310 mm2 (17% of area) height=19.2
+STL spoide_center_body.stl bb=[0.00 0.00 0.00|61.50 38.00 22.75] {'facets': 4836, 'vol': 27745.56, 'area': 15607.0, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=2091 mm2 overhang>45deg=302 mm2 (2% of area) height=22.8
+   ORIENT down=+Z bed=720 mm2 overhang>45deg=1673 mm2 (11% of area) height=22.8
+   ORIENT down=-Y bed=1399 mm2 overhang>45deg=1074 mm2 (7% of area) height=38.0
+   ORIENT down=+Y bed=1092 mm2 overhang>45deg=1381 mm2 (9% of area) height=38.0
+   ORIENT down=-X bed=844 mm2 overhang>45deg=2094 mm2 (13% of area) height=61.5
+   ORIENT down=+X bed=844 mm2 overhang>45deg=2094 mm2 (13% of area) height=61.5
+STL spoide_center_joined.stl bb=[0.00 0.00 -0.00|61.50 45.50 43.00] {'facets': 13676, 'vol': 61701.08, 'area': 27109.2, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=2183 mm2 overhang>45deg=2762 mm2 (10% of area) height=43.0
+   ORIENT down=+Z bed=22 mm2 overhang>45deg=4997 mm2 (18% of area) height=43.0
+   ORIENT down=-Y bed=720 mm2 overhang>45deg=1975 mm2 (7% of area) height=45.5
+   ORIENT down=+Y bed=720 mm2 overhang>45deg=1975 mm2 (7% of area) height=45.5
+   ORIENT down=-X bed=1689 mm2 overhang>45deg=4187 mm2 (15% of area) height=61.5
+   ORIENT down=+X bed=1689 mm2 overhang>45deg=4187 mm2 (15% of area) height=61.5
+STL spoide_center_joined_v2.stl bb=[-0.00 -0.00 -0.00|61.50 45.50 43.00] {'facets': 11992, 'vol': 61321.97, 'area': 27206.1, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=2183 mm2 overhang>45deg=1960 mm2 (7% of area) height=43.0
+   ORIENT down=+Z bed=22 mm2 overhang>45deg=4997 mm2 (18% of area) height=43.0
+   ORIENT down=-Y bed=720 mm2 overhang>45deg=1967 mm2 (7% of area) height=45.5
+   ORIENT down=+Y bed=720 mm2 overhang>45deg=1967 mm2 (7% of area) height=45.5
+   ORIENT down=-X bed=1684 mm2 overhang>45deg=4200 mm2 (15% of area) height=61.5
+   ORIENT down=+X bed=1684 mm2 overhang>45deg=4200 mm2 (15% of area) height=61.5
+STL spoide_center_joined_v3.stl bb=[-0.00 -0.00 -0.00|61.50 45.50 43.00] {'facets': 5978, 'vol': 61660.36, 'area': 26882.5, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=2183 mm2 overhang>45deg=1960 mm2 (7% of area) height=43.0
+   ORIENT down=+Z bed=19 mm2 overhang>45deg=4924 mm2 (18% of area) height=43.0
+   ORIENT down=-Y bed=720 mm2 overhang>45deg=1967 mm2 (7% of area) height=45.5
+   ORIENT down=+Y bed=720 mm2 overhang>45deg=1967 mm2 (7% of area) height=45.5
+   ORIENT down=-X bed=1684 mm2 overhang>45deg=4125 mm2 (15% of area) height=61.5
+   ORIENT down=+X bed=1684 mm2 overhang>45deg=4125 mm2 (15% of area) height=61.5
+STL cad_Abdomen_Bowl.stl bb=[-79.30 -9.75 0.00|-0.30 55.25 39.12] {'facets': 5380, 'vol': 53575.84, 'area': 26046.5, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=89 mm2 overhang>45deg=3958 mm2 (15% of area) height=39.1
+   ORIENT down=+Z bed=34 mm2 overhang>45deg=4728 mm2 (18% of area) height=39.1
+   ORIENT down=-Y bed=1892 mm2 overhang>45deg=2542 mm2 (10% of area) height=65.0
+   ORIENT down=+Y bed=1888 mm2 overhang>45deg=2544 mm2 (10% of area) height=65.0
+   ORIENT down=-X bed=1197 mm2 overhang>45deg=1790 mm2 (7% of area) height=79.0
+   ORIENT down=+X bed=1105 mm2 overhang>45deg=2364 mm2 (9% of area) height=79.0
+   THICK samples 9574 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [9574, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=6s
+STL cad_Abdomen_Hourglass.stl bb=[-54.06 11.52 33.21|-18.19 33.98 38.93] {'facets': 380, 'vol': 564.65, 'area': 1092.2, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=0 mm2 overhang>45deg=471 mm2 (43% of area) height=5.7
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=471 mm2 (43% of area) height=5.7
+   ORIENT down=-Y bed=0 mm2 overhang>45deg=49 mm2 (4% of area) height=22.5
+   ORIENT down=+Y bed=0 mm2 overhang>45deg=49 mm2 (4% of area) height=22.5
+   ORIENT down=-X bed=0 mm2 overhang>45deg=26 mm2 (2% of area) height=35.9
+   ORIENT down=+X bed=0 mm2 overhang>45deg=26 mm2 (2% of area) height=35.9
+   THICK samples 1117 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [1117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=0s
+STL cad_Abdomen_Lid.stl bb=[-77.95 -8.40 0.00|-5.65 53.90 5.00] {'facets': 92, 'vol': 9702.81, 'area': 10977.5, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=4474 mm2 overhang>45deg=0 mm2 (0% of area) height=5.0
+   ORIENT down=+Z bed=251 mm2 overhang>45deg=4223 mm2 (38% of area) height=5.0
+   ORIENT down=-Y bed=129 mm2 overhang>45deg=381 mm2 (3% of area) height=62.3
+   ORIENT down=+Y bed=129 mm2 overhang>45deg=381 mm2 (3% of area) height=62.3
+   ORIENT down=-X bed=109 mm2 overhang>45deg=321 mm2 (3% of area) height=72.3
+   ORIENT down=+X bed=109 mm2 overhang>45deg=321 mm2 (3% of area) height=72.3
+   THICK samples 9000 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [9000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=0s
+STL cad_B_EndLegs.stl bb=[95.08 2.25 -20.09|144.50 24.85 29.50] {'facets': 31576, 'vol': 2076.55, 'area': 1856.6, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=200 mm2 (11% of area) height=49.6
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=188 mm2 (10% of area) height=49.6
+   ORIENT down=-Y bed=28 mm2 overhang>45deg=470 mm2 (25% of area) height=22.6
+   ORIENT down=+Y bed=30 mm2 overhang>45deg=469 mm2 (25% of area) height=22.6
+   ORIENT down=-X bed=0 mm2 overhang>45deg=203 mm2 (11% of area) height=49.4
+   ORIENT down=+X bed=1 mm2 overhang>45deg=188 mm2 (10% of area) height=49.4
+   THICK samples 3656 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [3656, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=16s
+STL cad_B_EndLegs_Mirror.stl bb=[163.43 2.25 -20.09|185.54 24.85 46.16] {'facets': 31576, 'vol': 2076.56, 'area': 1856.6, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=108 mm2 (6% of area) height=66.3
+   ORIENT down=+Z bed=1 mm2 overhang>45deg=122 mm2 (7% of area) height=66.3
+   ORIENT down=-Y bed=28 mm2 overhang>45deg=470 mm2 (25% of area) height=22.6
+   ORIENT down=+Y bed=30 mm2 overhang>45deg=469 mm2 (25% of area) height=22.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=268 mm2 (14% of area) height=22.1
+   ORIENT down=+X bed=1 mm2 overhang>45deg=280 mm2 (15% of area) height=22.1
+STL cad_B_MidLegs.stl bb=[114.91 2.25 117.07|144.50 44.85 169.50] {'facets': 32436, 'vol': 2104.11, 'area': 1882.6, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=215 mm2 (11% of area) height=52.4
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=215 mm2 (11% of area) height=52.4
+   ORIENT down=-Y bed=26 mm2 overhang>45deg=311 mm2 (17% of area) height=42.6
+   ORIENT down=+Y bed=25 mm2 overhang>45deg=309 mm2 (16% of area) height=42.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=298 mm2 (16% of area) height=29.6
+   ORIENT down=+X bed=1 mm2 overhang>45deg=293 mm2 (16% of area) height=29.6
+   THICK samples 3283 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [3283, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=15s
+STL cad_B_MidLegs_Mirror.stl bb=[165.91 2.25 117.07|194.34 44.85 170.22] {'facets': 32436, 'vol': 2103.89, 'area': 1882.6, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=214 mm2 (11% of area) height=53.2
+   ORIENT down=+Z bed=1 mm2 overhang>45deg=216 mm2 (11% of area) height=53.2
+   ORIENT down=-Y bed=26 mm2 overhang>45deg=311 mm2 (17% of area) height=42.6
+   ORIENT down=+Y bed=25 mm2 overhang>45deg=309 mm2 (16% of area) height=42.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=292 mm2 (15% of area) height=28.4
+   ORIENT down=+X bed=2 mm2 overhang>45deg=297 mm2 (16% of area) height=28.4
+STL cad_D_EndLegs.stl bb=[-4.50 13.00 -4.50|29.50 17.00 4.50] {'facets': 8668, 'vol': 857.96, 'area': 804.2, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=2 mm2 overhang>45deg=140 mm2 (17% of area) height=9.0
+   ORIENT down=+Z bed=2 mm2 overhang>45deg=139 mm2 (17% of area) height=9.0
+   ORIENT down=-Y bed=159 mm2 overhang>45deg=48 mm2 (6% of area) height=4.0
+   ORIENT down=+Y bed=159 mm2 overhang>45deg=48 mm2 (6% of area) height=4.0
+   ORIENT down=-X bed=1 mm2 overhang>45deg=49 mm2 (6% of area) height=34.0
+   ORIENT down=+X bed=1 mm2 overhang>45deg=49 mm2 (6% of area) height=34.0
+   THICK samples 933 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [933, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=1s
+STL cad_D_EndLegs_Mirror.stl bb=[65.50 13.00 -4.50|99.50 17.00 4.50] {'facets': 8668, 'vol': 857.96, 'area': 804.2, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=2 mm2 overhang>45deg=139 mm2 (17% of area) height=9.0
+   ORIENT down=+Z bed=2 mm2 overhang>45deg=140 mm2 (17% of area) height=9.0
+   ORIENT down=-Y bed=159 mm2 overhang>45deg=48 mm2 (6% of area) height=4.0
+   ORIENT down=+Y bed=159 mm2 overhang>45deg=48 mm2 (6% of area) height=4.0
+   ORIENT down=-X bed=1 mm2 overhang>45deg=49 mm2 (6% of area) height=34.0
+   ORIENT down=+X bed=1 mm2 overhang>45deg=49 mm2 (6% of area) height=34.0
+STL cad_D_MidLegs.stl bb=[-4.50 28.00 135.50|28.50 32.00 144.50] {'facets': 8156, 'vol': 935.96, 'area': 733.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=2 mm2 overhang>45deg=110 mm2 (15% of area) height=9.0
+   ORIENT down=+Z bed=2 mm2 overhang>45deg=111 mm2 (15% of area) height=9.0
+   ORIENT down=-Y bed=180 mm2 overhang>45deg=46 mm2 (6% of area) height=4.0
+   ORIENT down=+Y bed=180 mm2 overhang>45deg=46 mm2 (6% of area) height=4.0
+   ORIENT down=-X bed=1 mm2 overhang>45deg=23 mm2 (3% of area) height=33.0
+   ORIENT down=+X bed=1 mm2 overhang>45deg=23 mm2 (3% of area) height=33.0
+   THICK samples 780 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [780, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=1s
+STL cad_D_MidLegs_Mirror.stl bb=[65.50 28.00 135.50|98.50 32.00 144.50] {'facets': 8156, 'vol': 935.26, 'area': 733.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=2 mm2 overhang>45deg=111 mm2 (15% of area) height=9.0
+   ORIENT down=+Z bed=2 mm2 overhang>45deg=110 mm2 (15% of area) height=9.0
+   ORIENT down=-Y bed=180 mm2 overhang>45deg=46 mm2 (6% of area) height=4.0
+   ORIENT down=+Y bed=180 mm2 overhang>45deg=46 mm2 (6% of area) height=4.0
+   ORIENT down=-X bed=1 mm2 overhang>45deg=23 mm2 (3% of area) height=33.0
+   ORIENT down=+X bed=1 mm2 overhang>45deg=23 mm2 (3% of area) height=33.0
+STL cad_Dome.stl bb=[0.00 0.00 38.00|92.25 45.50 43.00] {'facets': 1608, 'vol': 9296.06, 'area': 8483.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=4197 mm2 overhang>45deg=0 mm2 (0% of area) height=5.0
+   ORIENT down=+Z bed=30 mm2 overhang>45deg=4256 mm2 (50% of area) height=5.0
+   ORIENT down=-Y bed=0 mm2 overhang>45deg=0 mm2 (0% of area) height=45.5
+   ORIENT down=+Y bed=0 mm2 overhang>45deg=0 mm2 (0% of area) height=45.5
+   ORIENT down=-X bed=0 mm2 overhang>45deg=0 mm2 (0% of area) height=92.2
+   ORIENT down=+X bed=0 mm2 overhang>45deg=0 mm2 (0% of area) height=92.2
+   THICK samples 9023 nohit 0 thin<1.2 opposed 23 (0.25%) hist(0.4mm bins) [9023, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=2s
+     CL n=2 tmin=0.00 tmed=0.01 at x 0.0..0.0 y 23.2..26.7 z 38.0..38.0
+     CL n=2 tmin=0.00 tmed=0.00 at x 38.2..40.7 y 0.0..0.0 z 38.0..38.0
+     CL n=2 tmin=0.01 tmed=0.01 at x 92.2..92.2 y 33.3..34.7 z 38.0..38.0
+     CL n=2 tmin=0.00 tmed=0.01 at x 1.2..1.8 y 0.0..0.0 z 38.0..38.0
+     CL n=2 tmin=0.00 tmed=0.00 at x 89.9..91.8 y 45.5..45.5 z 38.0..38.0
+     CL n=2 tmin=0.01 tmed=0.01 at x 0.0..0.0 y 29.0..29.1 z 38.0..38.0
+     CL n=1 tmin=0.01 tmed=0.01 at x 0.0..0.0 y 18.2..18.2 z 38.0..38.0
+     CL n=1 tmin=0.01 tmed=0.01 at x 56.2..56.2 y 0.0..0.0 z 38.0..38.0
+     CL n=1 tmin=0.00 tmed=0.00 at x 37.4..37.4 y 0.0..0.0 z 38.0..38.0
+     CL n=1 tmin=0.00 tmed=0.00 at x 22.2..22.2 y 45.5..45.5 z 38.0..38.0
+     CL n=1 tmin=0.01 tmed=0.01 at x 24.5..24.5 y 45.5..45.5 z 38.0..38.0
+     CL n=1 tmin=0.00 tmed=0.00 at x 40.3..40.3 y 45.5..45.5 z 38.0..38.0
+     CL n=1 tmin=0.00 tmed=0.00 at x 83.4..83.4 y 45.5..45.5 z 38.0..38.0
+     CL n=1 tmin=0.00 tmed=0.00 at x 27.8..27.8 y 45.5..45.5 z 38.0..38.0
+STL cad_F_EndLegs.stl bb=[-41.39 3.25 24.15|9.33 24.85 70.15] {'facets': 27822, 'vol': 2107.3, 'area': 1884.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=215 mm2 (11% of area) height=46.0
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=197 mm2 (10% of area) height=46.0
+   ORIENT down=-Y bed=26 mm2 overhang>45deg=465 mm2 (25% of area) height=21.6
+   ORIENT down=+Y bed=31 mm2 overhang>45deg=462 mm2 (24% of area) height=21.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=199 mm2 (11% of area) height=50.7
+   ORIENT down=+X bed=1 mm2 overhang>45deg=185 mm2 (10% of area) height=50.7
+   THICK samples 3908 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [3907, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0] t=15s
+STL cad_F_EndLegs_Mirror.stl bb=[28.61 3.25 24.15|57.87 24.85 86.74] {'facets': 27822, 'vol': 2107.15, 'area': 1884.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=124 mm2 (7% of area) height=62.6
+   ORIENT down=+Z bed=1 mm2 overhang>45deg=128 mm2 (7% of area) height=62.6
+   ORIENT down=-Y bed=26 mm2 overhang>45deg=465 mm2 (25% of area) height=21.6
+   ORIENT down=+Y bed=31 mm2 overhang>45deg=462 mm2 (24% of area) height=21.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=274 mm2 (15% of area) height=29.3
+   ORIENT down=+X bed=2 mm2 overhang>45deg=266 mm2 (14% of area) height=29.3
+STL cad_F_MidLegs.stl bb=[-17.99 3.25 161.02|5.85 44.85 208.14] {'facets': 28374, 'vol': 1978.46, 'area': 1855.5, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=198 mm2 (11% of area) height=47.1
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=207 mm2 (11% of area) height=47.1
+   ORIENT down=-Y bed=25 mm2 overhang>45deg=309 mm2 (17% of area) height=41.6
+   ORIENT down=+Y bed=27 mm2 overhang>45deg=319 mm2 (17% of area) height=41.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=325 mm2 (18% of area) height=23.8
+   ORIENT down=+X bed=0 mm2 overhang>45deg=354 mm2 (19% of area) height=23.8
+   THICK samples 3419 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [3419, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=14s
+STL cad_F_MidLegs_Mirror.stl bb=[44.32 3.25 161.02|63.55 44.85 210.20] {'facets': 28372, 'vol': 1978.48, 'area': 1855.5, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1 mm2 overhang>45deg=222 mm2 (12% of area) height=49.2
+   ORIENT down=+Z bed=1 mm2 overhang>45deg=240 mm2 (13% of area) height=49.2
+   ORIENT down=-Y bed=25 mm2 overhang>45deg=309 mm2 (17% of area) height=41.6
+   ORIENT down=+Y bed=27 mm2 overhang>45deg=319 mm2 (17% of area) height=41.6
+   ORIENT down=-X bed=1 mm2 overhang>45deg=308 mm2 (17% of area) height=19.2
+   ORIENT down=+X bed=1 mm2 overhang>45deg=310 mm2 (17% of area) height=19.2
+STL cad_G_EndLegs.stl bb=[94.96 25.15 4.60|108.48 36.45 59.00] {'facets': 9120, 'vol': 1451.79, 'area': 1288.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': True, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=0 mm2 overhang>45deg=30 mm2 (2% of area) height=54.4
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=56 mm2 (4% of area) height=54.4
+   ORIENT down=-Y bed=306 mm2 overhang>45deg=136 mm2 (11% of area) height=11.3
+   ORIENT down=+Y bed=0 mm2 overhang>45deg=351 mm2 (27% of area) height=11.3
+   ORIENT down=-X bed=1 mm2 overhang>45deg=187 mm2 (14% of area) height=13.5
+   ORIENT down=+X bed=0 mm2 overhang>45deg=203 mm2 (16% of area) height=13.5
+   THICK samples 2036 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [2036, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=3s
+STL cad_G_EndLegs_Mirror.stl bb=[164.98 25.15 6.61|185.71 36.45 59.00] {'facets': 9120, 'vol': 1451.92, 'area': 1288.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': True, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=0 mm2 overhang>45deg=33 mm2 (3% of area) height=52.4
+   ORIENT down=+Z bed=1 mm2 overhang>45deg=56 mm2 (4% of area) height=52.4
+   ORIENT down=-Y bed=306 mm2 overhang>45deg=136 mm2 (11% of area) height=11.3
+   ORIENT down=+Y bed=0 mm2 overhang>45deg=351 mm2 (27% of area) height=11.3
+   ORIENT down=-X bed=1 mm2 overhang>45deg=199 mm2 (15% of area) height=20.7
+   ORIENT down=+X bed=0 mm2 overhang>45deg=174 mm2 (14% of area) height=20.7
+STL cad_G_MidLegs.stl bb=[114.80 45.15 144.65|134.24 61.38 196.17] {'facets': 8874, 'vol': 1424.35, 'area': 1299.1, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': True, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=2 mm2 overhang>45deg=94 mm2 (7% of area) height=51.5
+   ORIENT down=+Z bed=0 mm2 overhang>45deg=73 mm2 (6% of area) height=51.5
+   ORIENT down=-Y bed=305 mm2 overhang>45deg=54 mm2 (4% of area) height=16.2
+   ORIENT down=+Y bed=0 mm2 overhang>45deg=310 mm2 (24% of area) height=16.2
+   ORIENT down=-X bed=1 mm2 overhang>45deg=195 mm2 (15% of area) height=19.4
+   ORIENT down=+X bed=0 mm2 overhang>45deg=172 mm2 (13% of area) height=19.4
+   THICK samples 2088 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [2088, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=3s
+STL cad_G_MidLegs_Mirror.stl bb=[184.80 45.15 144.11|203.08 61.38 196.17] {'facets': 8874, 'vol': 1422.5, 'area': 1299.1, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': True, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=0 mm2 overhang>45deg=116 mm2 (9% of area) height=52.1
+   ORIENT down=+Z bed=1 mm2 overhang>45deg=73 mm2 (6% of area) height=52.1
+   ORIENT down=-Y bed=305 mm2 overhang>45deg=54 mm2 (4% of area) height=16.2
+   ORIENT down=+Y bed=0 mm2 overhang>45deg=310 mm2 (24% of area) height=16.2
+   ORIENT down=-X bed=1 mm2 overhang>45deg=193 mm2 (15% of area) height=18.3
+   ORIENT down=+X bed=0 mm2 overhang>45deg=177 mm2 (14% of area) height=18.3
+STL cad_HalfA_placed.stl bb=[-3.80 0.00 -0.00|92.25 22.75 38.00] {'facets': 1984, 'vol': 54597.68, 'area': 19270.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1637 mm2 overhang>45deg=997 mm2 (5% of area) height=38.0
+   ORIENT down=+Z bed=2099 mm2 overhang>45deg=1039 mm2 (5% of area) height=38.0
+   ORIENT down=-Y bed=1889 mm2 overhang>45deg=1788 mm2 (9% of area) height=22.8
+   ORIENT down=+Y bed=2853 mm2 overhang>45deg=540 mm2 (3% of area) height=22.8
+   ORIENT down=-X bed=228 mm2 overhang>45deg=2679 mm2 (14% of area) height=96.0
+   ORIENT down=+X bed=842 mm2 overhang>45deg=2062 mm2 (11% of area) height=96.0
+STL cad_HalfB.stl bb=[-3.80 22.75 -0.00|92.25 45.50 38.00] {'facets': 1984, 'vol': 54597.64, 'area': 19270.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=1637 mm2 overhang>45deg=997 mm2 (5% of area) height=38.0
+   ORIENT down=+Z bed=2099 mm2 overhang>45deg=1039 mm2 (5% of area) height=38.0
+   ORIENT down=-Y bed=2853 mm2 overhang>45deg=540 mm2 (3% of area) height=22.8
+   ORIENT down=+Y bed=1889 mm2 overhang>45deg=1788 mm2 (9% of area) height=22.8
+   ORIENT down=-X bed=228 mm2 overhang>45deg=2679 mm2 (14% of area) height=96.0
+   ORIENT down=+X bed=842 mm2 overhang>45deg=2062 mm2 (11% of area) height=96.0
+   THICK samples 9189 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [9189, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] t=2s
+STL cad_ServoBar_A.stl bb=[0.50 -11.45 20.00|91.75 0.00 42.50] {'facets': 4308, 'vol': 8448.85, 'area': 4999.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=91 mm2 overhang>45deg=1057 mm2 (21% of area) height=22.5
+   ORIENT down=+Z bed=825 mm2 overhang>45deg=294 mm2 (6% of area) height=22.5
+   ORIENT down=-Y bed=351 mm2 overhang>45deg=578 mm2 (12% of area) height=11.4
+   ORIENT down=+Y bed=901 mm2 overhang>45deg=86 mm2 (2% of area) height=11.4
+   ORIENT down=-X bed=57 mm2 overhang>45deg=349 mm2 (7% of area) height=91.2
+   ORIENT down=+X bed=57 mm2 overhang>45deg=351 mm2 (7% of area) height=91.2
+STL cad_ServoBar_B.stl bb=[0.50 45.50 20.00|91.75 56.95 42.50] {'facets': 4308, 'vol': 8448.74, 'area': 4999.3, 'open_edges': 0, 'nonmanifold_edges': 0, 'degenerate': 0, 'components': 1, 'solid': True, 'hasNonManifolds': False, 'hasSelfIntersections': False, 'hasNonUniformOrientedFacets': False, 'hasInvalidPoints': False, 'hasCorruptedFacets': False, 'hasInvalidNeighbourhood': False}
+   ORIENT down=-Z bed=91 mm2 overhang>45deg=1057 mm2 (21% of area) height=22.5
+   ORIENT down=+Z bed=825 mm2 overhang>45deg=294 mm2 (6% of area) height=22.5
+   ORIENT down=-Y bed=901 mm2 overhang>45deg=86 mm2 (2% of area) height=11.5
+   ORIENT down=+Y bed=351 mm2 overhang>45deg=578 mm2 (12% of area) height=11.5
+   ORIENT down=-X bed=57 mm2 overhang>45deg=349 mm2 (7% of area) height=91.2
+   ORIENT down=+X bed=57 mm2 overhang>45deg=351 mm2 (7% of area) height=91.2
+   THICK samples 5405 nohit 0 thin<1.2 opposed 0 (0.00%) hist(0.4mm bins) [5402, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2] t=2s
+DONE

@@ -1,0 +1,50 @@
+allrules features with 0 good legs in mining (expected >= 8), checked on holdout
+PASS  mine n= 26325 exp 20.4  hold n=11521 hits=0  B26 + gmax < F47 + G
+FAIL  mine n= 22645 exp 17.5  hold n= 9917 hits=4  B26 + s28 < F47 + G
+PASS  mine n= 21520 exp 16.7  hold n= 9434 hits=0  D + gmax < F47 + G
+FAIL  mine n= 20652 exp 16.0  hold n= 9263 hits=1  p2z + B26 < F47 + F79
+FAIL  mine n= 19323 exp 15.0  hold n= 8653 hits=1  p2z + B26 < E + s49
+FAIL  mine n= 19323 exp 15.0  hold n= 8653 hits=1  B26 + gmin < s49
+FAIL  mine n= 18616 exp 14.4  hold n= 8304 hits=1  B26 + D < B68 + F47
+FAIL  mine n= 18367 exp 14.2  hold n= 8130 hits=1  s49/B26 > 2
+PASS  mine n= 17266 exp 13.4  hold n= 7600 hits=0  D + s28 < F47 + G
+FAIL  mine n= 17226 exp 13.3  hold n= 7567 hits=1  F47/B26 > 1.5
+PASS  mine n= 17116 exp 13.3  hold n= 7603 hits=0  B26 + D < F79 + G
+PASS  mine n= 16940 exp 13.1  hold n= 7485 hits=0  p2z + D < G + gmin
+PASS  mine n= 16940 exp 13.1  hold n= 7485 hits=0  D + E < G
+FAIL  mine n= 15636 exp 12.1  hold n= 6903 hits=1  E/B26 > 0.33
+FAIL  mine n= 15523 exp 12.0  hold n= 6842 hits=1  B26 + gmax < F47 + gmin
+FAIL  mine n= 15404 exp 11.9  hold n= 6778 hits=1  B26 + gmin < E + gmax
+FAIL  mine n= 14830 exp 11.5  hold n= 6583 hits=3  B26 + s28 < F47 + F79
+PASS  mine n= 14761 exp 11.4  hold n= 6519 hits=0  B26 + gmin < G + E
+FAIL  mine n= 14760 exp 11.4  hold n= 6571 hits=1  B26 + s28 < B68 + F47
+PASS  mine n= 14689 exp 11.4  hold n= 6561 hits=0  B26 + gmax < B68 + F47
+FAIL  mine n= 14220 exp 11.0  hold n= 6453 hits=1  B26 + gmax < F47 + F79
+FAIL  mine n= 14156 exp 11.0  hold n= 6295 hits=1  B26 + s28 < E + s49
+FAIL  mine n= 13221 exp 10.2  hold n= 5842 hits=3  s49/s28 > 1.5
+FAIL  mine n= 12980 exp 10.1  hold n= 5841 hits=1  p2z + B26 < s49
+FAIL  mine n= 12980 exp 10.1  hold n= 5841 hits=1  B26 + gmax < E + s49
+PASS  mine n= 12977 exp 10.0  hold n= 5708 hits=0  D + s49 < F47 + G
+PASS  mine n= 12819 exp  9.9  hold n= 5683 hits=0  B26 + gmin < F47 + E
+FAIL  mine n= 12569 exp  9.7  hold n= 5593 hits=1  B26 + D < s49
+FAIL  mine n= 12529 exp  9.7  hold n= 5513 hits=1  B26 + D < B68 + gmin
+FAIL  mine n= 12431 exp  9.6  hold n= 5695 hits=2  B26 + G < B68 + F79
+FAIL  mine n= 12180 exp  9.4  hold n= 5287 hits=1  D + s28 < G + gmin
+PASS  mine n= 12022 exp  9.3  hold n= 5321 hits=0  D + F79 < G + E
+FAIL  mine n= 11851 exp  9.2  hold n= 5142 hits=3  B26 + s28 < B68 + gmin
+FAIL  mine n= 11782 exp  9.1  hold n= 5133 hits=2  p2z/B26 > 2
+PASS  mine n= 11739 exp  9.1  hold n= 5138 hits=0  p2z + gmin < F47
+PASS  mine n= 11581 exp  9.0  hold n= 5046 hits=0  s28/B26 > 2
+FAIL  mine n= 11358 exp  8.8  hold n= 5123 hits=2  B26 + G < D + E
+FAIL  mine n= 11344 exp  8.8  hold n= 4965 hits=3  B26 + s28 < E + gmax
+PASS  mine n= 11304 exp  8.8  hold n= 5064 hits=0  D + gmax < F79 + G
+PASS  mine n= 11025 exp  8.5  hold n= 4862 hits=0  p2z + B26 < D + E
+PASS  mine n= 11025 exp  8.5  hold n= 4862 hits=0  B26 + gmin < D
+FAIL  mine n= 11015 exp  8.5  hold n= 4817 hits=3  B26 + D < E + gmax
+PASS  mine n= 10991 exp  8.5  hold n= 4861 hits=0  B26 + D < E + s28
+FAIL  mine n= 10780 exp  8.3  hold n= 4794 hits=1  F47/B26 > 2
+PASS  mine n= 10764 exp  8.3  hold n= 4661 hits=0  B26 + F79 < F47
+FAIL  mine n= 10677 exp  8.3  hold n= 4667 hits=2  p2z + B26 < B68 + gmin
+FAIL  mine n= 10677 exp  8.3  hold n= 4666 hits=2  B26 + E < B68
+FAIL  mine n= 10402 exp  8.1  hold n= 4633 hits=1  B26 + s28 < s49
+PASS  mine n= 10401 exp  8.1  hold n= 4508 hits=0  |bendB| < 20

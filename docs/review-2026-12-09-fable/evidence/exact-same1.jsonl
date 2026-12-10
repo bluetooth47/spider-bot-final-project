@@ -1,0 +1,14 @@
+{"name": "Mid K1(4x1.5)-F pose 49", "dist": 0.36773, "at": [34.849, 61.0, 14.916], "common_vol": 0.0, "common_solids": 0}
+{"name": "Mid K1(4x1.5)-F pose 51", "dist": 0.36773, "at": [35.291, 61.0, 14.136], "common_vol": 0.0, "common_solids": 0}
+{"name": "Mid K1(4x1.5)-F pose 52", "dist": 0.36773, "at": [35.488, 61.0, 13.741], "common_vol": 0.0, "common_solids": 0}
+{"name": "Mid K1(4x1.5)-F pose 53", "dist": 0.36922, "at": [35.621, 61.0, 13.377], "common_vol": 0.0, "common_solids": 0}
+{"name": "Mid K1(4x1.5)-F pose 54", "dist": 0.40362, "at": [35.593, 61.0, 13.142], "common_vol": 0.0, "common_solids": 0}
+{"name": "Mid K1(4x1.5)-F pose 55", "dist": 0.47872, "at": [35.543, 61.0, 12.933], "common_vol": 0.0, "common_solids": 0}
+{"name": "Mid K1(4x1.5)-F pose 57", "dist": 0.7196, "at": [35.388, 61.0, 12.556], "common_vol": 0.0, "common_solids": 0}
+{"name": "Mid K1 taller head (5 x 2.0)-F pose 53", "dist": 0.0, "at": [35.873, 61.5, 12.865], "common_vol": 0.019275, "common_solids": 1, "common_bb": [33.45, 59.243, 11.557, 36.511, 68.423, 14.388]}
+{"name": "End K1(4x1.5)-F pose 113", "dist": 1.49878, "at": [8.062, 61.0, 15.147], "common_vol": 0.0, "common_solids": 0}
+{"name": "Mid B-F pose 90", "dist": 5.05066, "at": [15.247, 95.921, -3.566], "common_vol": 0.0, "common_solids": 0}
+{"name": "End B-F pose 30", "dist": 6.86481, "at": [-31.915, 76.726, -1.054], "common_vol": 0.0, "common_solids": 0}
+{"name": "Mid F-E pose 53", "dist": 0.3, "at": [39.98, 62.5, 17.859], "common_vol": 0.0, "common_solids": 0}
+{"name": "Mid F-E pose 19", "dist": 0.3, "at": [31.551, 62.5, 20.384], "common_vol": 0.0, "common_solids": 0}
+{"name": "End F-E pose 69", "dist": 0.3, "at": [4.111, 62.5, 18.053], "common_vol": 0.0, "common_solids": 0}

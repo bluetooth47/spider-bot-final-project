@@ -1,0 +1,45 @@
+== L__F_EndLegs_Shape: bbox y 7.477..24.878; joint 4 at part-frame (x -15.557, z 15.555)
+   material below depth 7.499: 0.000 mm3 in 2 solid(s); x -12.129..-7.122, y 7.477..7.676, z 7.121..12.129
+   its vertices lie 6.66..9.96 from the joint-4 axis
+      servo screw head r 2.00 x 1.5 swept all round joint 4 (depth 4.5..6.0): overlap 0.0000 mm3, gap 1.500
+      servo screw head r 2.25 x 1.5 swept all round joint 4 (depth 4.5..6.0): overlap 0.0000 mm3, gap 1.499
+      servo screw head r 2.50 x 2.0 swept all round joint 4 (depth 4.5..6.5): overlap 0.0000 mm3, gap 0.999
+      servo screw head r 2.00 x 1.8 swept all round joint 4 (depth 4.5..6.3): overlap 0.0000 mm3, gap 1.200
+      servo screw head r 2.00 x 1.9 swept all round joint 4 (depth 4.5..6.4): overlap 0.0000 mm3, gap 1.100
+== L__F_MidLegs_Shape: bbox y 4.243..44.872; joint 4 at part-frame (x -11.314, z 11.314)
+   material below depth 7.499: 1.532 mm3 in 1 solid(s); x -9.509..-5.291, y 4.243..14.011, z 5.290..9.509
+   its vertices lie 5.17..5.17 from the joint-4 axis
+      section at depth 7.4: 5.84 mm2
+      section at depth 7.2: 4.25 mm2
+      section at depth 7.0: 2.90 mm2
+      section at depth 6.8: 1.73 mm2
+      section at depth 6.6: 0.77 mm2
+      section at depth 6.4: 0.08 mm2
+      servo screw head r 2.00 x 1.5 swept all round joint 4 (depth 4.5..6.0): overlap 0.0000 mm3, gap 0.368
+      servo screw head r 2.25 x 1.5 swept all round joint 4 (depth 4.5..6.0): overlap 0.0000 mm3, gap 0.368
+      servo screw head r 2.50 x 2.0 swept all round joint 4 (depth 4.5..6.5): overlap 0.0193 mm3, gap 0.000
+      servo screw head r 2.00 x 1.8 swept all round joint 4 (depth 4.5..6.3): overlap 0.0000 mm3, gap 0.068
+      servo screw head r 2.00 x 1.9 swept all round joint 4 (depth 4.5..6.4): overlap 0.0011 mm3, gap 0.000
+== L__F_EndLegs_Mirror_Shape: bbox y 7.477..24.878; joint 4 at part-frame (x -15.557, z -15.555)
+   material below depth 7.499: 0.000 mm3 in 2 solid(s); x -12.129..-7.122, y 7.477..7.676, z -12.129..-7.121
+   its vertices lie 6.66..9.96 from the joint-4 axis
+      servo screw head r 2.00 x 1.5 swept all round joint 4 (depth 4.5..6.0): overlap 0.0000 mm3, gap 1.500
+      servo screw head r 2.25 x 1.5 swept all round joint 4 (depth 4.5..6.0): overlap 0.0000 mm3, gap 1.499
+      servo screw head r 2.50 x 2.0 swept all round joint 4 (depth 4.5..6.5): overlap 0.0000 mm3, gap 0.999
+      servo screw head r 2.00 x 1.8 swept all round joint 4 (depth 4.5..6.3): overlap 0.0000 mm3, gap 1.200
+      servo screw head r 2.00 x 1.9 swept all round joint 4 (depth 4.5..6.4): overlap 0.0000 mm3, gap 1.100
+== L__F_MidLegs_Mirror_Shape: bbox y 4.243..44.872; joint 4 at part-frame (x -11.314, z -11.314)
+   material below depth 7.499: 1.532 mm3 in 1 solid(s); x -9.509..-5.291, y 4.243..14.011, z -9.509..-5.290
+   its vertices lie 5.17..5.17 from the joint-4 axis
+      section at depth 7.4: 5.84 mm2
+      section at depth 7.2: 4.25 mm2
+      section at depth 7.0: 2.90 mm2
+      section at depth 6.8: 1.73 mm2
+      section at depth 6.6: 0.77 mm2
+      section at depth 6.4: 0.08 mm2
+      servo screw head r 2.00 x 1.5 swept all round joint 4 (depth 4.5..6.0): overlap 0.0000 mm3, gap 0.368
+      servo screw head r 2.25 x 1.5 swept all round joint 4 (depth 4.5..6.0): overlap 0.0000 mm3, gap 0.368
+      servo screw head r 2.50 x 2.0 swept all round joint 4 (depth 4.5..6.5): overlap 0.0193 mm3, gap 0.000
+      servo screw head r 2.00 x 1.8 swept all round joint 4 (depth 4.5..6.3): overlap 0.0000 mm3, gap 0.068
+      servo screw head r 2.00 x 1.9 swept all round joint 4 (depth 4.5..6.4): overlap 0.0011 mm3, gap 0.000
+DONE

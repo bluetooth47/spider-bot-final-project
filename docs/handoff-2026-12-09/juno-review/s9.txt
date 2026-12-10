@@ -1,0 +1,20 @@
+== EndLegs
+  lengths E 6.500 B26 32.000 B68 30.000 F47 22.000 F79 38.000 D 25.000 G 26.000 bendB 45.00 bendF 45.00
+  residual worst 9.27e-12 ; closure: frame N-1 -> one more step returns to start within
+  joint 9 z range -27.9..23.0 (shaft z 13.5), joint 6 z 25.8..55.6
+  centreline 8~seg79 min 14.85 @30
+  centreline 9~seg68 min 26.00 @17
+  centreline 7~seg68 min 18.23 @30
+  centreline 6~seg79 min 24.95 @90
+  centreline 6~seg47 min 25.00 @79
+  centreline 7~seg26 min 16.41 @90
+  centreline 2~seg47 min 16.31 @90
+  centreline 4~seg26 min 18.50 @90
+  centreline 1~seg47 min 0.05 @117
+  pose0 vs assembly copy D: worst vertex mismatch 0.0004 mm (44/44 verts)
+  pose0 vs assembly copy G: worst vertex mismatch 0.0007 mm (74/74 verts)
+  pose0 vs assembly copy B: worst vertex mismatch 0.0006 mm (192/192 verts)
+  pose0 vs assembly copy F: worst vertex mismatch 0.0010 mm (161/161 verts)
+  B hole depth spans [(2.25, 6.25), (8.7, 12.7), (17.3, 21.3), (20.85, 24.85)]
+   ..pose 0 t=14s
+   ..pose 20 t=336s

@@ -1,0 +1,17 @@
+1. **Failed refinement can still pass verification.** `legcore.py:555` turns a failed bar substep into a clearance of zero when no crossing was observed. Zero passes the configured clearance at `legcore.py:510`. The radius check discards the substep `ok` flag entirely at `legcore.py:573–574`. The independent verifier likewise just breaks out of a failed refinement at `verify.py:150–151`. All three paths can certify an interval the solver failed to traverse.
+
+2. **The collision check skips a nonadjacent bar pair.** `legcore.py:43–44` and `verify.py:21–22` exempt every E–F pair. The shared-joint test already exempts the horn E and F1 at joint 4. The extra condition also exempts E (1–4) against F2 (7–9), which share no joint. Unless those links have a guaranteed physical offset, both checks miss that collision.
+
+3. **Final selection can discard the best verified design.** `optimise.py:368–383` replaces each polished parent with its child before the 720-frame check. If the child fails there or scores worse, the parent is never checked. Lower-ranked archive entries are never tried either, so the run can export zero results despite having a valid parent.
+
+4. **A foot-path cusp can pass the minimum-radius rule.** `legcore.py:345–348` assigns infinite radius to a collinear triple, including an exact reversal where the foot doubles back. `verify.py:174–175` skips the same case. Refinement also examines only the neighborhood of the single smallest coarse radius at `legcore.py:564–573`, so a sharper point elsewhere can escape verification.
+
+5. **The independent verifier omits configured hard rules.** `verify.py:86–92` skips `D_range` and `G_range`. `verify.py:157–158` reports minimum bar clearance but checks only crossing count, so a positive configured clearance is never enforced. The peak boundary also disagrees: `verify.py:122` requires `> peak_mm`, while `legcore.py:487–488,510` accepts equality.
+
+6. **The equal-budget DE benchmark is unequal.** `optimise.py:219–220` evaluates the population under the full objective, then `run_de` ignores those energies and evaluates the same initial population again. DE rounds its budget down to whole populations at `optimise.py:199`, while the baseline takes full batches past its limit at `optimise.py:177–184`. `optimise.py:338` reports the requested budget for both. That comparison selects the method for all eight main runs.
+
+7. **Feasible-score clipping destroys selection pressure.** `legcore.py:531` gives every feasible score above 9000 identical fitness. The speed-CV penalty can reach that cap when mean stance velocity approaches zero (`legcore.py:381–383`). DE then treats improvements within that range as ties even though the archive records different scores.
+
+8. **The residual metric differs from its target definition.** `target.json:16–17` specifies distance from the fitted line. `legcore.py:376–377` measures vertical displacement, overstating perpendicular distance by a factor of `sqrt(1 + slope²)` for tilted stance paths.
+
+**On the reported 0.34 duty:** `legcore.py:364,385` implements the stated stance fraction. A duty of 0.34 contributes 27.04 points under `target.json:8`; 0.60 is a soft target in the summed score. The reported winner therefore establishes neither a duty ceiling nor the highest duty the search encountered.

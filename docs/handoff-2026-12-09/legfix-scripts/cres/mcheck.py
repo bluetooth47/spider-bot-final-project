@@ -1,0 +1,5 @@
+exec(open("/tmp/legfix/common.py").read())
+r = Part.read("/tmp/legfix/cres/%s.brep" % NAME)
+m = MeshPart.meshFromShape(Shape=r, LinearDeflection=DFL, AngularDeflection=ANG, Relative=False)
+cs = m.getSeparateComponents()
+print("   deflection %.2f: comps %d solid %s nonmanifold %s selfint %s area %.2f/%.2f small %s" % (DFL, len(cs), m.isSolid(), m.hasNonManifolds(), m.hasSelfIntersections(), m.Area, r.Area, [(c.CountFacets, round(c.Area, 4), tuple(round(v, 2) for v in c.BoundBox.Center)) for c in cs if c.CountFacets < 1000]), flush=True)

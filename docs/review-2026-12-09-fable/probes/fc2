@@ -1,0 +1,8 @@
+#!/bin/bash
+# fc2 <script.py> [VAR=value ...] : same as /tmp/spider-takeover/fc (headless freecadcmd, memory-capped), plus a
+# hard run-time limit (FC_TIME seconds, default 900) so a hung mesh check cannot run forever.
+script="$1"; shift
+pre=""
+for a in "$@"; do pre+="$a; "; done
+systemd-run --user --quiet --pipe --wait --collect -p MemoryMax=${FC_MEM:-8G} -p CPUWeight=20 -p RuntimeMaxSec=${FC_TIME:-900} \
+  freecadcmd -c "${pre}exec(open('$script').read())" 2>&1 | tr '\r' '\n' | grep -a -v -E '^\s*(\([0-9]+ %\)\s*)+$|^\s*$|Postprocessing|Importing project files|^\s*\([0-9]+ %\)'

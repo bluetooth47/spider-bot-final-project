@@ -1,0 +1,21 @@
+{"name": "leg1 E pose 52 - Abdomen_Bowl", "dist": 0.12627, "at": [-1.813, 55.0, 10.856], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg1 E pose 54 - Abdomen_Bowl", "dist": 0.01793, "at": [-2.057, 55.0, 11.491], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg1 E pose 55 - Abdomen_Bowl", "dist": 0.0, "at": [-2.101, 55.0, 11.132], "common_vol": 0.000433, "common_solids": 1, "common_bb": [-2.154, 55.0, 11.132, -2.101, 55.022, 12.503]}
+{"name": "leg1 E pose 56 - Abdomen_Bowl", "dist": 0.0, "at": [-2.101, 55.0, 11.067], "common_vol": 0.004233, "common_solids": 1, "common_bb": [-2.233, 55.0, 11.067, -2.101, 55.054, 13.23]}
+{"name": "leg1 E pose 58 - Abdomen_Bowl", "dist": 0.0, "at": [-2.101, 55.0, 11.375], "common_vol": 0.017966, "common_solids": 1, "common_bb": [-2.339, 55.0, 11.375, -2.101, 55.092, 14.266]}
+{"name": "leg1 E pose 60 - Abdomen_Bowl", "dist": 0.0, "at": [-2.101, 55.0, 11.954], "common_vol": 0.025162, "common_solids": 1, "common_bb": [-2.375, 55.0, 11.954, -2.101, 55.104, 15.046]}
+{"name": "leg1 E pose 62 - Abdomen_Bowl", "dist": 0.0, "at": [-2.101, 55.0, 12.734], "common_vol": 0.017966, "common_solids": 1, "common_bb": [-2.339, 55.0, 12.734, -2.101, 55.092, 15.625]}
+{"name": "leg1 E pose 64 - Abdomen_Bowl", "dist": 0.0, "at": [-2.101, 55.0, 13.77], "common_vol": 0.004233, "common_solids": 1, "common_bb": [-2.233, 55.0, 13.77, -2.101, 55.054, 15.933]}
+{"name": "leg1 E pose 65 - Abdomen_Bowl", "dist": 0.0, "at": [-2.101, 55.0, 14.497], "common_vol": 0.000433, "common_solids": 1, "common_bb": [-2.154, 55.0, 14.497, -2.101, 55.022, 15.868]}
+{"name": "leg1 E pose 66 - Abdomen_Bowl", "dist": 0.01793, "at": [-2.057, 55.0, 15.509], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg1 E pose 68 - Abdomen_Bowl", "dist": 0.12627, "at": [-1.813, 55.0, 16.144], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg1 B pose 14 - Abdomen_Bowl", "dist": 3.08528, "at": [-1.733, 58.05, 33.903], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg1 B pose 60 - Abdomen_Bowl", "dist": 4.77801, "at": [-1.258, 58.278, 37.871], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg1 F pose 60 - Abdomen_Bowl", "dist": 7.24531, "at": [-7.328, 62.495, 16.531], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg1 E pose 60 - HalfB", "dist": 9.5, "at": [2.347, 55.0, 9.005], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg1 E pose 0 - ServoB1", "dist": 0.0, "at": [8.625, 58.0, 16.0], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg2 E pose 13 - ServoBar_B", "dist": 5.06733, "at": [25.166, 55.0, 20.53], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg1 E pose 97 - ServoBar_B", "dist": 5.47586, "at": [15.384, 55.0, 20.36], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg2 F pose 47 - ServoB2", "dist": 3.36773, "at": [34.35, 61.368, 15.676], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg1 B pose 0 - ServoBar_B", "dist": 0.3, "at": [6.67, 57.25, 37.881], "common_vol": 0.0, "common_solids": 0}
+{"name": "leg2 B pose 0 - ServoBar_B", "dist": 0.3, "at": [31.598, 57.25, 38.193], "common_vol": 0.0, "common_solids": 0}

@@ -1,0 +1,146 @@
+foraminate test {4: (-5.0, 0.0, 0.0), 5: (-5.0, 0.0, 0.0), 6: (5.0, 0.0, 0.0), 7: (5.0, 0.0, 0.0)}
+THICK abdomen3_bowl.stl samples 8980 nohit 0 thin<1.2 opposed 239 (2.66% of area ~ 692 mm2) hist0.4 [29, 35, 214, 71, 183, 3110, 270, 403, 244, 193, 4228] t=7s
+   CL n=9 (~26 mm2) tmin=0.13 tmed=1.00 at x -5.5..-4.7 y 11.4..14.4 z 0.4..1.7
+   CL n=8 (~23 mm2) tmin=0.90 tmed=1.18 at x -38.4..-34.4 y -9.8..-9.0 z 0.2..1.8
+   CL n=8 (~23 mm2) tmin=0.23 tmed=1.20 at x -5.5..-4.3 y 4.1..8.9 z 0.5..1.8
+   CL n=8 (~23 mm2) tmin=0.60 tmed=1.10 at x -79.3..-78.1 y -2.9..-0.3 z 0.3..1.4
+   CL n=8 (~23 mm2) tmin=0.79 tmed=0.95 at x -43.8..-39.1 y 54.0..55.2 z 0.2..1.5
+   CL n=8 (~23 mm2) tmin=0.60 tmed=1.11 at x -38.8..-33.0 y 54.0..55.2 z 0.3..1.4
+   CL n=7 (~20 mm2) tmin=1.14 tmed=1.20 at x -67.8..-63.5 y -9.8..-9.6 z 0.8..2.0
+   CL n=7 (~20 mm2) tmin=0.70 tmed=1.11 at x -32.5..-27.2 y -8.6..-8.6 z 0.4..1.8
+   CL n=7 (~20 mm2) tmin=0.05 tmed=0.82 at x -5.5..-4.3 y 39.7..43.6 z 0.3..1.8
+   CL n=7 (~20 mm2) tmin=0.88 tmed=1.07 at x -79.3..-78.1 y 15.4..20.7 z 0.2..1.2
+   CL n=7 (~20 mm2) tmin=0.58 tmed=0.98 at x -56.2..-53.2 y 54.0..55.1 z 0.3..0.9
+   CL n=7 (~20 mm2) tmin=0.99 tmed=1.08 at x -62.4..-57.8 y 54.0..55.0 z 0.4..1.4
+THICK abdomen3_lid.stl samples 9002 nohit 0 thin<1.2 opposed 1229 (13.65% of area ~ 1499 mm2) hist0.4 [0, 0, 1229, 11, 0, 6950, 0, 0, 0, 0, 812] t=0s
+   CL n=30 (~37 mm2) tmin=1.00 tmed=1.00 at x -26.9..-21.4 y 52.1..53.1 z 3.1..4.9
+   CL n=25 (~30 mm2) tmin=1.00 tmed=1.00 at x -51.0..-45.1 y 52.1..53.1 z 3.0..4.9
+   CL n=24 (~29 mm2) tmin=1.00 tmed=1.00 at x -44.7..-39.0 y -7.6..-6.6 z 3.3..4.8
+   CL n=24 (~29 mm2) tmin=1.00 tmed=1.00 at x -8.4..-6.4 y 45.5..50.7 z 3.0..4.9
+   CL n=24 (~29 mm2) tmin=1.00 tmed=1.00 at x -19.8..-15.5 y 52.1..53.1 z 3.0..4.9
+   CL n=24 (~29 mm2) tmin=1.00 tmed=1.00 at x -77.2..-76.2 y 27.3..32.5 z 3.0..4.8
+   CL n=24 (~29 mm2) tmin=1.00 tmed=1.00 at x -77.2..-76.2 y 3.1..8.5 z 3.1..4.9
+   CL n=22 (~27 mm2) tmin=1.00 tmed=1.00 at x -74.6..-69.3 y -7.6..-5.3 z 3.0..4.9
+   CL n=22 (~27 mm2) tmin=1.00 tmed=1.00 at x -32.6..-27.0 y -7.6..-6.6 z 3.1..5.0
+   CL n=22 (~27 mm2) tmin=1.00 tmed=1.00 at x -14.5..-9.4 y -7.6..-6.1 z 3.1..4.9
+   CL n=22 (~27 mm2) tmin=1.00 tmed=1.00 at x -7.4..-6.4 y -3.0..2.8 z 3.0..4.8
+   CL n=22 (~27 mm2) tmin=1.00 tmed=1.00 at x -7.4..-6.4 y 39.2..45.0 z 3.1..4.9
+THICK abdomen3_hourglass.stl samples 4366 nohit 0 thin<1.2 opposed 0 (0.00% of area ~ 0 mm2) hist0.4 [0, 0, 0, 3765, 0, 0, 0, 20, 12, 16, 553] t=0s
+THICK body_halfB_rail.stl samples 9017 nohit 0 thin<1.2 opposed 14 (0.16% of area ~ 30 mm2) hist0.4 [5, 4, 5, 17, 56, 40, 2035, 30, 40, 30, 6755] t=2s
+   CL n=6 (~13 mm2) tmin=0.09 tmed=0.43 at x 82.6..85.4 y 24.9..25.5 z 4.4..5.5
+   CL n=3 (~6 mm2) tmin=0.75 tmed=0.76 at x 59.1..60.3 y 24.7..25.5 z 4.9..5.1
+   CL n=2 (~4 mm2) tmin=1.08 tmed=1.20 at x 31.9..32.3 y 24.7..25.5 z 5.2..5.4
+   CL n=1 (~2 mm2) tmin=0.34 tmed=0.34 at x 7.3..7.3 y 25.3..25.3 z 4.6..4.6
+   CL n=1 (~2 mm2) tmin=0.06 tmed=0.06 at x 9.1..9.1 y 25.5..25.5 z 4.4..4.4
+   CL n=1 (~2 mm2) tmin=0.49 tmed=0.49 at x 34.2..34.2 y 25.5..25.5 z 4.8..4.8
+THICK cad_ServoBar_B.stl samples 8999 nohit 3 thin<1.2 opposed 86 (0.96% of area ~ 48 mm2) hist0.4 [5, 5, 87, 63, 210, 166, 93, 406, 173, 123, 7665] t=4s
+   CL n=23 (~13 mm2) tmin=0.87 tmed=1.08 at x 6.7..8.0 y 53.0..56.4 z 35.7..36.8
+   CL n=19 (~11 mm2) tmin=1.05 tmed=1.09 at x 31.7..32.9 y 53.0..56.1 z 35.7..36.8
+   CL n=18 (~10 mm2) tmin=0.68 tmed=1.08 at x 81.7..83.0 y 53.0..56.7 z 35.7..36.9
+   CL n=17 (~9 mm2) tmin=0.47 tmed=1.06 at x 57.0..58.1 y 53.2..56.8 z 35.7..36.8
+   CL n=8 (~4 mm2) tmin=0.91 tmed=1.09 at x 56.7..57.0 y 54.9..56.8 z 35.7..36.9
+   CL n=1 (~1 mm2) tmin=1.20 tmed=1.20 at x 33.1..33.1 y 55.3..55.3 z 35.7..35.7
+THICK cad_Dome.stl samples 9014 nohit 40 thin<1.2 opposed 2787 (30.92% of area ~ 2627 mm2) hist0.4 [1075, 907, 805, 766, 735, 671, 640, 659, 612, 606, 1498] t=2s
+   CL n=88 (~83 mm2) tmin=0.05 tmed=0.35 at x 3.0..8.9 y 39.0..45.0 z 38.0..38.8
+   CL n=86 (~81 mm2) tmin=0.20 tmed=0.49 at x 3.1..9.0 y 3.0..8.9 z 38.0..38.9
+   CL n=78 (~74 mm2) tmin=0.11 tmed=0.62 at x 9.1..14.9 y 39.1..44.8 z 38.0..39.0
+   CL n=71 (~67 mm2) tmin=0.05 tmed=0.29 at x 87.1..92.0 y 33.0..39.0 z 38.0..38.7
+   CL n=69 (~65 mm2) tmin=0.02 tmed=0.13 at x 87.1..92.0 y 39.0..45.0 z 38.0..38.5
+   CL n=69 (~65 mm2) tmin=0.07 tmed=0.43 at x 81.0..86.9 y 39.1..44.9 z 38.0..39.0
+   CL n=68 (~64 mm2) tmin=0.30 tmed=0.71 at x 81.1..87.0 y 3.0..8.9 z 38.0..39.0
+   CL n=67 (~63 mm2) tmin=0.02 tmed=0.57 at x 87.2..92.1 y 15.1..20.9 z 38.0..39.0
+   CL n=63 (~59 mm2) tmin=0.10 tmed=0.61 at x 75.1..80.9 y 39.5..45.0 z 38.0..39.0
+   CL n=62 (~58 mm2) tmin=0.02 tmed=0.47 at x 87.2..92.1 y 21.1..26.9 z 38.0..39.0
+   CL n=61 (~57 mm2) tmin=0.04 tmed=0.21 at x 87.1..92.0 y 3.0..8.9 z 38.0..38.5
+   CL n=59 (~56 mm2) tmin=0.03 tmed=0.47 at x 87.0..92.1 y 27.1..32.8 z 38.0..38.9
+THICK leg_B_EndLegs.stl samples 7450 nohit 1 thin<1.2 opposed 127 (1.70% of area ~ 32 mm2) hist0.4 [127, 0, 0, 5, 55, 170, 1312, 216, 130, 540, 4894] t=32s
+   CL n=36 (~9 mm2) tmin=0.03 tmed=0.29 at x 107.7..109.1 y 15.1..17.2 z 16.1..17.0
+   CL n=31 (~8 mm2) tmin=0.04 tmed=0.29 at x 105.7..106.4 y 15.0..17.3 z 10.1..11.5
+   CL n=30 (~8 mm2) tmin=0.03 tmed=0.27 at x 105.7..106.4 y 12.7..14.9 z 10.0..11.5
+   CL n=30 (~8 mm2) tmin=0.04 tmed=0.29 at x 107.7..109.1 y 12.7..15.0 z 16.1..17.0
+THICK leg_B_MidLegs.stl samples 7503 nohit 3 thin<1.2 opposed 124 (1.65% of area ~ 31 mm2) hist0.4 [124, 0, 0, 5, 51, 183, 1325, 228, 141, 436, 5007] t=34s
+   CL n=63 (~16 mm2) tmin=0.02 tmed=0.26 at x 115.7..116.7 y 27.7..32.1 z 141.9..143.2
+   CL n=61 (~15 mm2) tmin=0.04 tmed=0.26 at x 115.8..116.8 y 27.7..32.3 z 148.1..149.3
+THICK leg_F_EndLegs.stl samples 7494 nohit 0 thin<1.2 opposed 63 (0.84% of area ~ 16 mm2) hist0.4 [0, 1, 67, 133, 87, 182, 1304, 193, 125, 584, 4818] t=28s
+   CL n=28 (~7 mm2) tmin=1.10 tmed=1.12 at x -14.8..-12.7 y 15.0..17.2 z 55.4..57.0
+   CL n=24 (~6 mm2) tmin=1.10 tmed=1.13 at x -14.8..-12.8 y 12.8..15.0 z 55.4..56.9
+   CL n=9 (~2 mm2) tmin=1.13 tmed=1.15 at x -13.7..-12.3 y 12.9..14.9 z 57.0..58.8
+   CL n=2 (~0 mm2) tmin=1.10 tmed=1.13 at x -13.7..-12.3 y 15.7..16.6 z 57.0..58.8
+THICK leg_F_MidLegs.stl samples 7386 nohit 0 thin<1.2 opposed 68 (0.92% of area ~ 17 mm2) hist0.4 [0, 1, 69, 136, 75, 206, 1424, 560, 310, 556, 4049] t=28s
+   CL n=68 (~17 mm2) tmin=1.06 tmed=1.13 at x -8.8..-5.4 y 27.7..32.3 z 189.1..193.7
+THICK cad_D_EndLegs.stl samples 3240 nohit 0 thin<1.2 opposed 0 (0.00% of area ~ 0 mm2) hist0.4 [0, 0, 0, 0, 15, 65, 760, 70, 46, 58, 2226] t=3s
+THICK cad_D_MidLegs.stl samples 2916 nohit 0 thin<1.2 opposed 0 (0.00% of area ~ 0 mm2) hist0.4 [0, 0, 0, 0, 0, 0, 0, 0, 0, 34, 2882] t=3s
+THICK cad_G_EndLegs.stl samples 5167 nohit 1 thin<1.2 opposed 0 (0.00% of area ~ 0 mm2) hist0.4 [20, 28, 31, 70, 163, 277, 872, 383, 362, 405, 2555] t=6s
+THICK cad_G_MidLegs.stl samples 5212 nohit 2 thin<1.2 opposed 4 (0.08% of area ~ 1 mm2) hist0.4 [24, 26, 40, 131, 360, 415, 821, 290, 237, 378, 2488] t=6s
+   CL n=3 (~1 mm2) tmin=1.19 tmed=1.19 at x 127.9..128.7 y 54.0..55.8 z 150.9..152.2
+   CL n=1 (~0 mm2) tmin=1.18 tmed=1.18 at x 129.5..129.5 y 57.6..57.6 z 149.4..149.4
+## hourglass seat
+  big face n=(0.126,0.000,-0.992) c=(-36.05,22.75,35.47)
+     point -0.6 along normal: in bowl=False in hourglass=True
+     point -0.1 along normal: in bowl=False in hourglass=True
+     point 0.1 along normal: in bowl=True in hourglass=False
+     point 0.6 along normal: in bowl=True in hourglass=False
+  big face n=(-0.126,-0.000,0.992) c=(-36.20,22.75,36.67)
+     point -0.6 along normal: in bowl=False in hourglass=True
+     point -0.1 along normal: in bowl=False in hourglass=True
+     point 0.1 along normal: in bowl=False in hourglass=False
+     point 0.6 along normal: in bowl=False in hourglass=False
+## side clearances (vertex at face centre -> other part)
+  hourglass F1 area=24.5 centre->bowl 0.600 bb=[-54.06 12.52 33.21|-53.91 32.98 34.40]
+  hourglass F2 area=2.5 centre->bowl 0.600 bb=[-54.06 32.98 33.21|-52.40 33.98 34.60]
+  hourglass F3 area=22.3 centre->bowl 0.600 bb=[-52.55 24.25 33.40|-36.65 33.83 36.59]
+  hourglass F4 area=1.4 centre->bowl 0.600 bb=[-36.80 24.25 35.40|-35.45 24.25 36.74]
+  hourglass F5 area=22.3 centre->bowl 0.600 bb=[-35.61 24.25 35.55|-19.70 33.83 38.74]
+  hourglass F6 area=2.5 centre->bowl 0.600 bb=[-19.85 32.98 37.54|-18.19 33.98 38.93]
+  hourglass F7 area=24.5 centre->bowl 0.600 bb=[-18.34 12.52 37.74|-18.19 32.98 38.93]
+  hourglass F8 area=2.5 centre->bowl 0.600 bb=[-19.85 11.52 37.54|-18.19 12.52 38.93]
+  hourglass F9 area=22.3 centre->bowl 0.600 bb=[-35.61 11.67 35.55|-19.70 21.25 38.74]
+  hourglass F10 area=1.4 centre->bowl 0.600 bb=[-36.80 21.25 35.40|-35.45 21.25 36.74]
+  hourglass F11 area=22.3 centre->bowl 0.600 bb=[-52.55 11.67 33.40|-36.65 21.25 36.59]
+  hourglass F12 area=2.5 centre->bowl 0.600 bb=[-54.06 11.52 33.21|-52.40 12.52 34.60]
+  hourglass F13 area=470.5 centre->bowl 0.000 bb=[-53.91 11.52 33.21|-18.19 33.98 37.74]
+  hourglass F14 area=470.5 centre->bowl 1.200 bb=[-54.06 11.52 34.40|-18.34 33.98 38.93]
+  lid F1 area=129.1 centre->bowl 0.150 bb=[-74.07 -8.40 0.00|-9.53 -8.40 2.00]
+  lid F2 area=11.0 centre->bowl 0.150 bb=[-77.95 -8.40 0.00|-74.07 -4.52 2.00]
+  lid F3 area=11.0 centre->bowl 0.150 bb=[-9.53 -8.40 0.00|-5.65 -4.52 2.00]
+  lid F4 area=4474.2 centre->bowl 28.000 bb=[-77.95 -8.40 0.00|-5.65 53.90 0.00]
+  lid F5 area=206.0 centre->bowl 26.000 bb=[-77.95 -8.40 2.00|-5.65 53.90 2.00]
+  lid F6 area=109.1 centre->bowl 0.150 bb=[-77.95 -4.52 0.00|-77.95 50.02 2.00]
+  lid F7 area=109.1 centre->bowl 6.990 bb=[-5.65 -4.52 0.00|-5.65 50.02 2.00]
+  lid F8 area=11.0 centre->bowl 0.150 bb=[-9.53 50.02 0.00|-5.65 53.90 2.00]
+  lid F9 area=129.1 centre->bowl 0.150 bb=[-74.07 53.90 0.00|-9.53 53.90 2.00]
+  lid F10 area=11.0 centre->bowl 0.150 bb=[-77.95 50.02 0.00|-74.07 53.90 2.00]
+  lid F11 area=191.6 centre->bowl 0.150 bb=[-73.74 -7.60 2.00|-9.86 -7.60 5.00]
+  lid F12 area=14.5 centre->bowl 0.150 bb=[-9.86 -7.60 2.00|-6.45 -4.19 5.00]
+  lid F13 area=161.6 centre->bowl 4.493 bb=[-6.45 -4.19 2.00|-6.45 49.69 5.00]
+  lid F14 area=14.5 centre->bowl 0.150 bb=[-9.86 49.69 2.00|-6.45 53.10 5.00]
+  lid F15 area=191.6 centre->bowl 0.150 bb=[-73.74 53.10 2.00|-9.86 53.10 5.00]
+  lid F16 area=14.5 centre->bowl 0.150 bb=[-77.15 49.69 2.00|-73.74 53.10 5.00]
+  lid F17 area=161.6 centre->bowl 0.150 bb=[-77.15 -4.19 2.00|-77.15 49.69 5.00]
+  lid F18 area=14.5 centre->bowl 0.150 bb=[-77.15 -7.60 2.00|-73.74 -4.19 5.00]
+  lid F19 area=251.5 centre->bowl 23.000 bb=[-77.15 -7.60 5.00|-6.45 53.10 5.00]
+  lid F20 area=189.1 centre->bowl 1.150 bb=[-73.32 -6.60 2.00|-10.28 -6.60 5.00]
+  lid F21 area=12.0 centre->bowl 1.150 bb=[-10.28 -6.60 2.00|-7.45 -3.77 5.00]
+  lid F22 area=159.1 centre->bowl 4.635 bb=[-7.45 -3.77 2.00|-7.45 49.27 5.00]
+  lid F23 area=12.0 centre->bowl 1.150 bb=[-10.28 49.27 2.00|-7.45 52.10 5.00]
+  lid F24 area=189.1 centre->bowl 1.150 bb=[-73.32 52.10 2.00|-10.28 52.10 5.00]
+  lid F25 area=12.0 centre->bowl 1.150 bb=[-76.15 49.27 2.00|-73.32 52.10 5.00]
+  lid F26 area=159.1 centre->bowl 1.150 bb=[-76.15 -3.77 2.00|-76.15 49.27 5.00]
+  lid F27 area=12.0 centre->bowl 1.150 bb=[-76.15 -6.60 2.00|-73.32 -3.77 5.00]
+  lid F28 area=4016.7 centre->bowl 26.000 bb=[-76.15 -6.60 2.00|-7.45 52.10 2.00]
+## bowl wall under/around: bowl bbox z at hourglass, top surface
+  column x=-36 y=22.75 bowl material z spans [(28.0, 35.48)]
+  column x=-50 y=15.00 bowl material z spans [(28.0, 33.71)]
+  column x=-20 y=30.00 bowl material z spans [(28.0, 37.51)]
+  column x=-36 y=5.00 bowl material z spans [(28.0, 35.48)]
+  column x=-70 y=22.75 bowl material z spans [(28.0, 31.18)]
+  column x=-10 y=22.75 bowl material z spans [(28.0, 38.77)]
+## per-face area: B-rep vs tessellation
+  F_MidLegs vol 2010.60 shell closed True solids 1 free edges? 52
+  F_EndLegs vol 2100.56 shell closed True solids 1 free edges? 55
+  G_EndLegs vol 1492.48 shell closed True solids 1 free edges? 16
+  G_MidLegs vol 1487.07 shell closed True solids 1 free edges? 16
+  B_EndLegs vol 2068.64 shell closed True solids 1 free edges? 68
+  B_MidLegs vol 2102.26 shell closed True solids 1 free edges? 52
+  D_MidLegs vol 936.62 shell closed True solids 1 free edges? 0
+DONE

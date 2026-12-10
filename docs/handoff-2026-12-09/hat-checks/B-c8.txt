@@ -1,0 +1,78 @@
+== hat_body_hole.py 2026-12-09 15:32:28
+source /home/null/Projects/spider-bot/cad/spoide_center_body.FCStd sha256 3a34cea2b8713399 mtime 2026-12-09 08:36:01
+source /home/null/Projects/spider-bot/cad/spoide_assembly.FCStd sha256 7644698d1750eb4c mtime 2026-12-09 14:29:08
+CenterBody Tip before: RailCornerBevel ; CableChannel Suppressed: True
+objects touched/invalid on load: none
+placements: asm HalfA_placed Placement [Pos=(0,22.75,38), Yaw-Pitch-Roll=(0,0,-90)], asm HalfB Placement [Pos=(0,22.75,38), Yaw-Pitch-Roll=(0,0,-90)], cb HalfB Placement [Pos=(0,22.75,38), Yaw-Pitch-Roll=(0,0,-90)], cb HalfA_placed Placement [Pos=(0,22.75,38), Yaw-Pitch-Roll=(0,0,-90)]
+world cylinder bbox x 68.0000..74.0000 y 19.7500..25.7500 z -0.0000..38.0000, volume 1074.4247 (pi r2 h = 1074.4247)
+asm HalfA_placed local: 101 faces, 101 after removeSplitter (already refined: True)
+staged HalfA_placed -> /tmp/hat/stage/HalfA_placed.brep: local vol 54140.9848; after o.Shape=brep, o.Placement=Placement [Pos=(0,22.75,38), Yaw-Pitch-Roll=(0,0,-90)]: world vol 54140.9848 vs (old world cut world cylinder) 54140.9848, verts 208 vs 208, sorted rounded lists equal True, max vertex distance 6.09e-14
+asm HalfB local: 101 faces, 101 after removeSplitter (already refined: True)
+staged HalfB -> /tmp/hat/stage/HalfB.brep: local vol 54140.9848; after o.Shape=brep, o.Placement=Placement [Pos=(0,22.75,38), Yaw-Pitch-Roll=(0,0,-90)]: world vol 54140.9848 vs (old world cut world cylinder) 54140.9848, verts 208 vs 208, sorted rounded lists equal True, max vertex distance 2.04e-13
+after asm.recompute(): HalfA_placed state ['Up-to-date'], still equal to old cut cylinder (max vertex distance 6.09e-14)
+after asm.recompute(): HalfB state ['Up-to-date'], still equal to old cut cylinder (max vertex distance 2.04e-13)
+add_cable_hole: {'prev_tip': 'RailCornerBevel', 'tip': 'CableHole', 'base': 'RailCornerBevel', 'refine': True, 'body_vol_before': 54596.23225323265, 'body_vol_after': 54140.984775480734, 'axis_point_inside_before': True, 'axis_point_inside_after': False, 'feature_state': ['Up-to-date'], 'feature_valid': True, 'local_axis': (0.0, 1.0, -2.220446049250313e-16)}
+CableHole: Radius 3.0 mm Height 38.0 mm Angle 360.0 deg Placement Placement [Pos=(71,0,0), Yaw-Pitch-Roll=(0,-0,-90)] Label CableHole, BaseFeature RailCornerBevel, MapMode Deactivated
+  Rail             state ['Up-to-date'] valid True Suppressed False vol 54675.1237
+  RailTopBevel     state ['Up-to-date'] valid True Suppressed False vol 54631.5756
+  RailBottomBevel  state ['Up-to-date'] valid True Suppressed False vol 54623.3675
+  RailCornerBevel  state ['Up-to-date'] valid True Suppressed False vol 54596.2323
+  CableChannel     state ['Up-to-date'] valid True Suppressed True vol 55591.1870
+  CableHole        state ['Up-to-date'] valid True Suppressed False vol 54140.9848
+  HalfB            state ['Up-to-date'] valid True vol 54140.9848 (before 54596.2323)
+  HalfA            state ['Up-to-date'] valid True vol 54140.9848 (before nan)
+  HalfA_placed     state ['Up-to-date'] valid True vol 54140.9848 (before 54596.2323)
+  SpiderCenter     state ['Up-to-date'] valid True vol 117609.4696 (before nan)
+all objects in the center body copy valid and up to date: True 
+all objects in the assembly copy valid and up to date: True 
+cross-check HalfA_placed: parametric vol 54140.9848, staged vol 54140.9848, diff 5.57e-08; verts 208 vs 208, max vertex distance 2.13e-13; same world placement True
+cross-check HalfB: parametric vol 54140.9848, staged vol 54140.9848, diff 8.37e-10; verts 208 vs 208, max vertex distance 2.01e-13; same world placement True
+manifest written: /tmp/hat/stage/manifest.json
+  spoide_center_body/HalfB before {'volume': 54596.232, 'nverts': 204, 'hash': 'e440f2729c63388b'} after {'volume': 54140.985, 'nverts': 208, 'hash': 'd5810b9600a25125'}
+  spoide_center_body/HalfA_placed before {'volume': 54596.232, 'nverts': 204, 'hash': 'd8a071e2bef33070'} after {'volume': 54140.985, 'nverts': 208, 'hash': 'a786e50e86b8c87c'}
+  spoide_assembly/HalfA_placed before {'volume': 54596.232, 'nverts': 204, 'hash': 'd8a071e2bef33070'} after {'volume': 54140.985, 'nverts': 208, 'hash': 'a786e50e86b8c87c'}
+  spoide_assembly/HalfB before {'volume': 54596.232, 'nverts': 204, 'hash': 'e440f2729c63388b'} after {'volume': 54140.985, 'nverts': 208, 'hash': 'd5810b9600a25125'}
+
+== C8 cable hole (all on the solids; assembly halves, robot frame)
+-- before the cut: cylinder z 7.5..38 in solid
+  r 3.0: cylinder volume 862.3672, common with the two halves 862.3672, missing 0.0000
+  r 4.0: cylinder volume 1533.0972, common with the two halves 1533.0972, missing 0.0000
+  r 5.0: cylinder volume 2395.4644, common with the two halves 2395.4644, missing 0.0000
+  r 6.0: cylinder volume 3449.4687, common with the two halves 3449.4687, missing 0.0000
+-- before the cut: wall from the hole (r 3, z 7.5..38) to the servo cavities, measured on the solid
+  side B rear (x 52.5..64.75) cavity void bbox x 52.500..64.750 y 25.500..45.500 z 7.500..35.500: wall in x between the cavity face and the hole's extreme x 3.2500; true min distance hole -> cavity 3.8283 (hole point (68.254, 23.958, 7.500), cavity corner point (64.750, 25.500, 7.500))
+  side B front (x 77.5..89.75) cavity void bbox x 77.500..89.750 y 25.500..45.500 z 7.500..35.500: wall in x between the cavity face and the hole's extreme x 3.5000; true min distance hole -> cavity 4.0578 (hole point (73.763, 23.919, 7.500), cavity corner point (77.500, 25.500, 7.500))
+  side A rear (x 52.5..64.75) cavity void bbox x 52.500..64.750 y -0.000..20.000 z 7.500..35.500: wall in x between the cavity face and the hole's extreme x 3.2500; true min distance hole -> cavity 3.8283 (hole point (68.254, 21.542, 7.500), cavity corner point (64.750, 20.000, 7.500))
+  side A front (x 77.5..89.75) cavity void bbox x 77.500..89.750 y 0.000..20.000 z 7.500..35.500: wall in x between the cavity face and the hole's extreme x 3.5000; true min distance hole -> cavity 4.0578 (hole point (73.763, 21.581, 7.500), cavity corner point (77.500, 20.000, 7.500))
+-- after the cut
+  HalfA_placed: valid True, solids 1, shells 1, shell closed True; mesh 0.03: 2126 facets, solid True, self-intersections False, non-manifolds False
+  HalfB: valid True, solids 1, shells 1, shell closed True; mesh 0.03: 2126 facets, solid True, self-intersections False, non-manifolds False
+  expected removed per half = half cylinder above the arch apex pi*9/2*(38 - 7.0711) = 437.2475 + trimmed shoulders (z 4.0711..7.0711) 2r^3/3 = 18.0000 -> 455.2475
+  HalfA_placed: volume 54596.2323 -> 54140.9848, removed 455.2475; old common cylinder 455.2475; expected 455.2475 (diff 0.0000)
+  HalfB: volume 54596.2323 -> 54140.9848, removed 455.2475; old common cylinder 455.2475; expected 455.2475 (diff 0.0000)
+-- the hole is open: points on the axis (71, 22.75, z), inside? (False = open)
+  z  37.9: before A True B True | after A False B False
+  z  30.0: before A True B True | after A False B False
+  z  20.0: before A True B True | after A False B False
+  z  10.0: before A True B True | after A False B False
+  z   7.2: before A True B True | after A False B False
+  z   6.0: before A False B False | after A False B False
+  z   4.0: before A False B False | after A False B False
+  z   2.0: before A False B False | after A False B False
+  z   0.5: before A False B False | after A False B False
+-- section at z 20 (cut halves): circular edges
+  HalfA_placed: circle arc centre (71.000000, 22.750000, 20.000000) radius 3.000000, arc 180.000 deg, endpoints (74.0, 22.75, 20.0) (68.0, 22.75, 20.0)
+  HalfB: circle arc centre (71.000000, 22.750000, 20.000000) radius 3.000000, arc 180.000 deg, endpoints (68.0, 22.75, 20.0) (74.0, 22.75, 20.0)
+  total arc of the circle edges: 360.000 deg
+-- opening into the channel: open width in y on the line x 71 (solid intervals from both halves)
+  z 6.5: before y 22.1789..23.3211 open 1.1421 | after y 19.7500..25.7500 open 6.0000  (diamond flank 2*(7.0711-z) = 1.1421)
+  z 6.0: before y 21.6789..23.8211 open 2.1421 | after y 19.7500..25.7500 open 6.0000  (diamond flank 2*(7.0711-z) = 2.1421)
+  z 5.0: before y 20.6789..24.8211 open 4.1421 | after y 19.7500..25.7500 open 6.0000  (diamond flank 2*(7.0711-z) = 4.1421)
+  z 4.0: before y 19.6789..25.8211 open 6.1421 | after y 19.6789..25.8211 open 6.1421  (diamond flank 2*(7.0711-z) = 6.1421)
+-- nothing else changed
+  HalfA_placed: old - new 455.2475, old common cylinder 455.2475, new - old 0.000000, (old - new) outside the cylinder 0.000000
+  HalfB: old - new 455.2475, old common cylinder 455.2475, new - old 0.000000, (old - new) outside the cylinder 0.000000
+-- mirror images about y 22.75
+  HalfB mirrored vs HalfA_placed (after): volumes 54140.9848 vs 54140.9848, verts 208 vs 208, max vertex distance 1.85e-13, symmetric difference volume 0.000000
+-- coaxial with the hat base floor hole (/tmp/hat/out/Hat_Base.brep)
+  base cylindrical face r 3.0000 axis (0.000,0.000,1.000) through (71.000000, 22.750000), z 38.000..42.100; offset from (71, 22.75) 0.00e+00

@@ -1,0 +1,6 @@
+pose pairs covered: (120, 120, 16, 16) rows i0.. [0]
+global minimum (coarse, 0.4 mm clouds): inf
+   at poses 0 0
+fraction of pose pairs with anything within 2.0: 0.0000, within 1.0: 0.0000, within 0.5: 0.00000
+saved pose pair (0, 30) coarse min inf
+== closest part pairs, any timing (leg A part - leg B part): coarse min; exact refine (dist, poseA, poseB, where, penetrating samples)

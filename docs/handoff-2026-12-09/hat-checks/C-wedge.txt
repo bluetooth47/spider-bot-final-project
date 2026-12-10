@@ -1,0 +1,16 @@
+report only. Base top face z 52 (area 234.54), its outer edge: x 62.800..92.250, y 0.250..45.250, length 148.90
+rays start 0.02 inside the outer edge (avoids grazing faces flush with the walls); shell mesh deflection 0.01
+INFO  perimeter samples                                              595 every 0.250, 564 under the shell, 31 with no shell above (outside the brim in plan)
+INFO  wedge height (base top edge to brim underside), left y min side max 3.355 at (64.17, 0.27), min 3.354 at (91.00, 0.27); open area on that wall 90.66 mm2 over 27.03 of edge
+INFO  wedge height (base top edge to brim underside), right y max side max 3.355 at (90.88, 45.23), min 3.354 at (64.05, 45.23); open area on that wall 90.66 mm2 over 27.03 of edge
+INFO  wedge height (base top edge to brim underside), rear x min side max 2.938 at (62.82, 44.50), min 0.000 at (62.82, 35.72); open area on that wall 23.92 mm2 over 43.54 of edge
+    closed (shell within 0.01 of the base top) over 26.03 of that edge, y/x span 9.91..35.72
+INFO  wedge height (base top edge to brim underside), front x max side max 2.938 at (92.23, 1.00), min 0.000 at (92.23, 9.78); open area on that wall 23.92 mm2 over 43.54 of edge
+    closed (shell within 0.01 of the base top) over 26.03 of that edge, y/x span 9.78..35.59
+INFO  largest wedge height                                           3.355 at (90.88, 45.23, 52.00)
+base rim outside the brim in plan (no shell straight above), 4 places:
+    edge length 2.00, from (63.80, 45.23) to (62.82, 44.75), sticks out up to 0.575 (horizontal, to the nearest shell mesh vertex) at (62.82, 45.23)
+    edge length 2.00, from (62.82, 0.88) to (63.92, 0.27), sticks out up to 0.533 (horizontal, to the nearest shell mesh vertex) at (62.92, 0.27)
+    edge length 1.75, from (91.25, 0.27) to (92.23, 0.75), sticks out up to 0.577 (horizontal, to the nearest shell mesh vertex) at (92.23, 0.27)
+    edge length 2.00, from (92.23, 44.62) to (91.13, 45.23), sticks out up to 0.549 (horizontal, to the nearest shell mesh vertex) at (92.13, 45.23)
+---- wedge: 0 checks, 0 FAIL, 0.9 s

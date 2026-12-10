@@ -1,0 +1,38 @@
+## mirrors vs reflected originals, exact surface deviation (mesh deflection 0.03 each)
+   D_EndLegs: 0.0000 / 0.0000
+   D_MidLegs: 0.0025 / 0.0025
+   B_EndLegs: 0.0000 / 0.0000
+   B_MidLegs: 0.0000 / 0.0000
+   F_EndLegs: 0.0144 / 0.0148
+   F_MidLegs: 0.0279 / 0.0273
+   G_EndLegs: 0.0196 / 0.0223
+   G_MidLegs: 0.0000 / 0.0000
+## side-A horns vs side-B horns mirrored about y = 22.75
+   Leg1: 0.0067 / 0.0063
+   Leg2: 0.0051 / 0.0054
+   Leg3: 0.0067 / 0.0063
+   Leg4: 0.0069 / 0.0063
+## assembly middle-leg D copies vs D_MidLegs_Shape placed by the frames (legs 2: pose 0; legs 3: mirror of pose p about x = 46.125)
+   Leg2_B_D vs pose 0: 0.0028 / 0.0028
+   Leg2_A_D vs pose 0 mirrored y: 0.0030 / 0.0028
+   Leg3_B_D: nearest pose 30 (centroid error 0.0002); surface vs mirror(x=46.125) of pose 30: 0.0031 / 0.0031
+      Leg3_B_G vs mirror of pose 30: 0.0012 / 0.0012
+      Leg3_B_B vs mirror of pose 30: 0.0010 / 0.0010
+      Leg3_B_F vs mirror of pose 30: 0.0188 / 0.0213
+      Leg3_B_E vs mirror of pose 30: 0.0067 / 0.0067
+   Leg4_B_D: nearest pose 30 (centroid error 0.0003); surface vs mirror(x=46.125) of pose 30: 0.0005 / 0.0005
+      Leg4_B_G vs mirror of pose 30: 0.0229 / 0.0245
+      Leg4_B_B vs mirror of pose 30: 0.0006 / 0.0006
+      Leg4_B_F vs mirror of pose 30: 0.0014 / 0.0014
+      Leg4_B_E vs mirror of pose 30: 0.0063 / 0.0069
+## legs 1 and 2 (side B) vs pose 0 of the frames file
+   Leg1_B_D vs pose 0: 0.0005 / 0.0005
+   Leg1_B_G vs pose 0: 0.0232 / 0.0238
+   Leg1_B_B vs pose 0: 0.0006 / 0.0006
+   Leg1_B_F vs pose 0: 0.0010 / 0.0010
+   Leg1_B_E vs pose 0: 0.0000 / 0.0000
+   Leg2_B_D vs pose 0: 0.0028 / 0.0028
+   Leg2_B_G vs pose 0: 0.0137 / 0.0195
+   Leg2_B_B vs pose 0: 0.0005 / 0.0005
+   Leg2_B_F vs pose 0: 0.0194 / 0.0171
+   Leg2_B_E vs pose 0: 0.0000 / 0.0000

@@ -1,0 +1,64 @@
+C11 lip fit, shell seated. Shell crop inside the crown footprint, z 51.5..55: faces {'Plane': 43}
+  faces of the base cropped to z >= 52 (lips, ribs, and the part of the walls' inner faces above 52): 42
+  lip  Plane n(-0.00,-1.00,-0.00) x 89.850..90.850 y 11.650..11.650 z 52.000..53.500 -> nearest shell face 0.1000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  lip  Plane n(1.00,-0.00,-0.00) x 90.850..90.850 y 11.650..13.600 z 52.000..52.900 -> nearest shell face 0.1000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  lip  Plane n(0.71,0.00,0.71) x 90.250..90.850 y 11.650..33.850 z 52.900..53.500 -> nearest shell face 0.1000  Plane n(0.00,1.00,0.00) x 89.750..90.950 y 11.550..11.550 z 52.000..53.600
+  lip  Plane n(-0.00,-0.00,1.00) x 89.850..90.250 y 11.650..33.850 z 53.500..53.500 -> nearest shell face 0.1000  Plane n(1.00,0.00,-0.00) x 89.750..89.750 y 11.550..19.450 z 52.000..53.600
+  lip  Plane n(-1.00,-0.00,-0.00) x 89.850..89.850 y 11.650..33.850 z 52.000..53.500 -> nearest shell face 0.1000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  lip  Plane n(0.00,1.00,0.00) x 89.850..90.850 y 33.850..33.850 z 52.000..53.500 -> nearest shell face 0.1000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  lip  Plane n(1.00,-0.00,-0.00) x 90.850..90.850 y 31.900..33.850 z 52.000..52.900 -> nearest shell face 0.1000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(0.00,1.00,0.00) x 90.850..91.050 y 31.900..31.900 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(1.00,0.00,-0.00) x 91.050..91.050 y 31.100..31.900 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(-0.00,-1.00,-0.00) x 90.850..91.050 y 31.100..31.100 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  lip  Plane n(1.00,-0.00,-0.00) x 90.850..90.850 y 23.150..31.100 z 52.000..52.900 -> nearest shell face 0.1000  Plane n(-1.00,0.00,0.00) x 90.950..90.950 y 11.550..33.950 z 52.000..53.000
+  rib  Plane n(0.00,1.00,0.00) x 90.850..91.050 y 23.150..23.150 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(1.00,0.00,-0.00) x 91.050..91.050 y 22.350..23.150 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(-0.00,-1.00,-0.00) x 90.850..91.050 y 22.350..22.350 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  lip  Plane n(1.00,-0.00,-0.00) x 90.850..90.850 y 14.400..22.350 z 52.000..52.900 -> nearest shell face 0.1000  Plane n(-1.00,0.00,0.00) x 90.950..90.950 y 11.550..33.950 z 52.000..53.000
+  rib  Plane n(0.00,1.00,0.00) x 90.850..91.050 y 14.400..14.400 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(1.00,0.00,-0.00) x 91.050..91.050 y 13.600..14.400 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(-0.00,-1.00,-0.00) x 90.850..91.050 y 13.600..13.600 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(0.00,0.00,1.00) x 90.850..91.050 y 13.600..14.400 z 52.900..52.900 -> nearest shell face 0.0000  Plane n(-1.00,0.00,0.00) x 90.950..90.950 y 11.550..33.950 z 52.000..53.000
+  rib  Plane n(0.00,0.00,1.00) x 90.850..91.050 y 22.350..23.150 z 52.900..52.900 -> nearest shell face 0.0000  Plane n(-1.00,0.00,0.00) x 90.950..90.950 y 11.550..33.950 z 52.000..53.000
+  rib  Plane n(0.00,0.00,1.00) x 90.850..91.050 y 31.100..31.900 z 52.900..52.900 -> nearest shell face 0.0000  Plane n(-1.00,0.00,0.00) x 90.950..90.950 y 11.550..33.950 z 52.000..53.000
+  lip  Plane n(0.00,1.00,0.00) x 63.600..64.600 y 33.850..33.850 z 52.000..53.500 -> nearest shell face 0.1000  Plane n(0.00,-1.00,0.00) x 63.500..82.550 y 33.950..33.950 z 52.000..53.687
+  lip  Plane n(1.00,0.00,-0.00) x 64.600..64.600 y 11.650..33.850 z 52.000..53.500 -> nearest shell face 0.1000  Plane n(0.00,-1.00,0.00) x 63.500..82.550 y 33.950..33.950 z 52.000..53.687
+  lip  Plane n(-0.00,-0.00,1.00) x 64.200..64.600 y 11.650..33.850 z 53.500..53.500 -> nearest shell face 0.1000  Plane n(0.00,-1.00,0.00) x 63.500..82.550 y 33.950..33.950 z 52.000..53.687
+  lip  Plane n(-0.71,-0.00,0.71) x 63.600..64.200 y 11.650..33.850 z 52.900..53.500 -> nearest shell face 0.1000  Plane n(0.00,-1.00,0.00) x 63.500..82.550 y 33.950..33.950 z 52.000..53.687
+  lip  Plane n(-1.00,-0.00,0.00) x 63.600..63.600 y 31.900..33.850 z 52.000..52.900 -> nearest shell face 0.1000  Plane n(0.00,-1.00,0.00) x 63.500..82.550 y 33.950..33.950 z 52.000..53.687
+  lip  Plane n(-0.00,-1.00,-0.00) x 63.600..64.600 y 11.650..11.650 z 52.000..53.500 -> nearest shell face 0.1000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  lip  Plane n(-1.00,-0.00,0.00) x 63.600..63.600 y 11.650..13.600 z 52.000..52.900 -> nearest shell face 0.1000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(-0.00,-1.00,-0.00) x 63.400..63.600 y 13.600..13.600 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(-1.00,-0.00,0.00) x 63.400..63.400 y 13.600..14.400 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(0.00,1.00,0.00) x 63.400..63.600 y 14.400..14.400 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  lip  Plane n(-1.00,-0.00,0.00) x 63.600..63.600 y 14.400..22.350 z 52.000..52.900 -> nearest shell face 0.1000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(-0.00,-1.00,-0.00) x 63.400..63.600 y 22.350..22.350 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(-1.00,-0.00,0.00) x 63.400..63.400 y 22.350..23.150 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(0.00,1.00,0.00) x 63.400..63.600 y 23.150..23.150 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  lip  Plane n(-1.00,-0.00,0.00) x 63.600..63.600 y 23.150..31.100 z 52.000..52.900 -> nearest shell face 0.1000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(-0.00,-1.00,-0.00) x 63.400..63.600 y 31.100..31.100 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(-1.00,-0.00,0.00) x 63.400..63.400 y 31.100..31.900 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(0.00,1.00,0.00) x 63.400..63.600 y 31.900..31.900 z 52.000..52.900 -> nearest shell face 0.0000  Plane n(0.00,0.00,-1.00) x 62.850..92.200 y 9.800..35.700 z 52.000..52.000
+  rib  Plane n(0.00,0.00,1.00) x 63.400..63.600 y 13.600..14.400 z 52.900..52.900 -> nearest shell face 0.0000  Plane n(1.00,0.00,-0.00) x 63.500..63.500 y 11.550..33.950 z 52.000..53.000
+  rib  Plane n(0.00,0.00,1.00) x 63.400..63.600 y 22.350..23.150 z 52.900..52.900 -> nearest shell face 0.0000  Plane n(1.00,0.00,-0.00) x 63.500..63.500 y 11.550..33.950 z 52.000..53.000
+  rib  Plane n(0.00,0.00,1.00) x 63.400..63.600 y 31.100..31.900 z 52.900..52.900 -> nearest shell face 0.0000  Plane n(1.00,0.00,-0.00) x 63.500..63.500 y 11.550..33.950 z 52.000..53.000
+PASS  rear lip rear (locating) face x 63.60 -> rabbet x 63.50        measured 0.1000 0.1000 0.1000 0.1000 (4 faces)   limit 0.10 ± 0.005
+PASS  front lip front (locating) face x 90.85 -> rabbet x 90.95      measured 0.1000 0.1000 0.1000 0.1000 (4 faces)   limit 0.10 ± 0.005
+PASS  front lip inner face x 89.85 -> fork foot x 89.75              measured 0.1000 (1 faces)   limit 0.10 ± 0.005
+PASS  lip ends y 11.65 -> rabbet end y 11.55                         measured 0.1000 0.1000 (2 faces)   limit 0.10 ± 0.005
+PASS  lip ends y 33.85 -> rabbet end y 33.95                         measured 0.1000 0.1000 (2 faces)   limit 0.10 ± 0.005
+PASS  lip tops z 53.5 -> rabbet flat z 53.6                          measured 0.1000 0.1000 (2 faces)   limit 0.10 ± 0.005
+INFO  lip chamfer x 90.25..90.85 y 11.65..33.85 z 52.90..53.50 -> rabbet slope (45 deg faces) 0.1414 to the slope faces (4); nearest shell face of any kind 0.1000
+INFO  lip chamfer x 63.60..64.20 y 11.65..33.85 z 52.90..53.50 -> rabbet slope (45 deg faces) 0.1414 to the slope faces (4); nearest shell face of any kind 0.1000
+INFO  rear lip inner face x 64.60 (rabbet open to the cavity)        nearest shell face 0.1000: Plane n(0.00,-1.00,0.00) x 63.500..82.550 y 33.950..33.950 z 52.000..53.687
+PASS  seat contact area on z 52, rear                                measured 21.920 mm2   limit > 0 (reported)
+PASS  seat contact area on z 52, front                               measured 37.000 mm2   limit > 0 (reported)
+INFO  seat contact area on z 52, all pairs                           59.440 mm2 (base rim faces 1, shell seat faces 1)
+  base ∩ shell pieces: 0.07200 at x 63.400..63.500 y 31.100..31.900 z 52.000..52.900; 0.07200 at x 63.400..63.500 y 22.350..23.150 z 52.000..52.900; 0.07200 at x 63.400..63.500 y 13.600..14.400 z 52.000..52.900; 0.07200 at x 90.950..91.050 y 13.600..14.400 z 52.000..52.900; 0.07200 at x 90.950..91.050 y 22.350..23.150 z 52.000..52.900; 0.07200 at x 90.950..91.050 y 31.100..31.900 z 52.000..52.900
+PASS  base ∩ shell = crush ribs only                                 measured 0.432000 mm3 in 6 pieces (6 at the rib zones, 0 elsewhere)   limit 0.432 in exactly 6, all at ribs
+  base without the proud rib material: volume 5436.4942 (base 5437.3606, removed 0.8664); overlap with the seated shell 0.000000
+PASS  shell free shift +x before a non-rib contact                   measured 0.1000 (bisected 0.1000..0.1000), first contact at x 89.85..89.85 y 11.65..19.45 z 52.00..53.50; x 89.85..89.85 y 26.05..33.85 z 52.00..53.50; x 63.60..63.60 y 11.65..33.85 z 52.00..52.90   limit 0.10 ± 0.005
+PASS  shell free shift -x before a non-rib contact                   measured 0.1000 (bisected 0.1000..0.1000), first contact at x 90.85..90.85 y 11.65..33.85 z 52.00..52.90   limit 0.10 ± 0.005
+PASS  shell free shift +y before a non-rib contact                   measured 0.1000 (bisected 0.1000..0.1000), first contact at x 63.60..64.60 y 11.65..11.65 z 52.00..53.50; x 89.85..90.85 y 11.65..11.65 z 52.00..53.50   limit 0.10 ± 0.005
+PASS  shell free shift -y before a non-rib contact                   measured 0.1000 (bisected 0.1000..0.1000), first contact at x 63.60..64.60 y 33.85..33.85 z 52.00..53.50; x 89.85..90.85 y 33.85..33.85 z 52.00..53.50   limit 0.10 ± 0.005
+---- c11: 13 checks, 0 FAIL, 34.7 s

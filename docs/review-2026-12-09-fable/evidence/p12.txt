@@ -1,0 +1,20 @@
+== B_EndLegs: crescent web in the gap layer y 12.7..17.3: 457 facets, r 4.800..7.500, angles -165.1..-34.9 (centre -100.0, span 130.2); y extent 12.700..17.300
+   material beyond r 4.85: angles -163.8..-36.2; outer radius max 7.500
+   D swing in the B frame: +46.80 .. +93.97 deg (poses 30, 90)
+   D (whole part) to the crescent web: min 0.294 at pose 18 (D point at r 4.50 from the knee axis, part-frame [-1.7, 14.17, -4.17])
+   D's bar (r > 4.6 from the knee axis) to the crescent web: min 2.645 at pose 30 (part-frame [4.63, 13.8, -0.19])
+== F_EndLegs: crescent web in the gap layer y 12.7..17.3: 442 facets, r 4.800..7.500, angles 3.7..126.3 (centre 65.0, span 122.6); y extent 12.700..17.300
+   material beyond r 4.85: angles 5.0..121.0; outer radius max 7.500
+   D swing in the F frame: -120.18 .. -86.47 deg (poses 30, 90)
+   D (whole part) to the crescent web: min 0.295 at pose 49 (D point at r 4.50 from the knee axis, part-frame [-0.59, 14.54, 4.46])
+   D's bar (r > 4.6 from the knee axis) to the crescent web: min 3.307 at pose 90 (part-frame [3.68, 13.8, -2.81])
+== B_MidLegs: crescent web in the gap layer y 27.7..32.3: 451 facets, r 4.800..7.500, angles -161.6..-34.4 (centre -98.0, span 127.2); y extent 27.700..32.300
+   material beyond r 4.85: angles -160.3..-35.7; outer radius max 7.500
+   D swing in the B frame: +23.10 .. +80.10 deg (poses 90, 30)
+   D (whole part) to the crescent web: min 0.294 at pose 100 (D point at r 4.50 from the knee axis, part-frame [1.3, 29.17, -4.31])
+   D's bar (r > 4.6 from the knee axis) to the crescent web: min 0.706 at pose 90 (part-frame [4.16, 28.98, -2.03])
+== F_MidLegs: crescent web in the gap layer y 27.7..32.3: 489 facets, r 4.800..10.545, angles 3.7..139.5 (centre 71.6, span 135.7); y extent 27.700..32.300
+   material beyond r 4.85: angles 5.0..139.5; outer radius max 10.545
+   D swing in the F frame: -152.56 .. -104.26 deg (poses 90, 30)
+   D (whole part) to the crescent web: min 0.294 at pose 27 (D point at r 4.50 from the knee axis, part-frame [0.77, 31.02, 4.43])
+   D's bar (r > 4.6 from the knee axis) to the crescent web: min 2.603 at pose 90 (part-frame [-4.3, 28.98, 1.71])

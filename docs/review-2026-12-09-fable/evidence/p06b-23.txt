@@ -1,0 +1,12 @@
+pose pairs covered: (120, 120, 16, 16) rows i0.. [0, 20, 45, 75]
+global minimum (coarse, 0.4 mm clouds): 3.001
+   at poses 60 60
+fraction of pose pairs with anything within 2.0: 0.0000, within 1.0: 0.0000, within 0.5: 0.00000
+saved pose pair (0, 30) coarse min inf
+== closest part pairs, any timing (leg A part - leg B part): coarse min; exact refine (dist, poseA, poseB, where, penetrating samples)
+   F     -F      coarse 3.001 at (60, 60) | exact 3.001 at poses (60,60) at [44.62, 65.5, 13.45] pen 0
+   E     -E      coarse 3.011 at (60, 60) | exact 3.011 at poses (60,60) at [44.62, 55.0, 13.28] pen 0
+   F     -K4out  coarse 4.595 at (60, 60) | (fastener dummy: cloud distance)
+   K4out -F      coarse 4.595 at (60, 60) | (fastener dummy: cloud distance)
+   F     -E      coarse 4.659 at (60, 60) | exact 4.658 at poses (60,60) at [49.13, 62.2, 13.43] pen 0
+   E     -F      coarse 4.659 at (60, 60) | exact 4.658 at poses (60,60) at [43.12, 62.2, 13.43] pen 0

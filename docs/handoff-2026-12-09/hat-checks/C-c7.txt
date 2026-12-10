@@ -1,0 +1,144 @@
+C7 leg sweep: 40 objects x 120 poses against the hat shell and base (point clouds, cKDTree)
+frames /home/null/Projects/spider-bot/docs/leg-config/frames-from-cad.json; legs 3/4 = frames mirrored x -> 92.25 - x; side A = same x-z motion
+hat points shell  568583  bbox x 50.53..104.53 y -3.25..48.75 z 52.00..70.50
+hat points brim   271337  bbox x 50.53..104.53 y -3.25..48.75 z 52.00..59.80
+hat points base  1023812  bbox x 62.80..92.25 y 0.25..45.25 z 38.00..53.50
+
+GUARD: saved pose j of each object from its pin-hole centres (limit 0.02 mm)
+  Leg1_A_B   pins 3 (need 3: 6,8,2)  saved pose j 0  residual 0.0004  ok
+  Leg1_A_D   pins 2 (need 2: 6,7)  saved pose j 0  residual 0.0006  ok
+  Leg1_A_F   pins 3 (need 3: 7,9,4)  saved pose j 0  residual 0.0007  ok
+  Leg1_A_G   pins 2 (need 2: 8,9)  saved pose j 0  residual 0.0004  ok
+  Leg1_A_E   pins 2 (need 2: 1,4)  saved pose j 0  residual 0.0000  ok
+  Leg1_B_B   pins 3 (need 3: 6,8,2)  saved pose j 0  residual 0.0004  ok
+  Leg1_B_D   pins 2 (need 2: 6,7)  saved pose j 0  residual 0.0006  ok
+  Leg1_B_F   pins 3 (need 3: 7,9,4)  saved pose j 0  residual 0.0007  ok
+  Leg1_B_G   pins 2 (need 2: 8,9)  saved pose j 0  residual 0.0004  ok
+  Leg1_B_E   pins 2 (need 2: 1,4)  saved pose j 0  residual 0.0000  ok
+  Leg2_A_B   pins 3 (need 3: 6,8,2)  saved pose j 0  residual 0.0005  ok
+  Leg2_A_D   pins 2 (need 2: 6,7)  saved pose j 0  residual 0.0004  ok
+  Leg2_A_F   pins 3 (need 3: 7,9,4)  saved pose j 0  residual 0.0005  ok
+  Leg2_A_G   pins 2 (need 2: 8,9)  saved pose j 0  residual 0.0005  ok
+  Leg2_A_E   pins 2 (need 2: 1,4)  saved pose j 0  residual 0.0000  ok
+  Leg2_B_B   pins 3 (need 3: 6,8,2)  saved pose j 0  residual 0.0005  ok
+  Leg2_B_D   pins 2 (need 2: 6,7)  saved pose j 0  residual 0.0004  ok
+  Leg2_B_F   pins 3 (need 3: 7,9,4)  saved pose j 0  residual 0.0005  ok
+  Leg2_B_G   pins 2 (need 2: 8,9)  saved pose j 0  residual 0.0005  ok
+  Leg2_B_E   pins 2 (need 2: 1,4)  saved pose j 0  residual 0.0000  ok
+  Leg3_A_B   pins 3 (need 3: 6,8,2)  saved pose j 30  residual 0.0012  ok
+  Leg3_A_D   pins 2 (need 2: 6,7)  saved pose j 30  residual 0.0006  ok
+  Leg3_A_F   pins 3 (need 3: 7,9,4)  saved pose j 30  residual 0.0008  ok
+  Leg3_A_G   pins 2 (need 2: 8,9)  saved pose j 30  residual 0.0012  ok
+  Leg3_A_E   pins 2 (need 2: 1,4)  saved pose j 30  residual 0.0000  ok
+  Leg3_B_B   pins 3 (need 3: 6,8,2)  saved pose j 30  residual 0.0012  ok
+  Leg3_B_D   pins 2 (need 2: 6,7)  saved pose j 30  residual 0.0006  ok
+  Leg3_B_F   pins 3 (need 3: 7,9,4)  saved pose j 30  residual 0.0008  ok
+  Leg3_B_G   pins 2 (need 2: 8,9)  saved pose j 30  residual 0.0012  ok
+  Leg3_B_E   pins 2 (need 2: 1,4)  saved pose j 30  residual 0.0000  ok
+  Leg4_A_B   pins 3 (need 3: 6,8,2)  saved pose j 30  residual 0.0007  ok
+  Leg4_A_D   pins 2 (need 2: 6,7)  saved pose j 30  residual 0.0005  ok
+  Leg4_A_F   pins 3 (need 3: 7,9,4)  saved pose j 30  residual 0.0014  ok
+  Leg4_A_G   pins 2 (need 2: 8,9)  saved pose j 30  residual 0.0014  ok
+  Leg4_A_E   pins 2 (need 2: 1,4)  saved pose j 30  residual 0.0000  ok
+  Leg4_B_B   pins 3 (need 3: 6,8,2)  saved pose j 30  residual 0.0007  ok
+  Leg4_B_D   pins 2 (need 2: 6,7)  saved pose j 30  residual 0.0005  ok
+  Leg4_B_F   pins 3 (need 3: 7,9,4)  saved pose j 30  residual 0.0014  ok
+  Leg4_B_G   pins 2 (need 2: 8,9)  saved pose j 30  residual 0.0014  ok
+  Leg4_B_E   pins 2 (need 2: 1,4)  saved pose j 30  residual 0.0000  ok
+GUARD worst residual 0.0014 mm -> PASS
+
+  Leg1_A_B   j   0  shell 48.466 (pose  59)  brim 48.466 (pose  59)  base 51.317 (pose  31)
+  Leg1_A_D   j   0  shell 71.935 (pose  91)  brim 71.935 (pose  91)  base 73.010 (pose  97)
+  Leg1_A_F   j   0  shell 56.070 (pose 106)  brim 56.070 (pose 106)  base 51.719 (pose 112)
+  Leg1_A_G   j   0  shell 106.744 (pose  14)  brim 106.744 (pose  14)  base 104.163 (pose  14)
+  Leg1_A_E   j   0  shell 53.034 (pose 106)  brim 53.034 (pose 106)  base 49.746 (pose 112)
+  Leg1_B_B   j   0  shell 48.452 (pose  59)  brim 48.452 (pose  59)  base 51.317 (pose  31)
+  Leg1_B_D   j   0  shell 71.923 (pose  91)  brim 71.923 (pose  91)  base 73.010 (pose  97)
+  Leg1_B_F   j   0  shell 56.061 (pose 107)  brim 56.061 (pose 107)  base 51.719 (pose 112)
+  Leg1_B_G   j   0  shell 106.745 (pose  14)  brim 106.745 (pose  14)  base 104.163 (pose  14)
+  Leg1_B_E   j   0  shell 53.027 (pose 107)  brim 53.027 (pose 107)  base 49.746 (pose 112)
+  Leg2_A_B   j   0  shell 29.388 (pose 107)  brim 29.388 (pose 107)  base 27.779 (pose  85)
+  Leg2_A_D   j   0  shell 64.007 (pose  33)  brim 64.007 (pose  33)  base 57.242 (pose  44)
+  Leg2_A_F   j   0  shell 42.153 (pose  40)  brim 42.153 (pose  40)  base 32.507 (pose  47)
+  Leg2_A_G   j   0  shell 90.806 (pose  77)  brim 90.806 (pose  77)  base 81.641 (pose  77)
+  Leg2_A_E   j   0  shell 38.689 (pose  40)  brim 38.689 (pose  40)  base 29.342 (pose  47)
+  Leg2_B_B   j   0  shell 29.375 (pose   9)  brim 29.375 (pose   9)  base 27.779 (pose  85)
+  Leg2_B_D   j   0  shell 63.995 (pose  32)  brim 63.995 (pose  32)  base 57.242 (pose  44)
+  Leg2_B_F   j   0  shell 42.165 (pose  40)  brim 42.165 (pose  40)  base 32.507 (pose  47)
+  Leg2_B_G   j   0  shell 90.811 (pose  77)  brim 90.811 (pose  77)  base 81.641 (pose  77)
+  Leg2_B_E   j   0  shell 38.700 (pose  40)  brim 38.700 (pose  40)  base 29.342 (pose  47)
+  Leg3_A_B   j  30  shell 18.219 (pose  26)  brim 18.219 (pose  26)  base 12.001 (pose   7)
+  Leg3_A_D   j  30  shell 36.350 (pose  21)  brim 36.350 (pose  21)  base 37.750 (pose   9)
+  Leg3_A_F   j  30  shell 35.890 (pose  28)  brim 35.890 (pose  28)  base 22.531 (pose  27)
+  Leg3_A_G   j  30  shell 60.142 (pose  21)  brim 60.142 (pose  21)  base 56.074 (pose  22)
+  Leg3_A_E   j  30  shell 32.675 (pose  29)  brim 32.675 (pose  29)  base 17.847 (pose  27)
+  Leg3_B_B   j  30  shell 18.227 (pose  21)  brim 18.227 (pose  21)  base 12.001 (pose   7)
+  Leg3_B_D   j  30  shell 36.353 (pose  21)  brim 36.353 (pose  21)  base 37.750 (pose   9)
+  Leg3_B_F   j  30  shell 35.896 (pose  28)  brim 35.896 (pose  28)  base 22.531 (pose  27)
+  Leg3_B_G   j  30  shell 60.143 (pose  21)  brim 60.143 (pose  21)  base 56.074 (pose  22)
+  Leg3_B_E   j  30  shell 32.677 (pose  29)  brim 32.677 (pose  29)  base 17.847 (pose  27)
+  Leg4_A_B   j  30  shell 15.792 (pose  83)  brim 15.792 (pose  83)  base 12.000 (pose  49)
+  Leg4_A_D   j  30  shell 27.592 (pose  83)  brim 27.592 (pose  83)  base 24.571 (pose  89)
+  Leg4_A_F   j  30  shell 29.340 (pose  86)  brim 29.340 (pose  86)  base 20.628 (pose  87)
+  Leg4_A_G   j  30  shell 55.161 (pose  83)  brim 55.161 (pose  83)  base 55.466 (pose  83)
+  Leg4_A_E   j  30  shell 32.631 (pose  90)  brim 32.631 (pose  90)  base 17.573 (pose  90)
+  Leg4_B_B   j  30  shell 15.799 (pose  83)  brim 15.799 (pose  83)  base 12.000 (pose  49)
+  Leg4_B_D   j  30  shell 27.593 (pose  83)  brim 27.593 (pose  83)  base 24.571 (pose  89)
+  Leg4_B_F   j  30  shell 29.342 (pose  86)  brim 29.342 (pose  86)  base 20.628 (pose  87)
+  Leg4_B_G   j  30  shell 55.157 (pose  83)  brim 55.157 (pose  83)  base 55.466 (pose  83)
+  Leg4_B_E   j  30  shell 32.631 (pose  90)  brim 32.631 (pose  90)  base 17.573 (pose  90)
+
+identity check (i = j): max point displacement 0.00e+00 mm
+third joint (B: 2, F: 4) carried by the 2-joint transform vs the frame, worst over all poses: 0.0000 mm
+
+closest to the shell, per part type:
+  B  Leg4_A_B   15.792 at pose  83, leg point (90.58, -13.08, 46.22), hat point (88.58, -0.97, 56.16)
+  D  Leg4_A_D   27.592 at pose  83, leg point (106.56, -22.63, 55.47), hat point (92.22, 0.94, 55.42)
+  F  Leg4_A_F   29.340 at pose  86, leg point (102.21, -18.51, 35.22), hat point (93.64, 1.89, 54.49)
+  G  Leg4_B_G   55.157 at pose  83, leg point (135.40, 80.15, 49.49), hat point (97.30, 40.45, 53.29)
+  E  Leg4_B_E   32.631 at pose  90, leg point (83.62, 56.50, 24.50), hat point (83.71, 43.30, 54.34)
+closest to the shell, per leg:
+  leg 1 side A  Leg1_A_B   48.466 at pose  59, leg point (12.82, -12.30, 39.79), hat point (53.48, 10.95, 52.26)
+  leg 1 side B  Leg1_B_B   48.452 at pose  59, leg point (12.82, 57.80, 39.79), hat point (53.48, 34.58, 52.26)
+  leg 2 side A  Leg2_A_B   29.388 at pose 107, leg point (37.24, -12.12, 40.78), hat point (56.41, 6.57, 52.91)
+  leg 2 side B  Leg2_B_B   29.375 at pose   9, leg point (37.24, 57.62, 40.79), hat point (56.30, 38.82, 52.88)
+  leg 3 side A  Leg3_A_B   18.219 at pose  26, leg point (59.76, -12.05, 42.56), hat point (63.31, 0.65, 55.13)
+  leg 3 side B  Leg3_B_B   18.227 at pose  21, leg point (63.99, 58.51, 42.66), hat point (65.62, 46.08, 55.89)
+  leg 4 side A  Leg4_A_B   15.792 at pose  83, leg point (90.58, -13.08, 46.22), hat point (88.58, -0.97, 56.16)
+  leg 4 side B  Leg4_B_B   15.799 at pose  83, leg point (90.58, 58.58, 46.22), hat point (88.56, 46.47, 56.16)
+closest to the base, per part type:
+  B  Leg4_A_B   12.000 at pose  49, leg point (84.14, -11.75, 41.47), hat point (84.14, 0.25, 41.47)
+  D  Leg4_A_D   24.571 at pose  89, leg point (99.88, -22.56, 32.99), hat point (92.25, 0.25, 38.00)
+  F  Leg4_A_F   20.628 at pose  87, leg point (94.94, -17.77, 28.33), hat point (92.25, 0.25, 38.00)
+  G  Leg4_A_G   55.466 at pose  83, leg point (135.36, -34.65, 49.05), hat point (92.25, 0.25, 49.05)
+  E  Leg4_A_E   17.573 at pose  90, leg point (83.62, -11.00, 24.50), hat point (83.62, 0.25, 38.00)
+closest to the base, per leg:
+  leg 1 side A  Leg1_A_E   49.746 at pose 112, leg point (18.67, -11.00, 17.97), hat point (62.80, 0.25, 38.00)
+  leg 1 side B  Leg1_B_E   49.746 at pose 112, leg point (18.67, 56.50, 17.97), hat point (62.80, 45.25, 38.00)
+  leg 2 side A  Leg2_A_B   27.779 at pose  85, leg point (38.02, -12.30, 38.50), hat point (62.80, 0.25, 38.51)
+  leg 2 side B  Leg2_B_B   27.779 at pose  85, leg point (38.02, 57.80, 38.50), hat point (62.80, 45.25, 38.51)
+  leg 3 side A  Leg3_A_B   12.001 at pose   7, leg point (62.62, -11.75, 38.52), hat point (62.80, 0.25, 38.51)
+  leg 3 side B  Leg3_B_B   12.001 at pose   7, leg point (62.62, 57.25, 38.52), hat point (62.80, 45.25, 38.51)
+  leg 4 side A  Leg4_A_B   12.000 at pose  49, leg point (84.14, -11.75, 41.47), hat point (84.14, 0.25, 41.47)
+  leg 4 side B  Leg4_B_B   12.000 at pose  49, leg point (84.14, 57.25, 41.47), hat point (84.14, 45.25, 41.47)
+closest to the brim, per part type:
+  B  Leg4_A_B   15.792 at pose  83, leg point (90.58, -13.08, 46.22), hat point (88.58, -0.97, 56.16)
+  D  Leg4_A_D   27.592 at pose  83, leg point (106.56, -22.63, 55.47), hat point (92.22, 0.94, 55.42)
+  F  Leg4_A_F   29.340 at pose  86, leg point (102.21, -18.51, 35.22), hat point (93.64, 1.89, 54.49)
+  G  Leg4_B_G   55.157 at pose  83, leg point (135.40, 80.15, 49.49), hat point (97.30, 40.45, 53.29)
+  E  Leg4_B_E   32.631 at pose  90, leg point (83.62, 56.50, 24.50), hat point (83.71, 43.30, 54.34)
+closest to the brim, per leg:
+  leg 1 side A  Leg1_A_B   48.466 at pose  59, leg point (12.82, -12.30, 39.79), hat point (53.48, 10.95, 52.26)
+  leg 1 side B  Leg1_B_B   48.452 at pose  59, leg point (12.82, 57.80, 39.79), hat point (53.48, 34.58, 52.26)
+  leg 2 side A  Leg2_A_B   29.388 at pose 107, leg point (37.24, -12.12, 40.78), hat point (56.41, 6.57, 52.91)
+  leg 2 side B  Leg2_B_B   29.375 at pose   9, leg point (37.24, 57.62, 40.79), hat point (56.30, 38.82, 52.88)
+  leg 3 side A  Leg3_A_B   18.219 at pose  26, leg point (59.76, -12.05, 42.56), hat point (63.31, 0.65, 55.13)
+  leg 3 side B  Leg3_B_B   18.227 at pose  21, leg point (63.99, 58.51, 42.66), hat point (65.62, 46.08, 55.89)
+  leg 4 side A  Leg4_A_B   15.792 at pose  83, leg point (90.58, -13.08, 46.22), hat point (88.58, -0.97, 56.16)
+  leg 4 side B  Leg4_B_B   15.799 at pose  83, leg point (90.58, 58.58, 46.22), hat point (88.56, 46.47, 56.16)
+
+PASS  overall minimum leg-to-hat distance (shell and base)            measured 12.000 (Leg4_A_B to the base)   limit >= 3.0
+INFO  minimum to the shell   15.792 at pose  83, leg point (90.58, -13.08, 46.22), hat point (88.58, -0.97, 56.16) (Leg4_A_B)
+INFO  minimum to the base    12.000 at pose  49, leg point (84.14, -11.75, 41.47), hat point (84.14, 0.25, 41.47) (Leg4_A_B)
+INFO  minimum to the brim    15.792 at pose  83, leg point (90.58, -13.08, 46.22), hat point (88.58, -0.97, 56.16) (Leg4_A_B)
+PASS  placement guard                                              measured 0.0014   limit <= 0.02

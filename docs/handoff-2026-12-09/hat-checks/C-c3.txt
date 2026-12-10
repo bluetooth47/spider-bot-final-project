@@ -1,0 +1,80 @@
+C3 camera fit, on the built solids. Camera = Ref_Camera (Seeed's solid, upright at its nominal seat).
+crown internals crop x 80..91.5 y 11..34.5: faces {'Plane': 54, 'Cone': 1, 'Cylinder': 1} (analytic, so exact distances are allowed)
+camera bbox x 84.2500..90.0100 y 18.7500..26.7500 z 56.0000..64.0000
+PASS  camera ∩ shell at nominal                                      measured 0.000000 mm3 (0 pieces)   limit 0
+INFO  camera to back plate at nominal (exact)                        0.2000  camera (84.2500, 18.7500, 64.0000)  plate (84.0500, 18.7500, 64.0000)
+INFO  camera to fork at nominal (exact)                              0.0000  at (88.2500, 26.0500, 60.0000) (collar front face on the fork's rear face)
+play: camera moved -x in 0.02 steps until it overlaps the shell or touches the back plate
+  dx -0.02  overlap 0.000000  distance to plate 0.1800
+  dx -0.04  overlap 0.000000  distance to plate 0.1600
+  dx -0.06  overlap 0.000000  distance to plate 0.1400
+  dx -0.08  overlap 0.000000  distance to plate 0.1200
+  dx -0.10  overlap 0.000000  distance to plate 0.1000
+  dx -0.12  overlap 0.000000  distance to plate 0.0800
+  dx -0.14  overlap 0.000000  distance to plate 0.0600
+  dx -0.16  overlap 0.000000  distance to plate 0.0400
+  dx -0.18  overlap 0.000000  distance to plate 0.0200
+  dx -0.20  overlap 0.000000  distance to plate 0.0000
+  first contact at dx -0.20: overlap 0.000000, plate distance 0.000000, contact (84.0500, 18.7500, 64.0000)
+PASS  free travel back to the plate (0.02 steps)                     measured 0.20   limit 0.20 ± 0.01
+INFO  exact gap camera back face to plate front face                 0.2000
+PASS  camera moved +x 0.02 overlaps the fork (seated on it)          measured 0.177885 mm3, 1 pieces, x 88.250..88.270 y 18.825..26.675 z 57.875..63.925   limit > 0
+slot: barrel radial clearance (camera part in front of the collar face, x > 88.2501)
+  slot faces found: side y 19.45: 1, side y 26.05: 1, round top r 3.30: 1
+PASS  slot clearance side y 19.45                                    measured 0.1400  camera (88.250, 19.590, 60.000)  slot (88.250, 19.450, 60.000)   limit 0.14 ± 0.01
+PASS  slot clearance side y 26.05                                    measured 0.1400  camera (88.250, 25.910, 60.000)  slot (88.250, 26.050, 60.000)   limit 0.14 ± 0.01
+PASS  slot clearance round top r 3.3                                 measured 0.1400  camera (88.250, 25.910, 60.000)  slot (88.250, 26.050, 60.000)   limit 0.14 ± 0.01
+PASS  slot round top: vertical gap barrel top to slot top at x 88.6  measured 0.1400 (barrel top z 63.1600, slot top z 63.3000)   limit 0.14 ± 0.01
+  barrel cylinders in front of the collar: ['r 3.1600 x 86.350..89.000']
+PASS  collar bearing area on the fork's rear face                    measured 8.880 mm2 of the collar front face 15.215 mm2 (58 %); fork rear faces 1   limit > 0 (reported)
+lateral: camera at mid-play (dx -0.10, off the fork face), moved +-y in 0.01 steps until contact, bisected
+PASS  lateral free travel +y                                         measured 0.1400 (contact between 0.1400 and 0.1400); contact near camera (88.250, 26.050, 60.000) / shell (88.250, 26.050, 60.000)   limit 0.14 ± 0.01 (barrel in the slot)
+PASS  lateral free travel -y                                         measured 0.1400 (contact between 0.1400 and 0.1400); contact near camera (88.250, 19.450, 60.000) / shell (88.250, 19.450, 60.000)   limit 0.14 ± 0.01 (barrel in the slot)
+INFO  lateral at nominal x (overlap criterion) +y                    0.1400
+INFO  lateral at nominal x (overlap criterion) -y                    0.1400
+ribbon: tail end (heading -x) -> arc radius r -> straight to the camera flex edge
+  Ref_Tail bbox x 82.7500..87.7500 y 15.8500..28.3500 z 47.9500..48.2300; rear end face x 82.7500, z 47.9500..48.2300
+  start S (x 82.7500, z 48.0000) = tail rear end, centre of the 0.1 flex at the tail's underside; end E (x 84.20, z 56.00)
+  r 0.30: arc 0.5386 (102.9 deg) + straight 7.8296 = 8.3682 ; arrives 12.9 deg from vertical (toward +x); tangent point (82.458, 48.367)
+  r 0.50: arc 0.9136 (104.7 deg) + straight 7.6225 = 8.5361 ; arrives 14.7 deg from vertical (toward +x); tangent point (82.266, 48.627)
+  r 0.75: arc 1.4024 (107.1 deg) + straight 7.3554 = 8.7578 ; arrives 17.1 deg from vertical (toward +x); tangent point (82.033, 48.971)
+  r 1.00: arc 1.9154 (109.7 deg) + straight 7.0783 = 8.9937 ; arrives 19.7 deg from vertical (toward +x); tangent point (81.809, 49.338)
+  r 1.20: arc 2.3452 (112.0 deg) + straight 6.8485 = 9.1938 ; arrives 22.0 deg from vertical (toward +x); tangent point (81.637, 49.649)
+INFO  bend radius at which the path is 8.7                           0.6863
+PASS  ribbon path length at r 0.5                                    measured 8.5361   limit <= 8.7
+  Seeed free flex Part__Feature100 (copy of Seeed's model): bbox x -2.207..4.787 y 5.600..10.826 z -12.750..-0.750; slice at Z -6.750: perimeter 18.7329, side edges ['1.0954', '1.3230', '1.8801', '7.3854', '6.8413'], end edges ['0.1000', '0.0080', '0.0997']
+  Seeed flex length along its centre = (perimeter - end edges) / 2 = 9.2626
+  slice at Z -12.740: 0 wires
+  slice at Z -0.760: 0 wires
+INFO  Seeed's own free flex length (reported)                        9.2626 (vs path 8.5361 at r 0.5: 0.726 spare)
+  strip r 0.5000: wire length 8.5361, strip area 51.2168 (6 wide, y 19.75..25.75)
+PASS  ribbon strip (r 0.500) inside the shell                        measured 0.000000 mm2   limit 0
+PASS  ribbon strip (r 0.500) inside the base                         measured 0.000000 mm2   limit 0
+PASS  ribbon strip (r 0.500) inside the board                        measured 0.000000 mm2   limit 0
+INFO  strip (r 0.500) to crown internals (exact)                     1.5075  strip (84.200, 19.750, 56.000)  shell (84.050, 19.750, 57.500)
+INFO  strip (r 0.500) to the back plate (notch edges)                1.5075  strip (84.200, 19.750, 56.000)  plate (84.050, 19.750, 57.500)
+INFO    strip (r 0.500) to notch roof z 57.5                         1.5075 at strip (84.200, 19.750, 56.000)
+INFO    strip (r 0.500) to notch side y 16.25                        3.5000 at strip (83.151, 19.750, 52.000)
+INFO    strip (r 0.500) to notch side y 29.25                        3.5000 at strip (83.151, 25.750, 52.000)
+INFO    path centre crosses plate face x 82.55 at z                  49.7084 (notch roof 57.5: 7.7916 above)
+INFO    path centre crosses plate face x 84.05 at z                  55.4280 (notch roof 57.5: 2.0720 above)
+INFO  strip (r 0.500) to base (exact)                                6.0994 at (83.950, 19.750, 55.047)
+INFO  strip (r 0.500) to board (exact)                               0.4700 at strip (82.750, 19.750, 48.000) board (82.750, 19.750, 47.530)
+INFO  strip (r 0.500) to tail (exact; it starts on the tail's end)   0.0000
+INFO  strip (r 0.500) to camera (exact; it ends at the flex edge)    0.0500 at (84.200, 19.750, 56.000)
+  strip r 0.6863: wire length 8.7000, strip area 52.2000 (6 wide, y 19.75..25.75)
+PASS  ribbon strip (r 0.686) inside the shell                        measured 0.000000 mm2   limit 0
+PASS  ribbon strip (r 0.686) inside the base                         measured 0.000000 mm2   limit 0
+PASS  ribbon strip (r 0.686) inside the board                        measured 0.000000 mm2   limit 0
+INFO  strip (r 0.686) to crown internals (exact)                     1.5075  strip (84.200, 19.750, 56.000)  shell (84.050, 19.750, 57.500)
+INFO  strip (r 0.686) to the back plate (notch edges)                1.5075  strip (84.200, 19.750, 56.000)  plate (84.050, 19.750, 57.500)
+INFO    strip (r 0.686) to notch roof z 57.5                         1.5075 at strip (84.200, 19.750, 56.000)
+INFO    strip (r 0.686) to notch side y 16.25                        3.5000 at strip (83.016, 19.750, 52.000)
+INFO    strip (r 0.686) to notch side y 29.25                        3.5000 at strip (83.016, 25.750, 52.000)
+INFO    path centre crosses plate face x 82.55 at z                  50.4279 (notch roof 57.5: 7.0721 above)
+INFO    path centre crosses plate face x 84.05 at z                  55.4934 (notch roof 57.5: 2.0066 above)
+INFO  strip (r 0.686) to base (exact)                                6.1273 at (83.975, 19.750, 55.240)
+INFO  strip (r 0.686) to board (exact)                               0.4700 at strip (82.750, 19.750, 48.000) board (82.750, 19.750, 47.530)
+INFO  strip (r 0.686) to tail (exact; it starts on the tail's end)   0.0000
+INFO  strip (r 0.686) to camera (exact; it ends at the flex edge)    0.0500 at (84.200, 19.750, 56.000)
+---- c3: 17 checks, 0 FAIL, 29.9 s

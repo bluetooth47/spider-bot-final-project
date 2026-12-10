@@ -1,0 +1,52 @@
+## C__HalfB cut by plane n=(1, 0, 0) at 8.700: 2 wires; outline points inside window {'y': (22, 31), 'z': (0, 12)}
+  wire 0 (closed True, 11 edges, length 66.78):
+   Line     (8.700, 45.500, 0.000) -> (8.700, 27.750, 0.000) len 17.750
+   Line     (8.700, 43.000, 7.500) -> (8.700, 27.500, 7.500) len 15.500
+   Line     (8.700, 27.500, 7.500) -> (8.700, 27.500, 1.561) len 5.939
+   Circle   (8.700, 27.500, 1.561) -> (8.700, 27.750, -0.000) len 1.588 r=5.000 c=(8.70,22.75,-0.00)
+  wire 1 (closed True, 12 edges, length 127.25):
+   Line     (8.700, 22.750, 38.000) -> (8.700, 22.750, 7.071) len 30.929
+   Line     (8.700, 22.750, 7.071) -> (8.700, 25.500, 4.321) len 3.889
+   Line     (8.700, 25.500, 30.500) -> (8.700, 25.500, 4.321) len 26.179
+## C__HalfB cut by plane n=(0, 0, 1) at 4.600: 5 wires; outline points inside window {'x': (4, 13.5), 'y': (22, 31)}
+  wire 1 (closed True, 4 edges, length 12.00):
+   Line     (6.625, 27.500, 4.600) -> (6.625, 25.500, 4.600) len 2.000
+   Line     (6.625, 27.500, 4.600) -> (10.625, 27.500, 4.600) len 4.000
+   Line     (10.625, 27.500, 4.600) -> (10.625, 25.500, 4.600) len 2.000
+   Line     (6.625, 25.500, 4.600) -> (10.625, 25.500, 4.600) len 4.000
+## C__HalfB cut by plane n=(0, 1, 0) at 25.400: 1 wires; outline points inside window {'x': (4, 13.5), 'z': (0, 12)}
+## C__Dome cut by plane n=(0, 1, 0) at 22.750: 1 wires; outline points inside window {'x': (-3, 9), 'z': (36, 44)}
+  wire 0 (closed True, 2 edges, length 185.22):
+   BSplineC (92.250, 22.750, 38.000) -> (0.000, 22.750, 38.000) len 92.968
+   BSplineC (-0.000, 22.750, 38.000) -> (92.250, 22.750, 38.000) len 92.250
+## C__Dome cut by plane n=(1, 0, 0) at 46.125: 1 wires; outline points inside window {'y': (-3, 9), 'z': (36, 44)}
+  wire 0 (closed True, 2 edges, length 92.43):
+   BSplineC (46.125, 0.000, 38.000) -> (46.125, 45.500, 38.000) len 46.925
+   BSplineC (46.125, 0.000, 38.000) -> (46.125, 45.500, 38.000) len 45.500
+## C__Dome cut by plane n=(0, 0, 1) at 38.050: 1 wires; outline points inside window {'x': (-3, 9), 'y': (-3, 9)}
+## C__Abdomen_Bowl cut by plane n=(0, 1, 0) at 8.500: 1 wires; outline points inside window {'x': (-9, 1), 'z': (0, 7)}
+  wire 0 (closed True, 18 edges, length 270.70):
+   Line     (-4.300, 8.500, 31.500) -> (-4.300, 8.500, 1.500) len 30.000
+   Line     (-5.500, 8.500, 0.300) -> (-4.300, 8.500, 1.500) len 1.697
+   Line     (-5.500, 8.500, 2.000) -> (-5.500, 8.500, 0.300) len 1.700
+   Line     (-5.500, 8.500, 2.000) -> (-6.300, 8.500, 2.000) len 0.800
+   Line     (-6.300, 8.500, 24.500) -> (-6.300, 8.500, 2.000) len 22.500
+## C__Abdomen_Bowl cut by plane n=(0, 0, 1) at 0.600: 1 wires; outline points inside window {'x': (-9, 1), 'y': (0, 18)}
+  wire 0 (closed True, 28 edges, length 546.97):
+   Line     (-0.600, -6.750, 0.600) -> (-0.600, 3.156, 0.600) len 9.906
+   Line     (-5.200, 1.513, 0.600) -> (-0.600, 3.156, 0.600) len 4.885
+   Line     (-5.200, 15.487, 0.600) -> (-5.200, 1.513, 0.600) len 13.973
+   Line     (-0.600, 13.844, 0.600) -> (-5.200, 15.487, 0.600) len 4.885
+   Line     (-0.600, 13.844, 0.600) -> (-0.600, 15.750, 0.600) len 1.906
+   Line     (-5.500, 15.750, 0.600) -> (-0.600, 15.750, 0.600) len 4.900
+   Line     (-5.500, -4.581, 0.600) -> (-5.500, 15.750, 0.600) len 20.331
+## C__Abdomen_Bowl cut by plane n=(0, 1, 0) at 22.750: 1 wires; outline points inside window {'x': (-9, 1), 'z': (0, 7)}
+## C__Abdomen_Lid cut by plane n=(0, 1, 0) at 8.500: 1 wires; outline points inside window {'x': (-9, -4), 'z': (0, 6)}
+  wire 0 (closed True, 12 edges, length 160.60):
+   Line     (-5.650, 8.500, 2.000) -> (-5.650, 8.500, 0.000) len 2.000
+   Line     (-5.650, 8.500, 0.000) -> (-77.950, 8.500, 0.000) len 72.300
+   Line     (-7.450, 8.500, 2.000) -> (-76.150, 8.500, 2.000) len 68.700
+   Line     (-7.450, 8.500, 5.000) -> (-7.450, 8.500, 2.000) len 3.000
+   Line     (-6.450, 8.500, 5.000) -> (-7.450, 8.500, 5.000) len 1.000
+   Line     (-6.450, 8.500, 5.000) -> (-6.450, 8.500, 2.000) len 3.000
+   Line     (-5.650, 8.500, 2.000) -> (-6.450, 8.500, 2.000) len 0.800

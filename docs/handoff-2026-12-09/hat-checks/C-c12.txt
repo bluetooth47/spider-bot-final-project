@@ -1,0 +1,19 @@
+C12 Hat_Base: /home/null/Projects/spider-bot/print/hat_base.stl (49984 bytes, sha256 76b878bfb4374264)
+PASS  Hat_Base STL closed (isSolid)                                  measured True, 998 facets, 493 points   limit True
+PASS  Hat_Base STL non-manifolds                                     measured False   limit False
+PASS  Hat_Base STL self-intersections                                measured 0   limit 0
+PASS  Hat_Base STL lowest z                                          measured 0.000000   limit 0
+PASS  Hat_Base STL volume vs CAD                                     measured 5437.6104 vs 5437.3606 (0.0046 %)   limit within 0.1 %
+PASS  Hat_Base STL bbox vs CAD extents (moved z -38)                 measured max diff 0.0000; STL 62.8000 92.2500 0.2500 45.2500 0.0000 15.5000; CAD 62.8000 92.2500 0.2500 45.2500 -0.0000 15.5000   limit <= 0.03 (mesh deflection)
+PASS  Hat_Base STL vertices to the CAD surface (493 sampled)         measured max 0.000004 at (73.986, 23.041, 39.600) (0 vertices only matched through the edge fallback, included)   limit <= 0.005
+C12 Hat_Shell: /home/null/Projects/spider-bot/print/hat_shell.stl (550384 bytes, sha256 bf46ac8244618b4f)
+PASS  Hat_Shell STL closed (isSolid)                                 measured True, 11006 facets, 5503 points   limit True
+PASS  Hat_Shell STL non-manifolds                                    measured False   limit False
+PASS  Hat_Shell STL self-intersections                               measured 0   limit 0
+PASS  Hat_Shell STL lowest z                                         measured 0.000000   limit 0
+PASS  Hat_Shell STL volume vs CAD                                    measured 7469.1724 vs 7471.0840 (-0.0256 %)   limit within 0.1 %
+PASS  Hat_Shell STL bbox vs CAD extents (moved z -52)                measured max diff 0.0034; STL 50.5284 104.5250 -3.2498 48.7500 0.0000 18.5000; CAD 50.5251 104.5250 -3.2496 48.7498 -0.0000 18.5000   limit <= 0.03 (mesh deflection)
+  vertex (78.8268, -3.2198, 59.7721) matched no face inside its domain; nearby surfaces (surface dist, edge dist): SurfaceOfExtrusion 0.000000/0.000967, SurfaceOfExtrusion 0.000000/0.000967
+  vertex (87.6718, -1.3441, 58.2249) matched no face inside its domain; nearby surfaces (surface dist, edge dist): SurfaceOfExtrusion 0.000001/0.000810, SurfaceOfExtrusion 0.000000/0.000810
+PASS  Hat_Shell STL vertices to the CAD surface (4000 sampled)       measured max 0.000967 at (78.827, -3.220, 59.772) (2 vertices only matched through the edge fallback, included)   limit <= 0.005
+---- c12: 14 checks, 0 FAIL, 35.2 s

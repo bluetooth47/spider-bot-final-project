@@ -1,0 +1,16 @@
+{"name": "12 F1(0)-F2(0)", "dist": 1.34511, "at": [19.605, 65.699, 13.559], "common_vol": 0.0, "common_solids": 0}
+{"name": "12 F1(1)-F2(0)", "dist": 1.36316, "at": [19.593, 65.695, 13.349], "common_vol": 0.0, "common_solids": 0}
+{"name": "12 F1(119)-F2(0)", "dist": 1.35454, "at": [19.595, 65.703, 13.76], "common_vol": 0.0, "common_solids": 0}
+{"name": "12 F1(0)-F2(1)", "dist": 1.36633, "at": [19.602, 65.693, 13.685], "common_vol": 0.0, "common_solids": 0}
+{"name": "12 F1(0)-F2(119)", "dist": 1.35242, "at": [19.603, 65.706, 13.406], "common_vol": 0.0, "common_solids": 0}
+{"name": "12 E1(0)-E2(0)", "dist": 3.0, "at": [19.625, 55.0, 13.5], "common_vol": 0.0, "common_solids": 0}
+{"name": "12 E1(0)-F2(0)", "dist": 3.61539, "at": [18.125, 62.2, 13.46], "common_vol": 0.0, "common_solids": 0}
+{"name": "12 F1(0)-E2(0)", "dist": 4.65153, "at": [19.598, 63.27, 13.5], "common_vol": 0.0, "common_solids": 0}
+{"name": "12 K4out washer(leg1,0)-F2(119)", "dist": 2.54679, "at": [18.125, 67.1, 13.517], "common_vol": 0.0, "common_solids": 0}
+{"name": "12 K4out head(leg1,0)-F2(119)", "dist": 2.96951, "at": [17.37, 69.6, 13.644], "common_vol": 0.0, "common_solids": 0}
+{"name": "12 K4out washer(leg2,0)-F1(0)", "dist": 4.59015, "at": [24.125, 66.5, 13.5], "common_vol": 0.0, "common_solids": 0}
+{"name": "23 F2(60)-F3(60)", "dist": 3.0008, "at": [44.625, 63.5, 13.5], "common_vol": 0.0, "common_solids": 0}
+{"name": "23 F2(59)-F3(61)", "dist": 3.03785, "at": [44.609, 63.5, 13.586], "common_vol": 0.0, "common_solids": 0}
+{"name": "23 E2(60)-E3(60)", "dist": 3.0, "at": [44.625, 55.0, 13.5], "common_vol": 0.0, "common_solids": 0}
+{"name": "23 F2(60)-E3(60)", "dist": 4.65194, "at": [44.598, 63.27, 13.5], "common_vol": 0.0, "common_solids": 0}
+{"name": "23 K4out washer(leg2,60)-F3(60)", "dist": 4.59056, "at": [43.125, 66.5, 13.5], "common_vol": 0.0, "common_solids": 0}

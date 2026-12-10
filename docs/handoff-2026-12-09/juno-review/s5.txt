@@ -1,0 +1,168 @@
+## copies vs legs file
+COPY Leg1_B_D D_EndLegs OK  
+COPY Leg1_A_D D_EndLegs OK  
+COPY Leg1_B_G G_EndLegs OK  
+COPY Leg1_A_G G_EndLegs OK  
+COPY Leg1_B_B B_EndLegs OK  
+COPY Leg1_A_B B_EndLegs OK  
+COPY Leg1_B_F F_EndLegs OK  
+COPY Leg1_A_F F_EndLegs OK  
+COPY Leg2_B_D D_MidLegs OK  
+COPY Leg2_A_D D_MidLegs OK  
+COPY Leg2_B_G G_MidLegs OK  
+COPY Leg2_A_G G_MidLegs OK  
+COPY Leg2_B_B B_MidLegs OK  
+COPY Leg2_A_B B_MidLegs OK  
+COPY Leg2_B_F F_MidLegs OK  
+COPY Leg2_A_F F_MidLegs OK  
+COPY Leg3_B_D D_MidLegs OK  
+COPY Leg3_A_D D_MidLegs OK  
+COPY Leg3_B_G G_MidLegs OK  
+COPY Leg3_A_G G_MidLegs OK  
+COPY Leg3_B_B B_MidLegs OK  
+COPY Leg3_A_B B_MidLegs OK  
+COPY Leg3_B_F F_MidLegs OK  
+COPY Leg3_A_F F_MidLegs OK  
+COPY Leg4_B_D D_EndLegs OK  
+COPY Leg4_A_D D_EndLegs OK  
+COPY Leg4_B_G G_EndLegs OK  
+COPY Leg4_A_G G_EndLegs OK  
+COPY Leg4_B_B B_EndLegs OK  
+COPY Leg4_A_B B_EndLegs OK  
+COPY Leg4_B_F F_EndLegs OK  
+COPY Leg4_A_F F_EndLegs OK  
+## A/B mirror (y -> 45.5 - y)
+MIRROR Leg1_B_D nverts 44 44 worst 0.00000
+MIRROR Leg1_B_G nverts 74 74 worst 0.00000
+MIRROR Leg1_B_B nverts 192 192 worst 0.00000
+MIRROR Leg1_B_F nverts 161 161 worst 0.00000
+MIRROR Leg1_B_E nverts 8 8 worst 0.00000
+MIRROR Leg2_B_D nverts 40 40 worst 0.00000
+MIRROR Leg2_B_G nverts 76 76 worst 0.00000
+MIRROR Leg2_B_B nverts 179 179 worst 0.00000
+MIRROR Leg2_B_F nverts 157 157 worst 0.00000
+MIRROR Leg2_B_E nverts 8 8 worst 0.00000
+MIRROR Leg3_B_D nverts 40 40 worst 0.00000
+MIRROR Leg3_B_G nverts 76 76 worst 0.00000
+MIRROR Leg3_B_B nverts 179 179 worst 0.00000
+MIRROR Leg3_B_F nverts 157 157 worst 0.00000
+MIRROR Leg3_B_E nverts 8 8 worst 0.00000
+MIRROR Leg4_B_D nverts 44 44 worst 0.00000
+MIRROR Leg4_B_G nverts 74 74 worst 0.00000
+MIRROR Leg4_B_B nverts 192 192 worst 0.00000
+MIRROR Leg4_B_F nverts 161 161 worst 0.00000
+MIRROR Leg4_B_E nverts 8 8 worst 0.00000
+MIRROR ServoBar_A ServoBar_B worst 0.00000
+MIRROR HalfA_placed HalfB worst 0.00000
+MIRROR ServoA1 ServoB1 worst 0.00000
+## front/back mirror legs 1<->4, 2<->3 about x=46.125 (hole axes only, pose differs)
+## horn E
+  Leg1_B_E F1 Cylinder area=47.37 bb=[3.195 55.000 9.320|11.488 57.500 17.680] r=4.180 c=(7.375,55.000,13.500)
+  Leg1_B_E F2 Cylinder area=14.54 bb=[7.375 55.000 14.244|11.488 57.500 17.680] r=4.180 c=(7.375,55.000,13.500)
+  Leg1_B_E F3 Plane area=54.71 bb=[3.195 55.000 9.320|11.488 55.000 17.680] 
+  Leg1_B_E F4 Cylinder area=27.56 bb=[11.488 55.000 11.000|16.375 57.500 16.000] r=2.500 c=(13.875,55.000,13.500)
+  Leg1_B_E F5 Plane area=54.71 bb=[3.195 57.500 9.320|11.488 57.500 17.680] 
+  Leg1_B_E F6 Cylinder area=7.93 bb=[11.488 55.000 14.244|13.875 57.500 16.000] r=2.500 c=(13.875,55.000,13.500)
+  Leg1_B_E F7 Plane area=0.18 bb=[11.375 55.000 12.756|11.555 55.000 14.244] 
+  Leg1_B_E F8 Plane area=19.46 bb=[11.488 57.500 11.000|16.375 57.500 16.000] 
+  Leg1_B_E F9 Plane area=19.46 bb=[11.488 55.000 11.000|16.375 55.000 16.000] 
+  Leg1_B_E F10 Plane area=0.18 bb=[11.375 57.500 12.756|11.555 57.500 14.244] 
+  Leg3_B_E F1 Plane area=0.18 bb=[56.631 55.000 17.500|58.119 55.000 17.680] 
+  Leg3_B_E F2 Plane area=19.46 bb=[54.875 55.000 17.613|59.875 55.000 22.500] 
+  Leg3_B_E F3 Plane area=54.71 bb=[53.195 55.000 9.320|61.555 55.000 17.613] 
+  Leg3_B_E F4 Cylinder area=17.75 bb=[54.875 55.000 17.613|57.375 57.500 22.500] r=2.500 c=(57.375,55.000,20.000)
+  Leg3_B_E F5 Cylinder area=17.75 bb=[57.375 55.000 17.613|59.875 57.500 22.500] r=2.500 c=(57.375,55.000,20.000)
+  Leg3_B_E F6 Cylinder area=61.92 bb=[53.195 55.000 9.320|61.555 57.500 17.613] r=4.180 c=(57.375,55.000,13.500)
+  Leg3_B_E F7 Plane area=19.46 bb=[54.875 57.500 17.613|59.875 57.500 22.500] 
+  Leg3_B_E F8 Plane area=54.71 bb=[53.195 57.500 9.320|61.555 57.500 17.613] 
+  Leg3_B_E F9 Plane area=0.18 bb=[56.631 57.500 17.500|58.119 57.500 17.680] 
+## F over the shaft end: common of F with r=2.5 cyl on real shaft axis and r=2.5 on modelled hub axis, y 57.5..61
+  leg 1 realshaft F material over it: vol 48.18 ymin 58.23
+  leg 1 hub F material over it: vol 43.47 ymin 58.23
+  leg 2 realshaft none; dist 0.750
+  leg 2 hub F material over it: vol 1.92 ymin 58.25
+  leg 3 realshaft F material over it: vol 1.24 ymin 58.25
+  leg 3 hub F material over it: vol 1.92 ymin 58.25
+  leg 4 realshaft F material over it: vol 1.24 ymin 58.25
+  leg 4 hub F material over it: vol 1.92 ymin 58.25
+## hourglass in bowl
+  HF1 Plane area=24.55 dist2bowl=0.0000 n=(-0.99,0.00,-0.13) bb=[-54.06 12.52 33.21|-53.91 32.98 34.40]
+  HF2 Cylinder area=2.54 dist2bowl=0.0000 n=(-0.49,0.87,-0.06) bb=[-54.06 32.98 33.21|-52.40 33.98 34.60]
+  HF3 Plane area=22.26 dist2bowl=0.0000 n=(0.51,0.86,0.06) bb=[-52.55 24.25 33.40|-36.65 33.83 36.59]
+  HF4 Plane area=1.44 dist2bowl=0.0000 n=(-0.00,1.00,0.00) bb=[-36.80 24.25 35.40|-35.45 24.25 36.74]
+  HF5 Plane area=22.26 dist2bowl=0.0000 n=(-0.51,0.86,-0.06) bb=[-35.61 24.25 35.55|-19.70 33.83 38.74]
+  HF6 Cylinder area=2.54 dist2bowl=0.0000 n=(0.49,0.87,0.06) bb=[-19.85 32.98 37.54|-18.19 33.98 38.93]
+  HF7 Plane area=24.55 dist2bowl=0.0000 n=(0.99,0.00,0.13) bb=[-18.34 12.52 37.74|-18.19 32.98 38.93]
+  HF8 Cylinder area=2.54 dist2bowl=0.0000 n=(0.49,-0.87,0.06) bb=[-19.85 11.52 37.54|-18.19 12.52 38.93]
+  HF9 Plane area=22.26 dist2bowl=0.0000 n=(-0.51,-0.86,-0.06) bb=[-35.61 11.67 35.55|-19.70 21.25 38.74]
+  HF10 Plane area=1.44 dist2bowl=0.0000 n=(-0.00,-1.00,0.00) bb=[-36.80 21.25 35.40|-35.45 21.25 36.74]
+  HF11 Plane area=22.26 dist2bowl=0.0000 n=(0.51,-0.86,0.06) bb=[-52.55 11.67 33.40|-36.65 21.25 36.59]
+  HF12 Cylinder area=2.54 dist2bowl=0.0000 n=(-0.49,-0.87,-0.06) bb=[-54.06 11.52 33.21|-52.40 12.52 34.60]
+  HF13 Plane area=470.54 dist2bowl=0.0000 n=(0.13,0.00,-0.99) bb=[-53.91 11.52 33.21|-18.19 33.98 37.74]
+  HF14 Plane area=470.54 dist2bowl=1.2000 n=(-0.13,-0.00,0.99) bb=[-54.06 11.52 34.40|-18.34 33.98 38.93]
+## lid in bowl
+  LF1 Plane area=129.08 dist2bowl=0.0000 bb=[-74.07 -8.40 0.00|-9.53 -8.40 2.00]
+  LF2 Plane area=10.98 dist2bowl=0.0000 bb=[-77.95 -8.40 0.00|-74.07 -4.52 2.00]
+  LF3 Plane area=10.98 dist2bowl=0.0000 bb=[-9.53 -8.40 0.00|-5.65 -4.52 2.00]
+  LF4 Plane area=4474.17 dist2bowl=0.1500 bb=[-77.95 -8.40 0.00|-5.65 53.90 0.00]
+  LF5 Plane area=205.96 dist2bowl=0.0000 bb=[-77.95 -8.40 2.00|-5.65 53.90 2.00]
+  LF6 Plane area=109.08 dist2bowl=0.0000 bb=[-77.95 -4.52 0.00|-77.95 50.02 2.00]
+  LF7 Plane area=109.08 dist2bowl=0.0000 bb=[-5.65 -4.52 0.00|-5.65 50.02 2.00]
+  LF8 Plane area=10.98 dist2bowl=0.0000 bb=[-9.53 50.02 0.00|-5.65 53.90 2.00]
+  LF9 Plane area=129.08 dist2bowl=0.0000 bb=[-74.07 53.90 0.00|-9.53 53.90 2.00]
+  LF10 Plane area=10.98 dist2bowl=0.0000 bb=[-77.95 50.02 0.00|-74.07 53.90 2.00]
+  LF11 Plane area=191.63 dist2bowl=0.1500 bb=[-73.74 -7.60 2.00|-9.86 -7.60 5.00]
+  LF12 Plane area=14.48 dist2bowl=0.1500 bb=[-9.86 -7.60 2.00|-6.45 -4.19 5.00]
+  LF13 Plane area=161.63 dist2bowl=0.1500 bb=[-6.45 -4.19 2.00|-6.45 49.69 5.00]
+  LF14 Plane area=14.48 dist2bowl=0.1500 bb=[-9.86 49.69 2.00|-6.45 53.10 5.00]
+  LF15 Plane area=191.63 dist2bowl=0.1500 bb=[-73.74 53.10 2.00|-9.86 53.10 5.00]
+  LF16 Plane area=14.48 dist2bowl=0.1500 bb=[-77.15 49.69 2.00|-73.74 53.10 5.00]
+  LF17 Plane area=161.63 dist2bowl=0.1500 bb=[-77.15 -4.19 2.00|-77.15 49.69 5.00]
+  LF18 Plane area=14.48 dist2bowl=0.1500 bb=[-77.15 -7.60 2.00|-73.74 -4.19 5.00]
+  LF19 Plane area=251.49 dist2bowl=0.1500 bb=[-77.15 -7.60 5.00|-6.45 53.10 5.00]
+  LF20 Plane area=189.14 dist2bowl=1.1500 bb=[-73.32 -6.60 2.00|-10.28 -6.60 5.00]
+  LF21 Plane area=11.99 dist2bowl=1.1500 bb=[-10.28 -6.60 2.00|-7.45 -3.77 5.00]
+  LF22 Plane area=159.14 dist2bowl=1.1500 bb=[-7.45 -3.77 2.00|-7.45 49.27 5.00]
+  LF23 Plane area=11.99 dist2bowl=1.1500 bb=[-10.28 49.27 2.00|-7.45 52.10 5.00]
+  LF24 Plane area=189.14 dist2bowl=1.1500 bb=[-73.32 52.10 2.00|-10.28 52.10 5.00]
+  LF25 Plane area=11.99 dist2bowl=1.1500 bb=[-76.15 49.27 2.00|-73.32 52.10 5.00]
+  LF26 Plane area=159.14 dist2bowl=1.1500 bb=[-76.15 -3.77 2.00|-76.15 49.27 5.00]
+  LF27 Plane area=11.99 dist2bowl=1.1500 bb=[-76.15 -6.60 2.00|-73.32 -3.77 5.00]
+  LF28 Plane area=4016.71 dist2bowl=1.1500 bb=[-76.15 -6.60 2.00|-7.45 52.10 2.00]
+## rail/slot play: bowl vs each half, per bowl face with dist<0.6
+  BF6 Cylinder area=595.99 dist=0.3000 bb=[-7.62 -6.75 32.63|-0.30 52.25 39.13]
+  BF18 Plane area=472.01 dist=0.3000 bb=[-0.30 11.59 1.50|-0.30 33.91 32.63]
+  BF19 Plane area=11.34 dist=0.3000 bb=[-3.83 31.63 30.56|-0.30 35.81 34.50]
+  BF20 Plane area=1.92 dist=0.5000 bb=[-1.30 35.55 34.50|-0.58 38.45 34.50]
+  BF21 Plane area=11.34 dist=0.3000 bb=[-3.83 38.19 30.56|-0.30 42.37 34.50]
+  BF22 Plane area=312.56 dist=0.3000 bb=[-0.30 40.09 1.50|-0.30 52.25 32.63]
+  BF38 Cylinder area=3.74 dist=0.3000 bb=[-1.80 29.75 -0.00|-0.30 31.86 1.50]
+  BF39 Plane area=34.48 dist=0.3000 bb=[-1.24 31.72 0.76|-0.30 32.38 31.50]
+  BF40 Plane area=45.67 dist=0.3000 bb=[-6.30 29.75 -0.00|-0.30 29.75 7.99]
+  BF41 Plane area=84.00 dist=0.3000 bb=[-6.30 15.75 7.99|-0.30 29.75 7.99]
+  BF44 Plane area=67.42 dist=0.5000 bb=[-3.36 31.63 1.50|-1.24 32.38 31.50]
+  BF46 Plane area=29.72 dist=0.3536 bb=[-4.30 31.96 31.50|-1.30 42.04 34.50]
+  BF47 Plane area=67.42 dist=0.5000 bb=[-3.36 41.62 1.50|-1.24 42.37 31.50]
+  BF48 Plane area=34.48 dist=0.3000 bb=[-1.24 41.62 0.76|-0.30 42.28 31.50]
+  BF50 Cylinder area=22.59 dist=0.3000 bb=[-1.80 42.14 -0.00|-0.30 52.25 1.50]
+  BF63 Plane area=8.89 dist=0.4976 bb=[-5.33 29.75 -0.00|-0.50 32.38 1.50]
+  BF71 Plane area=282.57 dist=0.5000 bb=[-4.30 32.29 1.50|-4.30 41.71 31.50]
+  BF72 Plane area=9.08 dist=0.4976 bb=[-5.33 41.62 -0.00|-0.50 44.50 1.50]
+## meshes
+MESH Dome facets 1608 meshvol 9296.05 cadvol 9327.50 bb=[0.00 0.00 38.00|92.25 45.50 43.00]
+  BOP ok
+MESH ServoBar_B facets 4308 meshvol 8448.76 cadvol 8449.09 bb=[0.50 45.50 20.00|91.75 56.95 42.50]
+  BOP ok
+MESH ServoBar_A facets 4308 meshvol 8448.86 cadvol 8449.09 bb=[0.50 -11.45 20.00|91.75 0.00 42.50]
+  BOP ok
+MESH HalfB facets 1984 meshvol 54597.61 cadvol 54596.23 bb=[-3.80 22.75 -0.00|92.25 45.50 38.00]
+  BOP ok
+MESH HalfA_placed facets 1984 meshvol 54597.67 cadvol 54596.23 bb=[-3.80 0.00 -0.00|92.25 22.75 38.00]
+  BOP ok
+MESH Abdomen_Bowl facets 5380 meshvol 53575.86 cadvol 53593.19 bb=[-79.30 -9.75 0.00|-0.30 55.25 39.12]
+  BOP ok
+MESH Abdomen_Lid facets 92 meshvol 9702.81 cadvol 9702.81 bb=[-77.95 -8.40 0.00|-5.65 53.90 5.00]
+  BOP ok
+MESH Abdomen_Hourglass facets 380 meshvol 564.65 cadvol 564.65 bb=[-54.06 11.52 33.21|-18.19 33.98 38.93]
+  BOP ok
+DONE

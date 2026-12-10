@@ -1,0 +1,128 @@
+[
+ {
+  "doc": "spoide_legs",
+  "obj": "F_MidLegs_Shape",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/5-fmid-lip/legs__F_MidLegs_Shape.brep",
+  "placement": [
+   [
+    -17.52219646319164,
+    -0.0,
+    9.388954696988703
+   ],
+   [
+    0.0,
+    -0.738599302389106,
+    0.0,
+    0.6741446955293248
+   ]
+  ],
+  "sig": "d3f0a3eab2c4"
+ },
+ {
+  "doc": "spoide_legs",
+  "obj": "F_MidLegs_Mirror_Shape",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/5-fmid-lip/legs__F_MidLegs_Mirror_Shape.brep",
+  "placement": [
+   [
+    -17.52219646319164,
+    -0.0,
+    9.388954696988703
+   ],
+   [
+    0.0,
+    -0.738599302389106,
+    0.0,
+    0.6741446955293248
+   ]
+  ],
+  "sig": "d31d09739d5a"
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg2_B_F",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/5-fmid-lip/asm__Leg2_B_F.brep",
+  "placement": [
+   [
+    29.1857603737312,
+    55.0,
+    19.66467896017783
+   ],
+   [
+    0.0,
+    0.2628966218995548,
+    0.0,
+    0.9648240078863101
+   ]
+  ],
+  "sig": "d3f0a3eab2c4",
+  "src": "F_MidLegs_Shape",
+  "fit": 3.398185026596883e-13,
+  "current_check_max": 3.372318839319348e-13
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg2_A_F",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/5-fmid-lip/asm__Leg2_A_F.brep",
+  "placement": [
+   [
+    29.1857603737312,
+    55.0,
+    19.66467896017783
+   ],
+   [
+    0.0,
+    0.2628966218995548,
+    0.0,
+    0.9648240078863101
+   ]
+  ],
+  "sig": "49c501992713",
+  "src": "F_MidLegs_Shape",
+  "fit": 1.8061277959407879e-12,
+  "current_check_max": 1.8125360604522617e-12
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg3_B_F",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/5-fmid-lip/asm__Leg3_B_F.brep",
+  "placement": [
+   [
+    68.51356946505618,
+    55.0,
+    39.21878716626974
+   ],
+   [
+    0.0,
+    -0.432904712168136,
+    0.0,
+    0.9014396874903076
+   ]
+  ],
+  "sig": "d31d09739d5a",
+  "src": "F_MidLegs_Shape",
+  "fit": 4.125586369359942e-13,
+  "current_check_max": 4.1668727511065743e-13
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg3_A_F",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/5-fmid-lip/asm__Leg3_A_F.brep",
+  "placement": [
+   [
+    68.51356946505618,
+    55.0,
+    39.21878716626974
+   ],
+   [
+    0.0,
+    -0.432904712168136,
+    0.0,
+    0.9014396874903076
+   ]
+  ],
+  "sig": "87440d3c04d2",
+  "src": "F_MidLegs_Mirror_Shape",
+  "fit": 1.4238405947717836e-12,
+  "current_check_max": 1.424177409658226e-12
+ }
+]

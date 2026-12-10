@@ -1,0 +1,223 @@
+BODY D_EndLegs group 1 tip BaseFeature126 base D_EndLegs_Shape groupnames ['BaseFeature126'] ... ['BaseFeature126']
+  INV {"vol": 858.453, "area": 804.553, "mom": [5371.5, 75713.9, 78882.0], "faces": 32, "verts": 44}
+  CYLRADII {0.8: 8, 4.5: 2, 2.05: 2}
+  R2.05 [(2.05, 13.0, 17.0, 51.52), (2.05, 13.0, 17.0, 51.52)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 8668 meshvol 857.96 t=0.1 bb=[-4.50 13.00 -4.50|29.50 17.00 4.50]
+BODY D_EndLegs_Mirror group 1 tip BaseFeature127 base D_EndLegs_Mirror_Shape groupnames ['BaseFeature127'] ... ['BaseFeature127']
+  INV {"vol": 858.453, "area": 804.553, "mom": [5371.5, 75713.9, 78882.0], "faces": 32, "verts": 44}
+  CYLRADII {0.8: 8, 4.5: 2, 2.05: 2}
+  R2.05 [(2.05, 13.0, 17.0, 51.52), (2.05, 13.0, 17.0, 51.52)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 8668 meshvol 857.96 t=0.1 bb=[65.50 13.00 -4.50|99.50 17.00 4.50]
+BODY B_EndLegs group 1 tip BaseFeature128 base B_EndLegs_Shape groupnames ['BaseFeature128'] ... ['BaseFeature128']
+  INV {"vol": 2068.643, "area": 1857.098, "mom": [57816.9, 736284.7, 768199.4], "faces": 118, "verts": 192}
+  CYLRADII {4.5: 7, 2.05: 4, 1.0: 10, 4.8: 2}
+  R2.05 [(2.05, 2.25, 6.25, 51.52), (2.05, 8.7, 12.7, 51.52), (2.05, 17.3, 21.3, 51.52), (2.05, 20.85, 24.85, 51.52)]
+  R>2.05small []
+   BOPcheck FAIL BOP check found the following errors: Error in Edge: BOPAlgo_InvalidCurveOnSurface Error in Face: BOPAlgo_InvalidCurveOnSurface 
+  MESH facets 31576 meshvol 2076.54 t=0.4 bb=[95.08 2.25 -20.09|144.50 24.85 29.50]
+BODY B_EndLegs_Mirror group 1 tip BaseFeature129 base B_EndLegs_Mirror_Shape groupnames ['BaseFeature129'] ... ['BaseFeature129']
+  INV {"vol": 2068.643, "area": 1857.098, "mom": [57816.9, 736284.7, 768199.4], "faces": 118, "verts": 192}
+  CYLRADII {4.5: 7, 2.05: 4, 1.0: 10, 4.8: 2}
+  R2.05 [(2.05, 2.25, 6.25, 51.52), (2.05, 8.7, 12.7, 51.52), (2.05, 17.3, 21.3, 51.52), (2.05, 20.85, 24.85, 51.52)]
+  R>2.05small []
+   BOPcheck FAIL BOP check found the following errors: Error in Edge: BOPAlgo_InvalidCurveOnSurface Error in Face: BOPAlgo_InvalidCurveOnSurface 
+  MESH facets 31576 meshvol 2076.56 t=0.3 bb=[163.43 2.25 -20.09|185.54 24.85 46.16]
+BODY F_EndLegs group 1 tip BaseFeature130 base F_EndLegs_Shape groupnames ['BaseFeature130'] ... ['BaseFeature130']
+  INV {"vol": 2100.562, "area": 1885.107, "mom": [53345.8, 689058.5, 716407.0], "faces": 106, "verts": 161}
+  CYLRADII {1.0: 8, 2.05: 4, 4.5: 4, 4.8: 1}
+  R2.05 [(2.05, 17.3, 21.3, 51.52), (2.05, 8.7, 12.7, 51.52), (2.05, 3.25, 7.25, 51.52), (2.05, 20.85, 24.85, 51.52)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 27822 meshvol 2107.31 t=0.2 bb=[-41.39 3.25 24.15|9.33 24.85 70.15]
+BODY F_EndLegs_Mirror group 1 tip BaseFeature131 base F_EndLegs_Mirror_Shape groupnames ['BaseFeature131'] ... ['BaseFeature131']
+  INV {"vol": 2100.562, "area": 1885.107, "mom": [53345.8, 689058.5, 716407.0], "faces": 106, "verts": 161}
+  CYLRADII {1.0: 8, 2.05: 4, 4.5: 4, 4.8: 1}
+  R2.05 [(2.05, 17.3, 21.3, 51.52), (2.05, 8.7, 12.7, 51.52), (2.05, 3.25, 7.25, 51.52), (2.05, 20.85, 24.85, 51.52)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 27822 meshvol 2107.15 t=0.2 bb=[28.61 3.25 24.15|57.87 24.85 86.74]
+BODY G_EndLegs group 1 tip BaseFeature132 base G_EndLegs_Shape groupnames ['BaseFeature132'] ... ['BaseFeature132']
+  INV {"vol": 1492.478, "area": 1288.401, "mom": [16176.2, 273557.2, 281990.2], "faces": 46, "verts": 74}
+  CYLRADII {2.05: 2, 4.6: 3}
+  R2.05 [(2.05, 25.15, 29.75, 53.86), (2.05, 25.15, 29.75, 56.57)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 9120 meshvol 1451.80 t=0.1 bb=[94.96 25.15 4.60|108.48 36.45 59.00]
+BODY G_EndLegs_Mirror group 1 tip BaseFeature133 base G_EndLegs_Mirror_Shape groupnames ['BaseFeature133'] ... ['BaseFeature133']
+  INV {"vol": 1492.478, "area": 1288.401, "mom": [16176.2, 273557.2, 281990.2], "faces": 46, "verts": 74}
+  CYLRADII {2.05: 2, 4.6: 3}
+  R2.05 [(2.05, 25.15, 29.75, 53.86), (2.05, 25.15, 29.75, 56.57)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 9120 meshvol 1452.00 t=0.1 bb=[164.98 25.15 6.61|185.71 36.45 59.00]
+BODY D_MidLegs group 1 tip BaseFeature134 base D_MidLegs_Shape groupnames ['BaseFeature134'] ... ['BaseFeature134']
+  INV {"vol": 936.623, "area": 733.692, "mom": [5479.5, 84478.1, 87543.6], "faces": 30, "verts": 40}
+  CYLRADII {0.8: 8, 4.5: 2}
+  R2.05 []
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 8156 meshvol 935.97 t=0.0 bb=[-4.50 28.00 135.50|28.50 32.00 144.50]
+BODY D_MidLegs_Mirror group 1 tip BaseFeature135 base D_MidLegs_Mirror_Shape groupnames ['BaseFeature135'] ... ['BaseFeature135']
+  INV {"vol": 936.623, "area": 733.692, "mom": [5479.5, 84478.1, 87543.6], "faces": 30, "verts": 40}
+  CYLRADII {0.8: 8, 4.5: 2}
+  R2.05 []
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 8156 meshvol 935.26 t=0.0 bb=[65.50 28.00 135.50|98.50 32.00 144.50]
+BODY B_MidLegs group 1 tip BaseFeature136 base B_MidLegs_Shape groupnames ['BaseFeature136'] ... ['BaseFeature136']
+  INV {"vol": 2102.26, "area": 1883.144, "mom": [48381.1, 815055.8, 840126.7], "faces": 111, "verts": 179}
+  CYLRADII {1.0: 10, 4.5: 7, 4.8: 2, 2.05: 4}
+  R2.05 [(2.05, 32.3, 36.3, 51.52), (2.05, 23.7, 27.7, 51.52), (2.05, 40.85, 44.85, 51.52), (2.05, 2.25, 6.25, 51.52)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 32436 meshvol 2104.19 t=0.4 bb=[114.91 2.25 117.07|144.50 44.85 169.50]
+BODY B_MidLegs_Mirror group 1 tip BaseFeature137 base B_MidLegs_Mirror_Shape groupnames ['BaseFeature137'] ... ['BaseFeature137']
+  INV {"vol": 2102.26, "area": 1883.144, "mom": [48381.1, 815055.8, 840126.7], "faces": 111, "verts": 179}
+  CYLRADII {1.0: 10, 4.5: 7, 4.8: 2, 2.05: 4}
+  R2.05 [(2.05, 32.3, 36.3, 51.52), (2.05, 23.7, 27.7, 51.52), (2.05, 40.85, 44.85, 51.52), (2.05, 2.25, 6.25, 51.52)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 32436 meshvol 2103.77 t=0.3 bb=[165.91 2.25 117.07|194.34 44.85 170.22]
+BODY F_MidLegs group 1 tip BaseFeature138 base F_MidLegs_Shape groupnames ['BaseFeature138'] ... ['BaseFeature138']
+  INV {"vol": 2010.603, "area": 1855.949, "mom": [54687.4, 595557.1, 628825.9], "faces": 88, "verts": 157}
+  CYLRADII {1.0: 8, 2.05: 4, 4.5: 4, 4.8: 1}
+  R2.05 [(2.05, 32.3, 36.3, 51.52), (2.05, 23.7, 27.7, 51.52), (2.05, 3.25, 7.25, 51.52), (2.05, 40.85, 44.85, 51.52)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 28374 meshvol 1978.47 t=0.2 bb=[-17.99 3.25 161.02|5.85 44.85 208.14]
+BODY F_MidLegs_Mirror group 1 tip BaseFeature139 base F_MidLegs_Mirror_Shape groupnames ['BaseFeature139'] ... ['BaseFeature139']
+  INV {"vol": 2010.603, "area": 1855.949, "mom": [54687.4, 595557.1, 628825.9], "faces": 88, "verts": 157}
+  CYLRADII {1.0: 8, 2.05: 4, 4.5: 4, 4.8: 1}
+  R2.05 [(2.05, 32.3, 36.3, 51.52), (2.05, 23.7, 27.7, 51.52), (2.05, 3.25, 7.25, 51.52), (2.05, 40.85, 44.85, 51.52)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 28372 meshvol 1978.46 t=0.4 bb=[44.32 3.25 161.02|63.55 44.85 210.20]
+BODY G_MidLegs group 1 tip BaseFeature140 base G_MidLegs_Shape groupnames ['BaseFeature140'] ... ['BaseFeature140']
+  INV {"vol": 1487.073, "area": 1299.436, "mom": [17540.6, 274496.7, 275766.7], "faces": 45, "verts": 76}
+  CYLRADII {2.05: 2, 4.6: 3}
+  R2.05 [(2.05, 45.15, 49.75, 53.86), (2.05, 45.15, 49.75, 56.53)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 8874 meshvol 1424.22 t=0.2 bb=[114.80 45.15 144.65|134.24 61.38 196.17]
+BODY G_MidLegs_Mirror group 1 tip BaseFeature141 base G_MidLegs_Mirror_Shape groupnames ['BaseFeature141'] ... ['BaseFeature141']
+  INV {"vol": 1487.073, "area": 1299.436, "mom": [17540.6, 274496.7, 275766.7], "faces": 45, "verts": 76}
+  CYLRADII {2.05: 2, 4.6: 3}
+  R2.05 [(2.05, 45.15, 49.75, 53.86), (2.05, 45.15, 49.75, 56.53)]
+  R>2.05small []
+   BOPcheck ok
+  MESH facets 8874 meshvol 1422.50 t=0.1 bb=[184.80 45.15 144.11|203.08 61.38 196.17]
+FEATUREBASE total 136 in a body group 16 orphans 120
+per-body group sizes {'D_EndLegs': 1, 'D_EndLegs_Mirror': 1, 'B_EndLegs': 1, 'B_EndLegs_Mirror': 1, 'F_EndLegs': 1, 'F_EndLegs_Mirror': 1, 'G_EndLegs': 1, 'G_EndLegs_Mirror': 1, 'D_MidLegs': 1, 'D_MidLegs_Mirror': 1, 'B_MidLegs': 1, 'B_MidLegs_Mirror': 1, 'F_MidLegs': 1, 'F_MidLegs_Mirror': 1, 'G_MidLegs': 1, 'G_MidLegs_Mirror': 1}
+CELL A1 'name name
+CELL B1 'value (mm) value (mm)
+CELL C1 'what it is what it is
+CELL A2 'Bar Bar
+CELL B2 7.5 7.5
+CELL C2 'bar width and thickness (m, n) bar width and thickness (m, n)
+CELL A3 'Hole Hole
+CELL B3 2.8 2.8
+CELL C3 'turning-joint hole (p) turning-joint hole (p)
+CELL A4 'Tongue Tongue
+CELL B4 5 5
+CELL C4 'tongue thickness (u) tongue thickness (u)
+CELL A5 'Cheek Cheek
+CELL B5 3.5 3.5
+CELL C5 'fork cheek, each (w) fork cheek, each (w)
+CELL A6 'Play Play
+CELL B6 0.2 0.2
+CELL C6 'play each side of the tongue (s) play each side of the tongue (s)
+CELL A7 'NutAF NutAF
+CELL B7 5 5
+CELL C7 'nut pocket across flats (q) nut pocket across flats (q)
+CELL A8 'NutDepth NutDepth
+CELL B8 2 2
+CELL C8 'nut pocket depth (y) nut pocket depth (y)
+CELL A9 'HeadDia HeadDia
+CELL B9 5 5
+CELL C9 'button head recess diameter (4.7 head + 0.3) button head recess diameter (4.7 head + 0.3)
+CELL A10 'HeadSink HeadSink
+CELL B10 0.5 0.5
+CELL C10 'head sunk into the cheek head sunk into the cheek
+CELL A11 'SlotExtra SlotExtra
+CELL B11 0.5 0.5
+CELL C11 'slot runs this far past the tongue's round end slot runs this far past the tongue's round end
+CELL A12 'CheekLen CheekLen
+CELL B12 7 7
+CELL C12 'fork cheek block, from the hole toward the middle fork cheek block, from the hole toward the middle
+CELL A13 'D_end D_end
+CELL B13 25 25
+CELL C13 'D, joint 6 to 7, legs 1 and 4 D, joint 6 to 7, legs 1 and 4
+CELL A14 'D_mid D_mid
+CELL B14 24 24
+CELL C14 'D, joint 6 to 7, legs 2 and 3 D, joint 6 to 7, legs 2 and 3
+CELL A15 'Fork Fork
+CELL B15 =2 * Cheek + 2 * Play + Tongue 12.4
+CELL C15 'fork end across (12.4) fork end across (12.4)
+CELL A16 'Slot Slot
+CELL B16 =Tongue + 2 * Play 5.4
+CELL C16 'slot width (5.4) slot width (5.4)
+CELL A17 'Chamfer Chamfer
+CELL B17 =(Fork - Bar) / 2 2.45
+CELL C17 'outside chamfer: runs flush from the fork cheek's face to the bar side ((Fork - Bar)/2 = 2.45) outside chamfer: runs flush from the fork cheek's face to the bar side ((Fork - Bar)/2 = 2.45)
+CELL A18 'SlotChamfer SlotChamfer
+CELL B18 0.5 0.5
+CELL C18 'chamfer in the bottom corners of a fork slot chamfer in the bottom corners of a fork slot
+CELL A19 'BridgeClear BridgeClear
+CELL B19 0.5 0.5
+CELL C19 'clearance between a bridge and the nearest arm sweep clearance between a bridge and the nearest arm sweep
+CELL A20 'D_end_b0 D_end_b0
+CELL B20 12.25 12.25
+CELL C20 'D legs 1/4: start of the arm-free span, from joint 6 (mock-up 30; recheck if the legs change) D legs 1/4: start of the arm-free span, from joint 6 (mock-up 30; recheck if the legs change)
+CELL A21 'D_end_b1 D_end_b1
+CELL B21 21 21
+CELL C21 'D legs 1/4: end of the arm-free span D legs 1/4: end of the arm-free span
+CELL A22 'D_mid_b0 D_mid_b0
+CELL B22 10 10
+CELL C22 'D legs 2/3: start of the arm-free span, from joint 6 D legs 2/3: start of the arm-free span, from joint 6
+CELL A23 'D_mid_b1 D_mid_b1
+CELL B23 19 19
+CELL C23 'D legs 2/3: end of the arm-free span D legs 2/3: end of the arm-free span
+CELL A24 'G_end G_end
+CELL B24 30 30
+CELL C24 'G legs 1/4: joint 8 to 9 G legs 1/4: joint 8 to 9
+CELL A25 'G_mid G_mid
+CELL B25 27 27
+CELL C25 'G legs 2/3: joint 8 to 9 G legs 2/3: joint 8 to 9
+CELL A26 'Gfoot_end Gfoot_end
+CELL B26 19.5 19.5
+CELL C26 'G legs 1/4: joint 9 to foot (straight on, bendG 0) G legs 1/4: joint 9 to foot (straight on, bendG 0)
+CELL A27 'Gfoot_mid Gfoot_mid
+CELL B27 22 22
+CELL C27 'G legs 2/3: joint 9 to foot G legs 2/3: joint 9 to foot
+CELL A28 'Gout_end Gout_end
+CELL B28 15 15
+CELL C28 'G legs 1/4: foot depth minus joint 9 depth (30 - 15) G legs 1/4: foot depth minus joint 9 depth (30 - 15)
+CELL A29 'Gout_mid Gout_mid
+CELL B29 30 30
+CELL C29 'G legs 2/3: foot depth minus joint 9 depth (60 - 30) G legs 2/3: foot depth minus joint 9 depth (60 - 30)
+CELL A30 'FootFlat FootFlat
+CELL B30 8 8
+CELL C30 'G: flat solid length past joint 9 before the foot section slants outward G: flat solid length past joint 9 before the foot section slants outward
+CELL A31 'G_end_b0 G_end_b0
+CELL B31 4 4
+CELL C31 'G legs 1/4: start of the arm-free span, from joint 8 (mock-up 30) G legs 1/4: start of the arm-free span, from joint 8 (mock-up 30)
+CELL A32 'G_end_b1 G_end_b1
+CELL B32 12.8 12.8
+CELL C32 'G legs 1/4: end of the arm-free span G legs 1/4: end of the arm-free span
+CELL A33 'D_mid_bz D_mid_bz
+CELL B33 1 1
+CELL C33 'D legs 2/3: bridge bottom, from the bar's centre line (it fills z from here to the top edge) D legs 2/3: bridge bottom, from the bar's centre line (it fills z from here to the top edge)
+CELL A34 'G_mid_b0 G_mid_b0
+CELL B34 4 4
+CELL C34 'G legs 2/3: bridge start from joint 8 (bottom half of the gap only) G legs 2/3: bridge start from joint 8 (bottom half of the gap only)
+CELL A35 'G_mid_b1 G_mid_b1
+CELL B35 16 16
+CELL C35 'G legs 2/3: bridge end G legs 2/3: bridge end
+CELL A36 'G_mid_bz G_mid_bz
+CELL B36 -1.25 -1.25
+CELL C36 'G legs 2/3: bridge top, from the bar's centre line (fills z from the bottom edge to here) G legs 2/3: bridge top, from the bar's centre line (fills z from the bottom edge to here)
+DONE

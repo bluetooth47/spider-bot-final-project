@@ -1,0 +1,108 @@
+{
+  "_about": "Target foot path and hard rules for optimise.py. Edit freely; keys starting with _ are comments.",
+  "FLAT_TOL": 5.0,
+  "_FLAT_TOL": "Spring travel between joints 7 and 9 (mm). Every frame with foot z < lowest z + FLAT_TOL is pressed to the ground and counts as stance.",
+  "terms": {
+    "_how": "Each term scores ((distance outside [min,max]) / tol)^2, times weight. 0 inside the range. 'primary' terms drive the first search stage; the others enter at secondary_factor there and at full weight in the second stage and the polish.",
+    "stride": {
+      "ref": 30.0,
+      "scale": 10.0,
+      "decay": 7.0,
+      "weight": 1.0,
+      "primary": true,
+      "_": "distance the foot travels inside the FLAT_TOL band: horizontal extent of the longest continuous stance run (mm). Decreasing reward 10*exp(-(stride-30)/7): 10 at 30, 2.4 at 40, 0.57 at 50, 0.14 at 60; no cap. Below 30 is infeasible (hard.stride_min_mm)."
+    },
+    "lift": {
+      "min": 15.0,
+      "max": null,
+      "tol": 2.0,
+      "weight": 1.0,
+      "primary": true,
+      "_": "top of the loop minus bottom (mm), no upper cap; the hard rule >= 10 is in 'hard'"
+    },
+    "touchdown": {
+      "min": 3.0,
+      "max": null,
+      "tol": 1.0,
+      "weight": 0.3,
+      "primary": false,
+      "_": "height of the first stance frame (in time) above the lowest point (mm): the foot comes in near the top of the band at the front and descends (a smirk, front higher)"
+    },
+    "residual": {
+      "min": null,
+      "max": 5.0,
+      "tol": 0.5,
+      "weight": 1.0,
+      "primary": false,
+      "_": "largest distance of a stance frame from that line (mm); keep max = FLAT_TOL"
+    },
+    "speed_cv": {
+      "min": null,
+      "max": 0.1,
+      "tol": 0.05,
+      "weight": 1.0,
+      "primary": false,
+      "_": "std/|mean| of dx/dtheta over the stance frames (even foot speed)"
+    },
+    "speed_wrong_sign": {
+      "min": null,
+      "max": 0.0,
+      "tol": 0.05,
+      "weight": 1.0,
+      "primary": false,
+      "_": "share of stance frames whose foot moves against the stance direction"
+    },
+    "reach": {
+      "min": 35.0,
+      "max": null,
+      "tol": 2.0,
+      "weight": 1.0,
+      "primary": false,
+      "_": "lowest foot point below the servo shaft (mm)"
+    },
+    "contacts": {
+      "min": null,
+      "max": 1,
+      "tol": 1.0,
+      "weight": 0.25,
+      "primary": false,
+      "_": "separate ground contacts per turn; not required to be 1 (user), a light nudge only because double taps scuff"
+    },
+    "duty": {
+      "min": 0.3,
+      "max": 0.4,
+      "tol": 0.05,
+      "weight": 0.0,
+      "primary": false,
+      "_": "REPORTED ONLY (user 2026-12-07: about a third of the turn is fine)"
+    },
+    "abs_tilt_deg": {
+      "min": null,
+      "max": 1.0,
+      "tol": 2.0,
+      "weight": 0.0,
+      "primary": false,
+      "_": "off: it would fight the touchdown term"
+    }
+  },
+  "secondary_factor": 0.1,
+  "hard": {
+    "_about": "Hard rules (user). A design breaking any of these is infeasible, whatever its score.",
+    "peak_mm": 1.0,
+    "bendB_min_deg": 20.0,
+    "bar_clearance_mm": 0.0,
+    "radius_min_mm": 3.0,
+    "lift_min_mm": 10.0,
+    "D_range": [
+      3.0,
+      80.0
+    ],
+    "G_range": [
+      3.0,
+      80.0
+    ],
+    "p2z": 25.0,
+    "_p2z": "joint 2 fixed at (0, 25) by the body (user 2026-12-07); legcore.BOUNDS holds it",
+    "stride_min_mm": 30.0
+  }
+}

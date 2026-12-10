@@ -1,0 +1,16 @@
+C4 lens cone. Aperture measured on the camera: tip plane x 90.0100, disc centre (y 22.7500, z 60.0000), radius 0.7500
+PASS  45 deg half-angle cone to x 93.45 ∩ shell                      measured 0.000000 mm3   limit 0
+INFO  cone to x 93.45: exact distance to the shell (lens region)     0.4128  cone (93.450, 22.750, 64.190)  shell (93.171, 22.750, 64.494)
+PASS  45 deg half-angle cone to x 94.00 ∩ shell                      measured 0.000000 mm3   limit 0
+INFO  cone to x 94.00: exact distance to the shell (lens region)     0.3960  cone (93.730, 22.750, 64.470)  shell (93.450, 22.750, 64.750)
+INFO  radial margin at x 90.45                                       hole r 2.0005..2.0005 (16 directions, measured at x 90.4505), cone r 1.1900 -> margin 0.8105
+INFO  radial margin at x 93.45                                       hole r 4.7495..4.7495 (16 directions, measured at x 93.4495), cone r 4.1900 -> margin 0.5595
+report only: wide cones to x 110 against the shell (brim)
+INFO  90 deg cone (half 45) meets the shell                          overlap 202.546 mm3 in 1 pieces, overlap bbox x 95.46..104.53 y 11.29..34.21 z 46.98..57.06 (all of it brim, in front of x 92.25: True)
+INFO  66 deg cone (half 33) meets the shell                          overlap 72.494 mm3 in 1 pieces, overlap bbox x 98.40..104.53 y 15.33..30.17 z 50.24..55.97 (all of it brim, in front of x 92.25: True)
+INFO  clear half-angle, everything ahead of the tip                  20.58 deg (first shell point a disc-based cone touches: (104.53, 22.75, 53.80), azimuth -90 deg)
+INFO  clear half-angle, ahead of the concho face (x > 93.5, brim)    20.58 deg (first shell point a disc-based cone touches: (104.53, 22.75, 53.80), azimuth -90 deg)
+INFO  clear half-angle, lens hole and concho (x 90.0..93.5)          49.26 deg (first shell point a disc-based cone touches: (93.45, 19.89, 63.78), azimuth 127 deg)
+INFO  brim front edge on the centre line                             x 104.5250, top z 53.8000
+INFO  angle below the lens axis of that edge                         23.13 deg from the aperture centre, 20.58 deg from the disc's lower edge
+---- c4: 2 checks, 0 FAIL, 1.2 s

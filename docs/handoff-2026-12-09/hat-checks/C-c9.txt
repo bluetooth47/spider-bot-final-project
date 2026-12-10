@@ -1,0 +1,89 @@
+source /home/null/Projects/spider-bot/cad/spoide_hat.FCStd  sha256 d263c9d7db7997ff  (copy /tmp/hat/c/copies/spoide_hat.FCStd)
+C9 printability on the CAD solids
+== wall thickness (opposed rays)
+  Hat_Base mesh: 1754 facets, closed True, signed volume 5437.419 (outward normals: True)
+  Hat_Base: 43880 samples (about one per 0.15 mm2), total area 6498.834 (solid area 6498.791)
+  Hat_Base: rays with no hit 2
+  Hat_Base thickness: min 0.0024, area under 0.8: 35.088 mm2, under 1.0: 91.303 mm2, under 1.2: 160.003 mm2
+  Hat_Base regions thinner than 1.2 (clustered at 1 mm): 4
+    min 0.002 at (69.05, 25.03, 40.38) n(0.63,-0.78,0.00) -> hit (69.05, 25.03, 40.38); area <1.2 2.493 <1.0 1.945 <0.8 1.797; box x 69.05..69.61 y 25.03..25.63 z 39.82..42.02; OTHER 2.49
+    min 0.004 at (69.05, 20.47, 41.93) n(0.63,0.78,0.00) -> hit (69.05, 20.46, 41.93); area <1.2 3.752 <1.0 3.056 <0.8 2.759; box x 69.05..69.60 y 19.86..20.47 z 39.62..42.07; OTHER 3.75
+    min 0.402 at (64.60, 13.27, 53.50) n(1.00,-0.00,0.00) -> hit (64.20, 13.27, 53.50); area <1.2 89.785 <1.0 63.066 <0.8 14.975; box x 62.80..64.60 y 11.69..33.84 z 51.00..53.50; lip (accepted 1.0) 64.95, OTHER 21.30, crush rib (accepted, 0.2 proud) 3.54
+    min 0.403 at (89.85, 28.66, 53.50) n(-1.00,0.00,0.00) -> hit (90.25, 28.66, 53.50); area <1.2 63.973 <1.0 23.235 <0.8 15.557; box x 89.85..91.03 y 11.70..33.81 z 52.00..53.50; lip (accepted 1.0) 62.89, crush rib (accepted, 0.2 proud) 1.08
+  Hat_Base: samples under 1.0 OUTSIDE the accepted zones: 37, area 5.002 mm2, in 2 places:
+    min 0.002 at (69.05, 25.03, 40.38), area 1.945, box x 69.05..69.43 y 25.03..25.53 z 39.82..42.02, zone none; acute-edge wedge (exit.entry normal median -0.59; opposed-face samples 0 of 15, 0.000 mm2)
+    min 0.004 at (69.05, 20.47, 41.93), area 3.056, box x 69.05..69.50 y 19.98..20.47 z 39.88..41.98, zone none; acute-edge wedge (exit.entry normal median -0.56; opposed-face samples 0 of 22, 0.000 mm2)
+  Hat_Base: of the unaccepted area under 1.0, 0.000 mm2 is between opposed faces, the rest is acute-edge wedges
+PASS  Hat_Base: no WALL (opposed faces) under 1.0 (tol 0.005) outside the accepted thin spots measured 0.000 mm2   limit 0
+INFO  Hat_Base: area under 1.0 at sharp edges (reported, lead-accepted) 37 samples, 5.002 mm2
+INFO  Hat_Base minimum wall (all samples)                            0.0024
+  Hat_Shell mesh: 12598 facets, closed True, signed volume 7470.404 (outward normals: True)
+  Hat_Shell: 60893 samples (about one per 0.15 mm2), total area 8243.133 (solid area 8244.066)
+  Hat_Shell: rays with no hit 2
+  Hat_Shell thickness: min 0.0025, area under 0.8: 110.641 mm2, under 1.0: 138.170 mm2, under 1.2: 167.433 mm2
+  Hat_Shell regions thinner than 1.2 (clustered at 1 mm): 10
+    min 0.003 at (90.45, 22.76, 58.00) n(0.67,-0.00,0.74) -> hit (90.45, 22.76, 58.00); area <1.2 30.219 <1.0 25.189 <0.8 19.200; box x 90.45..91.25 y 19.68..25.73 z 56.94..63.06; OTHER 30.22
+    min 0.005 at (53.87, 35.27, 54.12) n(-0.86,0.50,-0.00) -> hit (53.87, 35.27, 54.12); area <1.2 65.521 <1.0 56.064 <0.8 45.907; box x 53.87..99.35 y 35.27..48.75 z 54.12..59.77; brim side tips (accepted about 1.32..1.37) 64.47, brim 1.05
+    min 0.009 at (86.76, -1.68, 58.47) n(0.34,-0.94,0.00) -> hit (86.76, -1.67, 58.47); area <1.2 63.589 <1.0 53.936 <0.8 42.701; box x 54.06..101.01 y -3.25..9.99 z 54.12..59.79; brim side tips (accepted about 1.32..1.37) 61.69, brim 1.90
+    min 0.056 at (53.34, 11.21, 54.03) n(0.00,0.08,1.00) -> hit (53.34, 11.21, 53.98); area <1.2 0.632 <1.0 0.410 <0.8 0.410; box x 51.92..53.34 y 11.21..14.53 z 53.86..54.03; brim 0.63
+    min 0.288 at (101.08, 35.45, 54.13) n(0.86,0.51,0.00) -> hit (100.84, 35.30, 54.13); area <1.2 0.232 <1.0 0.232 <0.8 0.135; box x 100.44..101.08 y 35.45..36.38 z 54.13..54.25; brim 0.23
+    min 0.375 at (88.53, 35.75, 52.00) n(0.00,0.00,-1.00) -> hit (88.53, 35.75, 52.37); area <1.2 0.150 <1.0 0.150 <0.8 0.150; box x 88.53..88.53 y 35.75..35.75 z 52.00..52.00; OTHER 0.15
+    min 0.496 at (103.70, 29.09, 53.82) n(-0.00,-0.02,1.00) -> hit (103.71, 29.10, 53.33); area <1.2 0.043 <1.0 0.043 <0.8 0.043; box x 103.70..103.70 y 29.09..29.09 z 53.82..53.82; brim 0.04
+    min 0.700 at (62.80, 33.88, 52.19) n(-1.00,0.00,0.00) -> hit (63.50, 33.88, 52.19); area <1.2 6.861 <1.0 1.960 <0.8 1.960; box x 62.80..63.67 y 12.13..33.88 z 52.00..53.17; OTHER 4.16, rear wall strip beside the rabbet (accepted 0.7) 2.70
+    min 0.762 at (102.68, 32.18, 53.89) n(0.93,0.38,0.00) -> hit (101.98, 31.90, 53.89); area <1.2 0.135 <1.0 0.135 <0.8 0.135; box x 102.68..102.68 y 32.18..32.18 z 53.89..53.89; brim 0.14
+    min 0.875 at (103.60, 16.03, 53.83) n(-0.00,0.02,1.00) -> hit (103.60, 16.01, 52.95); area <1.2 0.052 <1.0 0.052 <0.8 0.000; box x 103.60..103.60 y 16.03..16.03 z 53.83..53.83; brim 0.05
+  brim thickness from its top and underside samples only (rim face excluded): min 0.0077 at (75.71, 48.68, 59.74)
+  Hat_Shell: samples under 1.0 OUTSIDE the accepted zones: 1242, area 135.955 mm2, in 11 places:
+    min 0.003 at (90.45, 22.76, 58.00), area 25.189, box x 90.45..91.11 y 20.01..25.63 z 57.31..62.87, zone none; acute-edge wedge (exit.entry normal median -0.68; opposed-face samples 0 of 346, 0.000 mm2)
+    min 0.005 at (53.87, 35.27, 54.12), area 0.748, box x 53.87..55.45 y 35.27..37.70 z 54.12..54.46, zone brim; acute-edge wedge (exit.entry normal median -0.08; opposed-face samples 0 of 6, 0.000 mm2)
+    min 0.005 at (73.08, 48.39, 59.47), area 55.184, box x 56.57..99.35 y 38.03..48.75 z 54.52..59.77, zone brim side tips (accepted about 1.32..1.37); acute-edge wedge (exit.entry normal median -0.57; opposed-face samples 0 of 446, 0.000 mm2)
+    min 0.009 at (86.76, -1.68, 58.47), area 53.814, box x 54.06..101.01 y -3.25..9.99 z 54.12..59.79, zone brim side tips (accepted about 1.32..1.37); acute-edge wedge (exit.entry normal median -0.57; opposed-face samples 0 of 434, 0.000 mm2)
+    min 0.056 at (53.34, 11.21, 54.03), area 0.319, box x 52.69..53.34 y 11.21..12.58 z 53.94..54.03, zone brim; acute-edge wedge (exit.entry normal median -0.03; opposed-face samples 0 of 3, 0.000 mm2)
+    min 0.288 at (101.08, 35.45, 54.13), area 0.232, box x 100.44..101.08 y 35.45..36.38 z 54.13..54.25, zone brim; acute-edge wedge (exit.entry normal median -0.06; opposed-face samples 0 of 2, 0.000 mm2)
+    min 0.375 at (88.53, 35.75, 52.00), area 0.150, box x 88.53..88.53 y 35.75..35.75 z 52.00..52.00, zone none; acute-edge wedge (exit.entry normal median 0.99; opposed-face samples 0 of 1, 0.000 mm2)
+    min 0.496 at (103.70, 29.09, 53.82), area 0.043, box x 103.70..103.70 y 29.09..29.09 z 53.82..53.82, zone brim; acute-edge wedge (exit.entry normal median -0.01; opposed-face samples 0 of 1, 0.000 mm2)
+    min 0.762 at (102.68, 32.18, 53.89), area 0.135, box x 102.68..102.68 y 32.18..32.18 z 53.89..53.89, zone brim; acute-edge wedge (exit.entry normal median -0.01; opposed-face samples 0 of 1, 0.000 mm2)
+    min 0.790 at (51.92, 14.53, 53.86), area 0.091, box x 51.92..51.92 y 14.53..14.53 z 53.86..53.86, zone brim; acute-edge wedge (exit.entry normal median -0.01; opposed-face samples 0 of 1, 0.000 mm2)
+    min 0.875 at (103.60, 16.03, 53.83), area 0.052, box x 103.60..103.60 y 16.03..16.03 z 53.83..53.83, zone brim; acute-edge wedge (exit.entry normal median -0.01; opposed-face samples 0 of 1, 0.000 mm2)
+  Hat_Shell: of the unaccepted area under 1.0, 0.000 mm2 is between opposed faces, the rest is acute-edge wedges
+PASS  Hat_Shell: no WALL (opposed faces) under 1.0 (tol 0.005) outside the accepted thin spots measured 0.000 mm2   limit 0
+INFO  Hat_Shell: area under 1.0 at sharp edges (reported, lead-accepted) 1242 samples, 135.955 mm2
+INFO  Hat_Shell minimum wall (all samples)                           0.0025
+== base, glue face z 38 on the bed
+  Hat_Base (bed z 38.00): 3 down-facing regions (> 45 deg from vertical, off the bed); at-the-45-deg-limit area 0.000 mm2 on 0 faces
+    bridge                                         area   23.400  Plane                    span 13.00 reach 6.50  supported edges 4.00, free edges 25.60  box x 62.80..64.60 y 16.25..29.25 z 51.00..51.00 -> ok (bridge 13.00 <= 15)
+    top of a round hole/arch, D 5.00               area    9.573  Cylinder                 span 5.00 reach 1.11  supported edges 15.71, free edges 18.11  box x 89.85..92.25 y 8.46..12.04 z 46.25..47.00 -> ok (round hole top <= D6)
+    top of a round hole/arch, D 5.00               area    9.573  Cylinder                 span 5.00 reach 1.11  supported edges 15.71, free edges 18.11  box x 89.85..92.25 y 33.46..37.04 z 46.25..47.00 -> ok (round hole top <= D6)
+  Hat_Base: 77 layers z 38.13..53.33, regions per layer min 1 max 4; islands: 0
+PASS  base: only bridges <= 15 and round hole tops <= D6             measured 0 regions need support   limit 0
+PASS  base: no islands                                               measured 0   limit 0
+== shell, upright on its seat z 52 on the bed
+  Hat_Shell (bed z 52.00): 10 down-facing regions (> 45 deg from vertical, off the bed); at-the-45-deg-limit area 42.226 mm2 on 5 faces
+    45 deg limit face Cone     area 0.054  x 93.05..93.45 y 16.25..29.25 z 53.80..66.50
+    45 deg limit face Plane    area 2.546  x 88.25..89.75 y 18.25..19.45 z 52.00..53.20
+    45 deg limit face Plane    area 18.074  x 90.35..90.95 y 11.55..33.95 z 53.00..53.60
+    45 deg limit face Plane    area 2.546  x 88.25..89.75 y 26.05..27.25 z 52.00..53.20
+    45 deg limit face Plane    area 19.007  x 63.50..64.10 y 11.55..33.95 z 53.00..53.60
+    brim underside                                 area 1443.903  SurfaceOfExtrusion       span - reach -  supported edges 93.29, free edges 186.78  box x 50.55..104.51 y -3.25..48.75 z 52.00..58.00 -> support (brim curl, allowed)
+    bridge                                         area  327.639  Plane                    span 16.38 reach 8.19  supported edges 72.80, free edges 0.00  box x 66.15..82.55 y 13.11..32.39 z 66.02..68.64 -> support (crown ceiling behind the back plate, allowed)
+    bridge                                         area   84.000  Plane                    span 4.20 reach 2.10  supported edges 47.89, free edges 0.00  box x 84.05..88.25 y 13.36..32.14 z 66.02..68.64 -> ok (bridge 4.20 <= 15)
+    bridge                                         area   19.500  Plane                    span 13.00 reach 6.50  supported edges 3.40, free edges 25.60  box x 82.55..84.05 y 16.25..29.25 z 57.50..57.50 -> ok (bridge 13.00 <= 15)
+    top of a round hole/arch, D 6.60               area   11.403  Cylinder                 span 6.60 reach 2.20  supported edges 14.96, free edges 10.17  box x 88.25..90.45 y 20.42..25.08 z 62.33..63.30 -> ok (round hole/arch top)
+    cantilever                                     area   11.200  Plane                    span 0.50 reach 0.50  supported edges 23.40, free edges 22.40  box x 64.10..64.60 y 11.55..33.95 z 53.60..53.60 -> ok (short ledge 0.50 <= 1.0 (assumption: prints without support))
+    top of a round hole/arch, D 9.50               area    8.208  Cone                     span 9.50 reach 1.44  supported edges 21.40, free edges 25.09  box x 90.45..93.45 y 21.35..24.15 z 61.91..64.75 -> ok (round hole/arch top)
+    bridge                                         area    5.241  Cone/Cylinder            span 1.20 reach 0.56  supported edges 35.27, free edges 46.06  box x 92.25..93.45 y 18.07..27.43 z 53.80..55.48 -> ok (bridge 1.20 <= 15)
+    bridge                                         area    4.740  Plane                    span 0.61 reach 0.30  supported edges 16.49, free edges 0.51  box x 89.75..90.35 y 26.05..33.95 z 53.60..53.60 -> ok (bridge 0.61 <= 15)
+    bridge                                         area    4.740  Plane                    span 0.61 reach 0.30  supported edges 16.49, free edges 0.51  box x 89.75..90.35 y 11.55..19.45 z 53.60..53.60 -> ok (bridge 0.61 <= 15)
+  Hat_Shell: 92 layers z 52.13..70.33, regions per layer min 1 max 4; islands: 0
+INFO  support outside: brim underside off the bed (lift > 0 / > 0.2 / > 1.0) 1405.8 / 991.5 / 551.0 mm2
+INFO  support inside: crown ceiling behind the back plate            327.6 mm2
+INFO  bridge                                                         span 16.38, area 327.64, at x 66.15..82.55 y 13.11..32.39 z 66.02..68.64
+INFO  bridge                                                         span 4.20, area 84.00, at x 84.05..88.25 y 13.36..32.14 z 66.02..68.64
+INFO  bridge                                                         span 13.00, area 19.50, at x 82.55..84.05 y 16.25..29.25 z 57.50..57.50
+INFO  bridge                                                         span 1.20, area 5.24, at x 92.25..93.45 y 18.07..27.43 z 53.80..55.48
+INFO  bridge                                                         span 0.61, area 4.74, at x 89.75..90.35 y 26.05..33.95 z 53.60..53.60
+INFO  bridge                                                         span 0.61, area 4.74, at x 89.75..90.35 y 11.55..19.45 z 53.60..53.60
+INFO  shell short ledges accepted under the 1.0 mm ledge assumption  0.50 long, 11.20 mm2 at x 64.10..64.60 z 53.60
+PASS  shell: supports only under the brim curl and the ceiling behind the plate measured 0 other regions need support (0.000 mm2)   limit 0
+PASS  shell: no islands                                              measured 0   limit 0
+---- c9: 6 checks, 0 FAIL, 77.3 s

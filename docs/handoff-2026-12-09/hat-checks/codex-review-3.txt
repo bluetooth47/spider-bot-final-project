@@ -1,0 +1,22 @@
+Old 2 — **FIXED** — `guard_problem()` resolves both target FCStd paths individually. A symlink to either real file refuses the headless test exception before any document is opened.
+
+Old 3 — **ACCEPTED LIMIT** — A process death between saves can leave the assembly new and the center body old. The header gives the save order and identifies both backups needed for recovery.
+
+Old 4 — **NOT FIXED** — Absolute shell bounds and BREP identity placement are now enforced, but the hat SHA is only printed and the BREPs have no reviewed-hash check. A reviewed shell with its camera opening facing the wrong way after a 180° rotation about the brim center can retain the same bounds and volume. Compare all three inputs against their reviewed hashes before mutation.
+
+Old 10 — **FIXED** — The no-manifest path now enforces separate, pinned Y bounds for `HalfA_placed` and `HalfB` alongside the hole and volume checks. Swapping the halves fails before meshing, as the supplied test confirms.
+
+New 1 — **NOT FIXED** — Recovery now leaves an unattempted center-body save alone. But `SAVED_SHA[d] = file_info(docs[d].FileName)["sha256"]` identifies whatever occupies the shared path *after* `save()` returns. If another session saves the assembly in that interval and the center-body save then fails, recovery can erase that session’s edit. Use a verified hash of this run’s private output before installing it, or leave an ambiguously owned version for manual recovery.
+
+New 2 — **FIXED** — An exception from either final `file_info()` read reaches `rollback()` while both transactions are still open. The supplied `PermissionError` test exercises this path.
+
+New 3 — **FIXED** — Both STL writes now go into a newly created per-run directory. Setting `TMP` to the output or backup directory is also refused before the assembly copy.
+
+New 4 — **FIXED** — Both new STLs are written and read back on the output filesystem before either original moves. Installation uses `os.replace()`, and an install exception enters pair recovery.
+
+**Additional defects introduced by this round**
+
+- **SHOULD-FIX — `hat_apply_stage.py`, `docs[d].save(); SAVED_SHA[d] = file_info(...)`.** If the assembly save succeeds but its hash read raises, the handler has no entry for the assembly and never attempts the center-body save. Even if the handler’s retry can read the assembly, it leaves a mixed pair and reports that this run did not save it. Record save completion separately from hash acquisition. To recover automatically, obtain the output hash from a private saved file before installation.
+- **SHOULD-FIX — `hat_export_body_halves.py`, `shutil.move(f, b); moved.append((f, b))`.** With `BACKUPDIR` on another filesystem, a full backup volume can leave a partial `b` while `f` remains intact. The failed move never enters `moved`, so rollback leaves the partial backup under its final name. Every retry with the same settings then refuses at `clash`, even after space is freed. Copy to a fresh temporary file on the backup filesystem, verify it, then publish the completed backup. Clean up the temporary file on failure.
+
+VERDICT: FIX NEEDED

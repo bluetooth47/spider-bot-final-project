@@ -1,0 +1,35 @@
+HalfB extents [-3.8, 22.75, -0.0] [92.25, 45.5, 38.0]
+== ServoB1: extents [2.5, 25.5, 2.5] .. [14.75, 58.0, 35.5]; samples within the body's depth (y <= 45.5): 34371
+   -x side           :   7889 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.99; share under 0.15: 0.99
+   +x side           :   8316 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.99; share under 0.15: 0.99
+   back (-y)         :   6894 samples, clearance min 0.000, median 0.000, max 0.009; share touching (< 0.02): 1.00; share under 0.15: 1.00
+   flange front (+y) :   2310 samples, clearance min 0.000, median 1.435, max 2.500; share touching (< 0.02): 0.05; share under 0.15: 0.08
+   bottom (-z)       :   4289 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.95; share under 0.15: 0.96
+   top (+z)          :   4283 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.98; share under 0.15: 0.98
+      touching, servo face -x: x 2.50..9.88 y 25.50..45.50 z 2.50..35.50
+      touching, servo face +x: x 7.38..14.75 y 25.50..45.50 z 2.50..35.50
+      touching, servo face -y: x 2.50..14.75 y 25.50..43.00 z 2.50..35.50
+      touching, servo face +y: x 2.50..14.75 y 45.50..45.50 z 2.50..35.50
+      touching, servo face -z: x 2.50..14.75 y 25.50..45.50 z 2.50..34.30
+      touching, servo face +z: x 2.50..14.75 y 25.50..45.50 z 3.70..35.50
+== ServoB2: extents [27.5, 25.5, 2.5] .. [39.75, 58.0, 35.5]; samples within the body's depth (y <= 45.5): 34249
+   -x side           :   8244 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.99; share under 0.15: 0.99
+   +x side           :   7828 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.99; share under 0.15: 0.99
+   back (-y)         :   6900 samples, clearance min 0.000, median 0.000, max 0.009; share touching (< 0.02): 1.00; share under 0.15: 1.00
+   flange front (+y) :   2310 samples, clearance min 0.000, median 1.435, max 2.500; share touching (< 0.02): 0.05; share under 0.15: 0.08
+   bottom (-z)       :   4307 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.95; share under 0.15: 0.96
+   top (+z)          :   4270 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.98; share under 0.15: 0.98
+== ServoB3: extents [52.5, 25.5, 2.5] .. [64.75, 58.0, 35.5]; samples within the body's depth (y <= 45.5): 34052
+   -x side           :   8161 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.99; share under 0.15: 0.99
+   +x side           :   7725 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.99; share under 0.15: 0.99
+   back (-y)         :   6901 samples, clearance min 0.000, median 0.000, max 0.000; share touching (< 0.02): 1.00; share under 0.15: 1.00
+   flange front (+y) :   2310 samples, clearance min 0.000, median 1.435, max 2.500; share touching (< 0.02): 0.05; share under 0.15: 0.08
+   bottom (-z)       :   4307 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.95; share under 0.15: 0.96
+   top (+z)          :   4267 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.98; share under 0.15: 0.98
+== ServoB4: extents [77.5, 25.5, 2.5] .. [89.75, 58.0, 35.5]; samples within the body's depth (y <= 45.5): 34257
+   -x side           :   7952 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.99; share under 0.15: 0.99
+   +x side           :   8134 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.99; share under 0.15: 0.99
+   back (-y)         :   6898 samples, clearance min 0.000, median 0.000, max 0.000; share touching (< 0.02): 1.00; share under 0.15: 1.00
+   flange front (+y) :   2310 samples, clearance min 0.000, median 1.435, max 2.500; share touching (< 0.02): 0.05; share under 0.15: 0.08
+   bottom (-z)       :   4303 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.95; share under 0.15: 0.96
+   top (+z)          :   4270 samples, clearance min 0.000, median 0.000, max 2.500; share touching (< 0.02): 0.98; share under 0.15: 0.98

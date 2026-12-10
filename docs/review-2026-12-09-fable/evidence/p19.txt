@@ -1,0 +1,22 @@
+## lid in the bowl: distance from lid surface samples to the bowl, by lid face direction and height
+   plate edge (z 0..2): outward side faces to the bowl: min 0.009, median 0.150, max 7.002
+   lip (z 2..5): outward side faces to the bowl: min 0.000, median 0.150, max 5.992
+   lid faces looking up: z values [2.0, 5.0], distance to the bowl min 0.000 (0 = seated on the recess)
+   lid extent x -77.95..-5.65 y -8.40..53.90 z 0.00..5.00; bowl bottom z 0.00
+## dovetail rails (on the body halves, x < 0) in the bowl's slots
+   HalfB rail surface (x < -0.05, 12902 samples): play to the bowl min 0.354, median 0.500, max 4.200; rail z 2.00..34.00, y 32.34..41.66, x min -3.80
+      body rear face (x = 0): gap to the bowl front face min 0.300
+   HalfA_placed rail surface (x < -0.05, 12818 samples): play to the bowl min 0.354, median 0.500, max 4.200; rail z 2.00..34.00, y 3.84..13.16, x min -3.80
+      body rear face (x = 0): gap to the bowl front face min 0.300
+## bay (battery pocket): interior extents by rays from the bay centre
+   from the bay centre [-41.8, 22.75, 12.0] toward +x (front): surfaces at [35.5, 41.5] -> wall 6.00 thick
+   from the bay centre [-41.8, 22.75, 12.0] toward -x (rear): surfaces at [35.5, 37.5] -> wall 2.00 thick
+   from the bay centre [-41.8, 22.75, 12.0] toward +y: surfaces at [30.5, 32.5] -> wall 2.00 thick
+   from the bay centre [-41.8, 22.75, 12.0] toward -y: surfaces at [30.5, 32.5] -> wall 2.00 thick
+   from the bay centre [-41.8, 22.75, 12.0] toward +z (roof): surfaces at [16.0, 22.75] -> wall 6.75 thick
+   from the bay centre [-41.8, 22.75, 12.0] toward -z (open bottom): surfaces at [] -> open
+## hourglass on the roof
+   hourglass to the bowl: min 0.000; its underside sits on the roof; top stands 1.20 proud (plate thickness); a pocket would show the bowl surface above the plate's underside: none found if min is 0
+## bowl symmetry about y = 22.75 and bottom rim
+   mirrored bowl samples to the bowl: max 0.027 (0 = symmetric); worst at [-74.77, 54.52, 26.45]
+   bowl faces on z = 0 (what it stands on, and what the print file has on the bed): 94.1 mm2

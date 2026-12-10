@@ -1,0 +1,33 @@
+Spider leg simulator UI review
+
+The design loop is edit a leg, check what touches, inspect the worst contact, and change the affected part. The proposed layout puts Collisions, Edit leg, and Measurements beside the same 3D view, or below it on narrow and portrait displays. The picture depicts the collision inspection state using the saved four-leg configuration. At the sampled worst point, the foot segments of legs 2 and 3 overlap by 7.5 mm.
+
+Collision workflow
+
+The current collision status is passive and sends the user to Sideways. The results sit below joint offsets, jogs, part dimensions, and timing. Give Collisions its own workspace and let status open it. Put the worst items first, group or filter by leg pair, and distinguish overlap, near miss, and clear results. Fold shared part sizes and minimum clearance into Check settings. State the timing assumption and sample interval beside the results. Clearance on clear pairs is estimated from coarser sampling in the current simulator, so label it as an estimate.
+
+A pending check wipes out its results panel while the header can show obsolete results. Missing solutions can silently remove pairs from the check or make the collision summary disappear. Keep the previous list visible with an updating or stale label and report excluded legs and pairs before claiming clearance. Design separate results for complete, clear, near miss, incomplete, checking, and failed checks. Announce completed summaries, preserve a useful keyboard focus target, and keep geometry edits available on a failure.
+
+Contact inspection changes visibility preferences and pauses playback. Home resets the camera and leaves the contact active. Scrubbing and a new result can exit silently. Treat inspection as a temporary view, with its own two horn angles and an Exit inspection action. Restore the prior pose, camera and visibility when exiting. Offer a direct edit shortcut for each involved leg and keep the contact visibly pinned until the underlying geometry changes.
+
+Editing, display, and project actions
+
+Selecting a leg, showing it, and showing the other legs currently use three overlapping controls. Keep one leg selector for editing and one viewport menu for scene visibility. Use All four legs and Isolate selected as the primary visibility choices. Contact isolation belongs to inspection. When no geometry can be drawn, show the affected leg and the next step. Keep any solvable legs visible.
+
+Shape and Sideways divide the same part across different screens. In Edit leg, choose the leg and part, then show its named segments, units, bends, jogs, and limits together. Use exact number inputs as the default and provide range controls where continuous exploration helps. Give joint depths a clear place alongside a Top view shortcut. Show Side and Top as distinct orthographic editing views, with visible handles and an exact numeric equivalent. Keep timing, assembly choice, locks, pairing and constraint settings with the edits they govern. Make a constrained edit explain which limit stopped it and what value was applied.
+
+Home means a corner view and fit, with no clearly selected Isometric mode. Separate Isometric, Side, Top, and Front from Fit, and refit on resize. Keep playback close to the view and reserve the strongest button for the current task. Keep foot paths, joint labels, and rendering mode together in Overlays. The body and ghost checkboxes appear despite hidden attributes, and the angle checkbox draws on the hidden 2D canvas. Remove those dead controls. Reserve red for contact, reduce background grids and labels, and distinguish selected legs from other legs using labels as well as tone. Keep the existing real-size geometry and click-to-contact interaction.
+
+Copy this leg means overwrite another leg in one place and export to clipboard in another. Rename these as Duplicate to leg and Export leg, under Project. Put presets, import, export and reset together. Make reset scope explicit and offer undo on overwrites. Confirm export success or report why clipboard access failed. Preserve typed data on import failure and give a correction path. Round-trip geometry, jogs, assembly, phase, horn posts and shared collision settings in the applicable export scope.
+
+Readouts, layout, and access
+
+Nine equal-weight status tiles compete for attention, with differing scopes. Put stride, lift, ground contact, angles and true lengths in Measurements. Show which readouts describe one leg and which describe the assembly. Put constraint alerts next to the affected edit. Clarify that the horn cap caps editing and can still be too large for clearance. Describe the round collision envelope accurately and explain that a rule limit clamps rather than undoing an edit.
+
+At 800 by 740 the original overflows horizontally and can hide playback controls. At portrait width the fixed sidebar uses 384 pixels while the tall canvas has unused space. Use a responsive inspector, wrapping controls, and a view fitted to the available space. At half-screen width the mock-up stacks and needs vertical scrolling to the full results, a trade-off to keep the contact drawing and controls readable.
+
+Give sliders, exact fields, the angle and speed controls, the pairing selects, and the import field programmatic labels. Use native selection controls or implement complete tab and radio keyboard behavior. Preserve focus across leg selection and checks. Keep the existing keyboard camera actions discoverable, add workable keyboard equivalents for joint editing, and start motion paused. The original white-on-orange G badge measures 2.38 to 1 in dark mode. Its dark input outline is about 1.20 to 1 against the field. Use labels on neutral surfaces, stronger boundaries and visible keyboard focus. The measured mock-up text pairs were at least 6.77 to 1 and the measured standard control borders at least 3.50 to 1.
+
+Verification
+
+Reviewed all five original panels and the collision list in headless Chromium, including light and dark appearance and half-screen clipping. The keyboard audit was structural. Inspected the proposal at portrait, half-screen and wide sizes. The deliverable is a picture of one state, so keyboard operation, editing and empty or failure transitions are design specifications. Three Codex reviewers covered workflow, visual hierarchy, and accessibility. Automatic review declined sharing a local mock-up image with a separate model service. The local Codex review provides the independent lenses used here.

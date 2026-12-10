@@ -1,0 +1,115 @@
+files in print/: 22
+== abdomen3_bowl: 5380 facets, size 79.00 x 65.00 x 39.12, zmin -0.0000, xy centre (-39.80,22.75)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 53575.66, area 26046.63
+   bed contact 94.1 mm2; overhang (>45 deg, off the bed) 4096.4 mm2, of which flat ceilings 3738.1 mm2
+   vs CAD Abdomen_Bowl: volume 53575.66 (-0.000%), area 26046.63 (-0.000%), principal moments differ 0.0000%
+   best orientation: 'asis': max surface deviation STL->CAD 0.1164, CAD->STL 0.1164
+== abdomen3_hourglass: 380 facets, size 36.00 x 22.46 x 1.20, zmin 0.0000, xy centre (0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 564.64, area 1092.24
+   bed contact 470.5 mm2; overhang (>45 deg, off the bed) 0.0 mm2, of which flat ceilings 0.0 mm2
+   vs CAD Abdomen_Hourglass: volume 564.64 (-0.000%), area 1092.24 (-0.000%), principal moments differ 0.0000%
+   best orientation: 'asis' MIRRORED (wrong hand!): max surface deviation STL->CAD 2.2557, CAD->STL 2.2557
+== abdomen3_lid: 92 facets, size 72.30 x 62.30 x 5.00, zmin 0.0000, xy centre (-41.80,22.75)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 9702.81, area 10977.50
+   bed contact 4474.2 mm2; overhang (>45 deg, off the bed) 0.0 mm2, of which flat ceilings 0.0 mm2
+   vs CAD Abdomen_Lid: volume 9702.81 (+0.000%), area 10977.50 (+0.000%), principal moments differ 0.0000%
+   best orientation: 'asis': max surface deviation STL->CAD 0.0704, CAD->STL 0.0704
+== body_halfA_rail: 1984 facets, size 96.05 x 22.75 x 38.00, zmin -0.0000, xy centre (44.23,11.37)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 54597.73, area 19270.08
+   bed contact 1637.4 mm2; overhang (>45 deg, off the bed) 1041.4 mm2, of which flat ceilings 997.3 mm2
+   vs CAD HalfA_placed: volume 54597.73 (+0.000%), area 19270.08 (+0.000%), principal moments differ 0.0000%
+   best orientation: 'asis': max surface deviation STL->CAD 0.1088, CAD->STL 0.1088
+== body_halfB_rail: 1984 facets, size 96.05 x 22.75 x 38.00, zmin -0.0000, xy centre (44.23,34.12)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 54597.73, area 19270.08
+   bed contact 1637.4 mm2; overhang (>45 deg, off the bed) 1043.5 mm2, of which flat ceilings 997.3 mm2
+   vs CAD HalfB: volume 54597.73 (+0.000%), area 19270.08 (+0.000%), principal moments differ 0.0000%
+   best orientation: 'asis': max surface deviation STL->CAD 0.1088, CAD->STL 0.1088
+== horn_E: 1412 facets, size 15.17 x 8.99 x 7.20, zmin 0.0000, xy centre (-0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 388.44, area 578.34
+   bed contact 74.4 mm2; overhang (>45 deg, off the bed) 31.0 mm2, of which flat ceilings 31.0 mm2
+   vs CAD E_Horn: volume 388.44 (-0.000%), area 578.34 (-0.000%), principal moments differ 0.0000%
+   best orientation: 'low': max surface deviation STL->CAD 0.0000, CAD->STL 0.0000
+== leg_B_EndLegs: 27880 facets, size 49.42 x 49.59 x 22.60, zmin 0.0000, xy centre (-0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 2343.32, area 2032.02
+   bed contact 27.1 mm2; overhang (>45 deg, off the bed) 497.2 mm2, of which flat ceilings 149.2 mm2
+   vs CAD B_EndLegs_Shape: volume 2343.32 (-0.000%), area 2032.02 (-0.000%), principal moments differ 0.0000%
+   best orientation: 'low': max surface deviation STL->CAD 11.3907, CAD->STL 11.3907
+== leg_B_EndLegs_Mirror: 27880 facets, size 24.62 x 66.26 x 22.60, zmin 0.0000, xy centre (0.00,-0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 2343.32, area 2032.02
+   bed contact 27.1 mm2; overhang (>45 deg, off the bed) 497.2 mm2, of which flat ceilings 149.2 mm2
+   vs CAD B_EndLegs_Mirror_Shape: volume 2343.32 (-0.000%), area 2032.02 (-0.000%), principal moments differ 0.0000%
+   best orientation: 'high' MIRRORED (wrong hand!): max surface deviation STL->CAD 22.0023, CAD->STL 21.9878
+== leg_B_MidLegs: 27974 facets, size 32.11 x 52.43 x 42.60, zmin 0.0000, xy centre (-0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 2363.32, area 2053.85
+   bed contact 27.4 mm2; overhang (>45 deg, off the bed) 332.0 mm2, of which flat ceilings 133.4 mm2
+   vs CAD B_MidLegs_Shape: volume 2363.32 (+0.000%), area 2053.85 (+0.000%), principal moments differ 0.0000%
+   best orientation: 'asis' MIRRORED (wrong hand!): max surface deviation STL->CAD 16.3614, CAD->STL 20.3050
+== leg_B_MidLegs_Mirror: 27974 facets, size 31.40 x 53.15 x 42.60, zmin 0.0000, xy centre (-0.00,-0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 2363.32, area 2053.85
+   bed contact 27.4 mm2; overhang (>45 deg, off the bed) 332.0 mm2, of which flat ceilings 133.4 mm2
+   vs CAD B_MidLegs_Mirror_Shape: volume 2363.32 (-0.000%), area 2053.85 (-0.000%), principal moments differ 0.0000%
+   best orientation: 'high' MIRRORED (wrong hand!): max surface deviation STL->CAD 19.8967, CAD->STL 19.8967
+== leg_D_EndLegs: 8668 facets, size 34.00 x 9.00 x 4.00, zmin 0.0000, xy centre (0.00,-0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 857.96, area 804.19
+   bed contact 164.5 mm2; overhang (>45 deg, off the bed) 41.8 mm2, of which flat ceilings 0.0 mm2
+   vs CAD D_EndLegs_Shape: volume 857.96 (+0.000%), area 804.19 (+0.000%), principal moments differ 0.0000%
+   best orientation: 'high' MIRRORED (wrong hand!): max surface deviation STL->CAD 0.0632, CAD->STL 0.0000
+== leg_D_MidLegs: 8156 facets, size 33.00 x 9.00 x 4.00, zmin -0.0000, xy centre (0.00,-0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 935.96, area 733.29
+   bed contact 185.3 mm2; overhang (>45 deg, off the bed) 40.7 mm2, of which flat ceilings 0.0 mm2
+   vs CAD D_MidLegs_Shape: volume 830.51 (+12.696%), area 783.57 (-6.417%), principal moments differ 21.4345%
+   best orientation: 'low' MIRRORED (wrong hand!): max surface deviation STL->CAD 1.9205, CAD->STL 1.7778
+== leg_F_EndLegs: 25604 facets, size 50.72 x 46.00 x 17.35, zmin 0.0000, xy centre (0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 2202.36, area 1940.01
+   bed contact 28.4 mm2; overhang (>45 deg, off the bed) 474.8 mm2, of which flat ceilings 152.4 mm2
+   vs CAD F_EndLegs_Shape: volume 2202.36 (-0.000%), area 1940.01 (-0.000%), principal moments differ 0.0000%
+   best orientation: 'low': max surface deviation STL->CAD 12.3303, CAD->STL 12.3303
+== leg_F_EndLegs_Mirror: 25604 facets, size 29.27 x 62.59 x 17.35, zmin 0.0000, xy centre (-0.00,-0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 2202.36, area 1940.01
+   bed contact 28.4 mm2; overhang (>45 deg, off the bed) 474.8 mm2, of which flat ceilings 152.4 mm2
+   vs CAD F_EndLegs_Mirror_Shape: volume 2202.36 (-0.000%), area 1940.01 (-0.000%), principal moments differ 0.0002%
+   best orientation: 'low' MIRRORED (wrong hand!): max surface deviation STL->CAD 24.7667, CAD->STL 23.0307
+== leg_F_MidLegs: 38650 facets, size 23.85 x 47.12 x 38.48, zmin 0.0000, xy centre (0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 2043.73, area 1897.64
+   bed contact 28.3 mm2; overhang (>45 deg, off the bed) 340.0 mm2, of which flat ceilings 134.9 mm2
+   vs CAD F_MidLegs_Shape: volume 2043.74 (-0.000%), area 1897.64 (-0.000%), principal moments differ 0.0004%
+   best orientation: 'asis' MIRRORED (wrong hand!): max surface deviation STL->CAD 17.7443, CAD->STL 21.1079
+== leg_F_MidLegs_Mirror: 38662 facets, size 19.24 x 49.18 x 38.48, zmin 0.0000, xy centre (-0.00,-0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 2043.74, area 1897.63
+   bed contact 28.3 mm2; overhang (>45 deg, off the bed) 340.1 mm2, of which flat ceilings 134.8 mm2
+   vs CAD F_MidLegs_Mirror_Shape: volume 2043.74 (-0.000%), area 1897.64 (-0.000%), principal moments differ 0.0002%
+   best orientation: 'asis': max surface deviation STL->CAD 20.7738, CAD->STL 22.0345
+== leg_G_EndLegs: 9120 facets, size 13.52 x 54.40 x 11.30, zmin 0.0000, xy centre (-0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 1451.77, area 1288.29
+   bed contact 306.4 mm2; overhang (>45 deg, off the bed) 136.0 mm2, of which flat ceilings 1.6 mm2
+   vs CAD G_EndLegs_Shape: volume 1451.76 (+0.000%), area 1288.29 (+0.000%), principal moments differ 0.0006%
+   best orientation: 'high': max surface deviation STL->CAD 25.2756, CAD->STL 25.2814
+== leg_G_EndLegs_Mirror: 9120 facets, size 20.73 x 52.39 x 11.30, zmin 0.0000, xy centre (-0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 1451.77, area 1288.29
+   bed contact 306.4 mm2; overhang (>45 deg, off the bed) 136.0 mm2, of which flat ceilings 1.6 mm2
+   vs CAD G_EndLegs_Mirror_Shape: volume 1451.77 (+0.000%), area 1288.29 (-0.000%), principal moments differ 0.0002%
+   best orientation: 'low' MIRRORED (wrong hand!): max surface deviation STL->CAD 22.8568, CAD->STL 22.8423
+== leg_G_MidLegs: 8874 facets, size 19.44 x 51.52 x 16.23, zmin 0.0000, xy centre (0.00,-0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 1423.36, area 1299.10
+   bed contact 305.4 mm2; overhang (>45 deg, off the bed) 53.8 mm2, of which flat ceilings 0.0 mm2
+   vs CAD G_MidLegs_Shape: volume 1423.36 (+0.000%), area 1299.10 (-0.000%), principal moments differ 0.0000%
+   best orientation: 'high' MIRRORED (wrong hand!): max surface deviation STL->CAD 25.0353, CAD->STL 25.4554
+== leg_G_MidLegs_Mirror: 8874 facets, size 18.28 x 52.06 x 16.23, zmin 0.0000, xy centre (0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 1423.36, area 1299.10
+   bed contact 305.4 mm2; overhang (>45 deg, off the bed) 53.8 mm2, of which flat ceilings 0.0 mm2
+   vs CAD G_MidLegs_Mirror_Shape: volume 1423.36 (+0.000%), area 1299.10 (+0.000%), principal moments differ 0.0000%
+   best orientation: 'high': max surface deviation STL->CAD 25.2215, CAD->STL 25.1700
+== servo_bar_A: 3260 facets, size 91.25 x 22.50 x 11.45, zmin 0.0000, xy centre (0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 8558.31, area 4953.82
+   bed contact 912.0 mm2; overhang (>45 deg, off the bed) 75.2 mm2, of which flat ceilings 0.0 mm2
+   vs CAD ServoBar_A: volume 8558.31 (+0.000%), area 4953.82 (+0.000%), principal moments differ 0.0000%
+   best orientation: 'high': max surface deviation STL->CAD 0.1020, CAD->STL 0.1020
+== servo_bar_B: 3260 facets, size 91.25 x 22.50 x 11.45, zmin 0.0000, xy centre (0.00,0.00)
+   closed: open edges 0, non-manifold 0, flipped 0, degenerate 0, components 1; volume 8558.31, area 4953.82
+   bed contact 912.0 mm2; overhang (>45 deg, off the bed) 75.2 mm2, of which flat ceilings 0.0 mm2
+   vs CAD ServoBar_B: volume 8558.31 (+0.000%), area 4953.82 (-0.000%), principal moments differ 0.0000%
+   best orientation: 'low': max surface deviation STL->CAD 0.0913, CAD->STL 0.0913
+## CAD parts expected in print/ but missing:
+   missing: leg_D_EndLegs_Mirror
+   missing: leg_D_MidLegs_Mirror
+## not exported at all: Dome (C__Dome)

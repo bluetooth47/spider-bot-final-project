@@ -1,0 +1,103 @@
+## 1. PartDesign bodies and BaseFeatures vs *_Shape (legs file); body placement differs, so rigid fit
+   D_EndLegs            body vs _Shape: verts 44 fit residual 0.00000 det +1 t=(0.00,0.00,0.00) surface hausdorff 0.0000/0.0000  vol 858.45/858.45
+   D_EndLegs_Mirror     body vs _Shape: verts 44 fit residual 0.00000 det +1 t=(70.00,0.00,-0.00) surface hausdorff 0.0039/0.0039  vol 858.45/858.45
+   D_MidLegs            body vs _Shape: verts 44 fit residual 0.00000 det +1 t=(0.00,0.00,140.00) surface hausdorff 0.0039/0.0039  vol 831.00/831.00
+   D_MidLegs_Mirror     body vs _Shape: verts 44 fit residual 0.00000 det +1 t=(70.00,0.00,140.00) surface hausdorff 0.0039/0.0039  vol 831.00/831.00
+   B_EndLegs            body vs _Shape: verts 204 fit residual 0.00000 det +1 t=(110.63,0.00,12.30) surface hausdorff 0.0059/0.0059  vol 2338.09/2338.09
+   B_EndLegs_Mirror     body vs _Shape: verts 204 fit residual 0.00000 det +1 t=(180.63,0.00,12.30) surface hausdorff 0.0059/0.0059  vol 2338.09/2338.09
+   B_MidLegs            body vs _Shape: verts 189 fit residual 0.00000 det +1 t=(119.84,-0.00,145.57) surface hausdorff 0.0684/0.0564  vol 2365.01/2365.01
+   B_MidLegs_Mirror     body vs _Shape: verts 189 fit residual 0.00000 det +1 t=(189.84,0.00,145.57) surface hausdorff 0.0684/0.0564  vol 2365.01/2365.01
+   F_EndLegs            body vs _Shape: verts 177 fit residual 0.00000 det +1 t=(-16.63,-0.00,60.79) surface hausdorff 0.0697/0.0632  vol 2196.23/2196.23
+   F_EndLegs_Mirror     body vs _Shape: verts 177 fit residual 0.00000 det +1 t=(53.37,0.00,60.79) surface hausdorff 0.0825/0.0992  vol 2196.23/2196.23
+   F_MidLegs            body vs _Shape: verts 182 fit residual 0.00000 det +1 t=(-10.95,-0.00,193.41) surface hausdorff 0.1230/0.1198  vol 2041.90/2041.90
+   F_MidLegs_Mirror     body vs _Shape: verts 182 fit residual 0.00000 det +1 t=(59.05,0.00,193.41) surface hausdorff 0.1192/0.1218  vol 2041.90/2041.90
+   G_EndLegs            body vs _Shape: verts 74 fit residual 0.00000 det +1 t=(99.58,-0.00,54.40) surface hausdorff 0.1294/0.1172  vol 1492.48/1492.48
+   G_EndLegs_Mirror     body vs _Shape: verts 74 fit residual 0.00000 det +1 t=(169.58,-0.00,54.40) surface hausdorff 0.1283/0.1166  vol 1492.48/1492.48
+   G_MidLegs            body vs _Shape: verts 76 fit residual 0.00000 det +1 t=(119.40,0.00,191.57) surface hausdorff 0.0180/0.0180  vol 1487.07/1487.07
+   G_MidLegs_Mirror     body vs _Shape: verts 76 fit residual 0.00000 det +1 t=(189.40,0.00,191.57) surface hausdorff 0.1120/0.1150  vol 1487.07/1487.07
+## 2. mirrors vs originals (reflected z -> -z in the stored frame)
+   D_EndLegs: verts 44/44 vertex NN max 0.00000/0.00000; surface hausdorff 0.0039/0.0039; vol 858.453/858.453
+   D_MidLegs: verts 44/44 vertex NN max 1.65000/2.36321; surface hausdorff 0.0696/0.0696; vol 831.002/831.002
+   B_EndLegs: verts 204/204 vertex NN max 0.00000/0.00000; surface hausdorff 0.0059/0.0059; vol 2338.087/2338.087
+   B_MidLegs: verts 189/189 vertex NN max 0.00000/0.00000; surface hausdorff 0.0068/0.0068; vol 2365.006/2365.006
+   F_EndLegs: verts 177/177 vertex NN max 0.00000/0.00000; surface hausdorff 0.0992/0.0825; vol 2196.226/2196.226
+   F_MidLegs: verts 182/182 vertex NN max 0.00000/0.00000; surface hausdorff 0.1197/0.1198; vol 2041.897/2041.897
+   G_EndLegs: verts 74/74 vertex NN max 0.00000/0.00000; surface hausdorff 0.1294/0.1210; vol 1492.478/1492.478
+   G_MidLegs: verts 76/76 vertex NN max 0.00000/0.00000; surface hausdorff 0.1150/0.1120; vol 1487.073/1487.073
+## 3. assembly leg copies vs legs-file parts: which source, rigid fit, residual
+   A__Leg1_B_D  <- D_EndLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0039/0.0039  y-axis->(+0.000,+1.000,-0.000) t=(-21.879,55.000,28.829)
+   A__Leg1_B_G  <- G_EndLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.1294/0.1150  y-axis->(-0.000,+1.000,-0.000) t=(-35.689,55.000,2.197)
+   A__Leg1_B_B  <- B_EndLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0583/0.0700  y-axis->(-0.000,+1.000,+0.000) t=(-21.879,55.000,28.829)
+   A__Leg1_B_F  <- F_EndLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0697/0.0632  y-axis->(+0.000,+1.000,-0.000) t=(-6.443,55.000,9.163)
+   A__Leg1_B_E  <- E_Horn                   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0199/0.0199  y-axis->(+0.000,+1.000,-0.000) t=(8.625,55.000,13.500)
+   A__Leg1_A_D  <- D_EndLegs_Shape          ordered-fit residual 4.00000 NN 0.00000 hausdorff 0.0039/0.0039  y-axis->(-0.000,+1.000,+0.000) t=(-21.879,-39.500,28.829)
+   A__Leg1_A_G  <- G_EndLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.1283/0.1166  y-axis->(+0.000,-1.000,-0.000) t=(-35.689,-9.500,2.197)
+   A__Leg1_A_B  <- B_EndLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0059/0.0059  y-axis->(-0.000,-1.000,+0.000) t=(-21.879,-9.500,28.829)
+   A__Leg1_A_F  <- F_EndLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0825/0.0992  y-axis->(+0.000,-1.000,-0.000) t=(-6.443,-9.500,9.163)
+   A__Leg1_A_E  <- E_Horn                   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0199/0.0199  y-axis->(+0.000,-1.000,+0.000) t=(8.625,-9.500,13.500)
+   A__Leg2_B_D  <- D_MidLegs_Shape          ordered-fit residual 2.33266 NN 1.82556 hausdorff 9.0000/9.0000  y-axis->(-0.000,+1.000,+0.000) t=(5.739,55.000,34.441)
+   A__Leg2_B_G  <- G_MidLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.1230/0.1230  y-axis->(+0.000,+1.000,-0.000) t=(-8.294,55.000,14.980)
+   A__Leg2_B_B  <- B_MidLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0684/0.0564  y-axis->(-0.000,+1.000,+0.000) t=(5.941,55.000,34.303)
+   A__Leg2_B_F  <- F_MidLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.1230/0.1225  y-axis->(+0.000,+1.000,-0.000) t=(11.335,55.000,10.917)
+   A__Leg2_B_E  <- E_Horn                   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0930/0.0930  y-axis->(+0.000,+1.000,+0.000) t=(33.625,55.000,13.500)
+   A__Leg2_A_D  <- D_MidLegs_Shape          ordered-fit residual 4.63047 NN 1.82556 hausdorff 9.0000/9.0000  y-axis->(-0.000,+1.000,+0.000) t=(5.739,-69.500,34.441)
+   A__Leg2_A_G  <- G_MidLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0180/0.0180  y-axis->(-0.000,-1.000,-0.000) t=(-8.294,-9.500,14.980)
+   A__Leg2_A_B  <- B_MidLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0684/0.0564  y-axis->(-0.000,-1.000,+0.000) t=(5.941,-9.500,34.303)
+   A__Leg2_A_F  <- F_MidLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.1193/0.1218  y-axis->(+0.000,-1.000,+0.000) t=(11.335,-9.500,10.917)
+   A__Leg2_A_E  <- E_Horn                   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0930/0.0930  y-axis->(+0.000,-1.000,-0.000) t=(33.625,-9.500,13.500)
+   A__Leg3_B_D  <- D_MidLegs_Shape          ordered-fit residual 4.42040 NN 1.77117 hausdorff 9.0000/9.0000  y-axis->(+0.000,-1.000,+0.000) t=(86.677,115.000,41.240)
+   A__Leg3_B_G  <- G_MidLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.1120/0.1150  y-axis->(-0.000,+1.000,+0.000) t=(105.003,55.000,25.873)
+   A__Leg3_B_B  <- B_MidLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0684/0.0564  y-axis->(-0.000,+1.000,-0.000) t=(86.499,55.000,41.157)
+   A__Leg3_B_F  <- F_MidLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.1230/0.1218  y-axis->(-0.000,+1.000,-0.000) t=(74.622,55.000,20.301)
+   A__Leg3_B_E  <- E_Horn                   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0199/0.0199  y-axis->(+0.000,+1.000,+0.000) t=(58.625,55.000,13.500)
+   A__Leg3_A_D  <- D_MidLegs_Shape          ordered-fit residual 1.88148 NN 1.77117 hausdorff 9.0000/9.0000  y-axis->(+0.000,-1.000,-0.000) t=(86.677,-9.500,41.240)
+   A__Leg3_A_G  <- G_MidLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0174/0.0174  y-axis->(-0.000,-1.000,+0.000) t=(105.003,-9.500,25.873)
+   A__Leg3_A_B  <- B_MidLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0684/0.0564  y-axis->(+0.000,-1.000,+0.000) t=(86.499,-9.500,41.157)
+   A__Leg3_A_F  <- F_MidLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.1168/0.1198  y-axis->(-0.000,-1.000,-0.000) t=(74.622,-9.500,20.301)
+   A__Leg3_A_E  <- E_Horn                   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0199/0.0199  y-axis->(+0.000,-1.000,+0.000) t=(58.625,-9.500,13.500)
+   A__Leg4_B_D  <- D_EndLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0039/0.0039  y-axis->(-0.000,+1.000,-0.000) t=(114.044,55.000,28.565)
+   A__Leg4_B_G  <- G_EndLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.1283/0.1166  y-axis->(+0.000,+1.000,+0.000) t=(127.622,55.000,1.814)
+   A__Leg4_B_B  <- B_EndLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0583/0.0700  y-axis->(+0.000,+1.000,+0.000) t=(114.044,55.000,28.565)
+   A__Leg4_B_F  <- F_EndLegs_Mirror_Shape   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0825/0.0992  y-axis->(-0.000,+1.000,-0.000) t=(105.539,55.000,5.056)
+   A__Leg4_B_E  <- E_Horn                   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0199/0.0199  y-axis->(+0.000,+1.000,+0.000) t=(83.625,55.000,13.500)
+   A__Leg4_A_D  <- D_EndLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0039/0.0039  y-axis->(+0.000,-1.000,+0.000) t=(114.044,-9.500,28.565)
+   A__Leg4_A_G  <- G_EndLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.1294/0.1172  y-axis->(+0.000,-1.000,-0.000) t=(127.622,-9.500,1.814)
+   A__Leg4_A_B  <- B_EndLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0059/0.0059  y-axis->(-0.000,-1.000,-0.000) t=(114.044,-9.500,28.565)
+   A__Leg4_A_F  <- F_EndLegs_Shape          ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0697/0.0632  y-axis->(-0.000,-1.000,-0.000) t=(105.539,-9.500,5.056)
+   A__Leg4_A_E  <- E_Horn                   ordered-fit residual 0.00000 NN 0.00000 hausdorff 0.0199/0.0199  y-axis->(-0.000,-1.000,-0.000) t=(83.625,-9.500,13.500)
+## 4. side A = side B mirrored about y = 22.75 ?
+   Leg1 D: ok 0.00000;   Leg1 G: ok 0.00000;   Leg1 B: ok 0.00000;   Leg1 F: ok 0.00000;   Leg1 E: MISMATCH 4.0363/4.0363
+   Leg2 D: ok 0.00000;   Leg2 G: ok 0.00000;   Leg2 B: ok 0.00000;   Leg2 F: ok 0.00000;   Leg2 E: MISMATCH 4.0363/4.0363
+   Leg3 D: ok 0.00000;   Leg3 G: ok 0.00000;   Leg3 B: ok 0.00000;   Leg3 F: ok 0.00000;   Leg3 E: MISMATCH 4.0363/4.0363
+   Leg4 D: ok 0.00000;   Leg4 G: ok 0.00000;   Leg4 B: ok 0.00000;   Leg4 F: ok 0.00000;   Leg4 E: MISMATCH 4.0363/4.0363
+
+   ServoBar_A vs mirrored ServoBar_B: 0.00000/0.00000
+   HalfA_placed vs mirrored HalfB: 0.00000/0.00000
+   ServoA1 vs mirrored ServoB1: 0.00000/0.00000
+   ServoA2 vs mirrored ServoB2: 0.00000/0.00000
+   ServoA3 vs mirrored ServoB3: 0.00000/0.00000
+   ServoA4 vs mirrored ServoB4: 0.00000/0.00000
+## 5. legs 3/4 vs legs 2/1 mirrored about x = Xm: hub (horn) positions and best Xm
+   Leg1_B_E hub origin (shaft axis at inner face) at x 8.6250 y 55.0000 z 13.5000; crank dir (+1.0000,-0.0000) angle -0.00
+   Leg2_B_E hub origin (shaft axis at inner face) at x 33.6250 y 55.0000 z 13.5000; crank dir (-1.0000,-0.0000) angle -180.00
+   Leg3_B_E hub origin (shaft axis at inner face) at x 58.6250 y 55.0000 z 13.5000; crank dir (-0.0000,+1.0000) angle 90.00
+   Leg4_B_E hub origin (shaft axis at inner face) at x 83.6250 y 55.0000 z 13.5000; crank dir (-0.0000,-1.0000) angle -90.00
+## 6. centre-body file vs assembly copies (same frame expected)
+   HalfA_placed: verts 204 NN max 0.00000 vol 54596.23/54596.23
+   HalfB: verts 204 NN max 0.00000 vol 54596.23/54596.23
+   Dome: verts 4 NN max 0.00000 vol 9327.50/9327.50
+   ServoBar_A: verts 74 NN max 0.00000 vol 8558.35/8558.35
+   ServoBar_B: verts 74 NN max 0.00000 vol 8558.35/8558.35
+   Abdomen_Bowl: verts 172 NN max 0.00000 vol 53593.19/53593.19
+   Abdomen_Lid: verts 48 NN max 0.00000 vol 9702.81/9702.81
+   Abdomen_Hourglass: verts 24 NN max 0.00000 vol 564.65/564.65
+   ServoA1: verts 39 NN max 0.00000 vol 7825.03/7825.03
+   ServoA2: verts 39 NN max 0.00000 vol 7825.03/7825.03
+   ServoA3: verts 39 NN max 0.00000 vol 7825.03/7825.03
+   ServoA4: verts 39 NN max 0.00000 vol 7825.03/7825.03
+   ServoB1: verts 39 NN max 0.00000 vol 7825.03/7825.03
+   ServoB2: verts 39 NN max 0.00000 vol 7825.03/7825.03
+   ServoB3: verts 39 NN max 0.00000 vol 7825.03/7825.03
+   ServoB4: verts 39 NN max 0.00000 vol 7825.03/7825.03
+   ServoBar_A body vs _Shape: 0.00000
+   ServoBar_B body vs _Shape: 0.00000

@@ -1,0 +1,124 @@
+== abdomen3_bowl: height 39.12, bed contact 94.1 mm2, flat ceilings 3744.6, overhang 45-80 deg from vertical 351.8, 30-45 deg 1356.2 mm2
+     ceiling patch  3451.8 mm2 at z  28.00: 69.9 x 76.5 (bridge span about 69.9)
+     ceiling patch   195.6 mm2 at z   2.00: 62.9 x 72.9 (bridge span about 62.9)
+     ceiling patch    84.0 mm2 at z   7.99: 8.3 x 14.8 (bridge span about 8.3)
+     ceiling patch     2.7 mm2 at z   0.02: 7.4 x 12.3 (bridge span about 7.4)
+     ceiling patch     2.5 mm2 at z   0.02: 5.7 x 13.4 (bridge span about 5.7)
+     ceiling patch     1.9 mm2 at z  34.50: 1.0 x 2.9 (bridge span about 1.0)
+     ceiling patch     1.9 mm2 at z  34.50: 1.0 x 2.9 (bridge span about 1.0)
+     ceiling patch     1.0 mm2 at z   0.02: 0.7 x 4.9 (bridge span about 0.7)
+     mid-air starts (local low points off the bed): 0
+== abdomen3_hourglass: height 1.20, bed contact 470.5 mm2, flat ceilings 0.0, overhang 45-80 deg from vertical 0.0, 30-45 deg 0.0 mm2
+     mid-air starts (local low points off the bed): 0
+== abdomen3_lid: height 5.00, bed contact 4474.2 mm2, flat ceilings 0.0, overhang 45-80 deg from vertical 0.0, 30-45 deg 0.0 mm2
+     mid-air starts (local low points off the bed): 0
+== body_halfA_rail: height 38.00, bed contact 1637.4 mm2, flat ceilings 997.3, overhang 45-80 deg from vertical 44.1, 30-45 deg 672.5 mm2
+     ceiling patch   214.4 mm2 at z  30.50: 17.8 x 20.7 (bridge span about 17.8)
+     ceiling patch   214.4 mm2 at z  30.50: 17.8 x 20.7 (bridge span about 17.8)
+     ceiling patch   214.4 mm2 at z  30.50: 17.8 x 20.7 (bridge span about 17.8)
+     ceiling patch   214.4 mm2 at z  30.50: 17.8 x 20.7 (bridge span about 17.8)
+     ceiling patch    30.6 mm2 at z  35.50: 3.4 x 12.4 (bridge span about 3.4)
+     ceiling patch    30.6 mm2 at z  35.50: 3.4 x 12.4 (bridge span about 3.4)
+     ceiling patch    30.6 mm2 at z  35.50: 3.4 x 12.4 (bridge span about 3.4)
+     ceiling patch    30.6 mm2 at z  35.50: 3.4 x 12.4 (bridge span about 3.4)
+     mid-air starts (local low points off the bed): 0
+== body_halfB_rail: height 38.00, bed contact 1637.4 mm2, flat ceilings 997.3, overhang 45-80 deg from vertical 46.2, 30-45 deg 670.4 mm2
+     ceiling patch   214.4 mm2 at z  30.50: 17.8 x 20.7 (bridge span about 17.8)
+     ceiling patch   214.4 mm2 at z  30.50: 17.8 x 20.7 (bridge span about 17.8)
+     ceiling patch   214.4 mm2 at z  30.50: 17.8 x 20.7 (bridge span about 17.8)
+     ceiling patch   214.4 mm2 at z  30.50: 17.8 x 20.7 (bridge span about 17.8)
+     ceiling patch    30.6 mm2 at z  35.50: 3.4 x 12.4 (bridge span about 3.4)
+     ceiling patch    30.6 mm2 at z  35.50: 3.4 x 12.4 (bridge span about 3.4)
+     ceiling patch    30.6 mm2 at z  35.50: 3.4 x 12.4 (bridge span about 3.4)
+     ceiling patch    30.6 mm2 at z  35.50: 3.4 x 12.4 (bridge span about 3.4)
+     mid-air starts (local low points off the bed): 0
+== horn_E: height 7.20, bed contact 74.4 mm2, flat ceilings 31.0, overhang 45-80 deg from vertical 0.0, 30-45 deg 0.0 mm2
+     ceiling patch    15.5 mm2 at z   2.00: 5.6 x 5.6 (bridge span about 5.6)
+     ceiling patch    15.5 mm2 at z   3.00: 5.0 x 5.0 (bridge span about 5.0)
+     mid-air starts (local low points off the bed): 0
+== leg_B_EndLegs: height 22.60, bed contact 27.1 mm2, flat ceilings 159.4, overhang 45-80 deg from vertical 337.7, 30-45 deg 85.1 mm2
+     ceiling patch    53.7 mm2 at z  12.15: 9.3 x 9.3 (bridge span about 9.3)
+     ceiling patch    48.6 mm2 at z   3.56: 9.0 x 10.1 (bridge span about 9.0)
+     ceiling patch    32.9 mm2 at z  18.61: 7.4 x 8.7 (bridge span about 7.4)
+     ceiling patch    15.1 mm2 at z   0.02: 7.3 x 14.0 (bridge span about 7.3)
+     ceiling patch     9.2 mm2 at z  12.21: 2.4 x 4.6 (bridge span about 2.4)
+     mid-air starts (local low points off the bed): 1: z 12.15 at (-2.7,10.4)
+== leg_B_EndLegs_Mirror: height 22.60, bed contact 27.1 mm2, flat ceilings 159.4, overhang 45-80 deg from vertical 337.7, 30-45 deg 85.1 mm2
+     ceiling patch    53.7 mm2 at z  12.15: 9.3 x 9.3 (bridge span about 9.3)
+     ceiling patch    48.6 mm2 at z   3.56: 9.0 x 10.1 (bridge span about 9.0)
+     ceiling patch    32.9 mm2 at z  18.61: 7.4 x 8.7 (bridge span about 7.4)
+     ceiling patch    15.1 mm2 at z   0.02: 7.3 x 14.0 (bridge span about 7.3)
+     ceiling patch     9.2 mm2 at z  12.21: 2.4 x 4.6 (bridge span about 2.4)
+     mid-air starts (local low points off the bed): 1: z 12.15 at (2.1,5.7)
+== leg_B_MidLegs: height 42.60, bed contact 27.4 mm2, flat ceilings 141.4, overhang 45-80 deg from vertical 190.6, 30-45 deg 176.9 mm2
+     ceiling patch    53.7 mm2 at z  17.15: 9.3 x 9.3 (bridge span about 9.3)
+     ceiling patch    46.3 mm2 at z   8.56: 8.7 x 10.0 (bridge span about 8.7)
+     ceiling patch    30.5 mm2 at z  38.61: 7.4 x 7.9 (bridge span about 7.4)
+     ceiling patch     8.1 mm2 at z   0.02: 7.4 x 10.7 (bridge span about 7.4)
+     ceiling patch     2.9 mm2 at z  17.25: 2.0 x 2.5 (bridge span about 2.0)
+     mid-air starts (local low points off the bed): 0
+== leg_B_MidLegs_Mirror: height 42.60, bed contact 27.4 mm2, flat ceilings 141.4, overhang 45-80 deg from vertical 190.6, 30-45 deg 176.9 mm2
+     ceiling patch    53.7 mm2 at z  17.15: 9.3 x 9.3 (bridge span about 9.3)
+     ceiling patch    46.3 mm2 at z   8.56: 8.7 x 10.0 (bridge span about 8.7)
+     ceiling patch    30.5 mm2 at z  38.61: 7.4 x 7.9 (bridge span about 7.4)
+     ceiling patch     8.1 mm2 at z   0.02: 7.4 x 10.7 (bridge span about 7.4)
+     ceiling patch     2.9 mm2 at z  17.25: 2.0 x 2.5 (bridge span about 2.0)
+     mid-air starts (local low points off the bed): 0
+== leg_D_EndLegs: height 4.00, bed contact 164.5 mm2, flat ceilings 5.9, overhang 45-80 deg from vertical 36.0, 30-45 deg 18.4 mm2
+     ceiling patch     5.9 mm2 at z   0.01: 7.7 x 32.7 (bridge span about 7.7)
+     mid-air starts (local low points off the bed): 0
+== leg_D_MidLegs: height 4.00, bed contact 185.3 mm2, flat ceilings 5.7, overhang 45-80 deg from vertical 35.0, 30-45 deg 17.9 mm2
+     ceiling patch     5.7 mm2 at z   0.01: 7.7 x 31.7 (bridge span about 7.7)
+     mid-air starts (local low points off the bed): 0
+== leg_F_EndLegs: height 17.35, bed contact 28.4 mm2, flat ceilings 177.7, overhang 45-80 deg from vertical 297.1, 30-45 deg 74.0 mm2
+     ceiling patch    53.5 mm2 at z  12.15: 9.3 x 9.3 (bridge span about 9.3)
+     ceiling patch    47.7 mm2 at z   3.56: 9.5 x 10.1 (bridge span about 9.5)
+     ceiling patch    29.6 mm2 at z  13.36: 7.4 x 7.4 (bridge span about 7.4)
+     ceiling patch    23.1 mm2 at z   0.06: 7.4 x 21.7 (bridge span about 7.4)
+     ceiling patch     9.6 mm2 at z  12.23: 2.4 x 7.2 (bridge span about 2.4)
+     ceiling patch     7.4 mm2 at z   2.39: 1.8 x 8.0 (bridge span about 1.8)
+     ceiling patch     3.6 mm2 at z  13.39: 2.3 x 3.0 (bridge span about 2.3)
+     ceiling patch     3.2 mm2 at z  12.24: 1.6 x 2.4 (bridge span about 1.6)
+     mid-air starts (local low points off the bed): 2: z 12.15 at (9.1,15.9), z 12.16 at (7.3,15.5)
+== leg_F_EndLegs_Mirror: height 17.35, bed contact 28.4 mm2, flat ceilings 177.7, overhang 45-80 deg from vertical 297.1, 30-45 deg 74.0 mm2
+     ceiling patch    53.5 mm2 at z  12.15: 9.3 x 9.3 (bridge span about 9.3)
+     ceiling patch    47.7 mm2 at z   3.56: 9.5 x 10.1 (bridge span about 9.5)
+     ceiling patch    29.6 mm2 at z  13.36: 7.4 x 7.4 (bridge span about 7.4)
+     ceiling patch    23.1 mm2 at z   0.06: 7.4 x 21.7 (bridge span about 7.4)
+     ceiling patch     9.6 mm2 at z  12.23: 2.4 x 7.2 (bridge span about 2.4)
+     ceiling patch     7.4 mm2 at z   2.39: 1.8 x 8.0 (bridge span about 1.8)
+     ceiling patch     3.6 mm2 at z  13.39: 2.3 x 3.0 (bridge span about 2.3)
+     ceiling patch     3.2 mm2 at z  12.24: 1.6 x 2.4 (bridge span about 1.6)
+     mid-air starts (local low points off the bed): 2: z 12.15 at (8.0,15.1), z 12.16 at (8.4,13.3)
+== leg_F_MidLegs: height 38.48, bed contact 28.3 mm2, flat ceilings 144.7, overhang 45-80 deg from vertical 195.3, 30-45 deg 71.8 mm2
+     ceiling patch    53.5 mm2 at z  17.15: 9.3 x 9.3 (bridge span about 9.3)
+     ceiling patch    45.9 mm2 at z   8.56: 8.8 x 10.1 (bridge span about 8.8)
+     ceiling patch    28.9 mm2 at z  33.36: 7.4 x 7.4 (bridge span about 7.4)
+     ceiling patch     9.3 mm2 at z   0.02: 7.4 x 11.0 (bridge span about 7.4)
+     ceiling patch     3.9 mm2 at z  17.22: 1.7 x 3.0 (bridge span about 1.7)
+     ceiling patch     2.9 mm2 at z  17.21: 1.6 x 2.4 (bridge span about 1.6)
+     mid-air starts (local low points off the bed): 4: z 16.91 at (3.0,15.4), z 16.94 at (3.1,15.5), z 17.15 at (1.7,14.3), z 17.15 at (-0.3,12.7)
+== leg_F_MidLegs_Mirror: height 38.48, bed contact 28.3 mm2, flat ceilings 144.8, overhang 45-80 deg from vertical 195.3, 30-45 deg 71.7 mm2
+     ceiling patch    53.5 mm2 at z  17.15: 9.3 x 9.3 (bridge span about 9.3)
+     ceiling patch    45.9 mm2 at z   8.56: 8.8 x 10.1 (bridge span about 8.8)
+     ceiling patch    28.9 mm2 at z  33.36: 7.4 x 7.4 (bridge span about 7.4)
+     ceiling patch     9.3 mm2 at z   0.02: 7.4 x 11.0 (bridge span about 7.4)
+     ceiling patch     4.0 mm2 at z  17.23: 1.7 x 3.0 (bridge span about 1.7)
+     ceiling patch     2.9 mm2 at z  17.21: 1.6 x 2.4 (bridge span about 1.6)
+     mid-air starts (local low points off the bed): 4: z 16.91 at (-1.4,15.7), z 16.94 at (-1.5,15.8), z 17.15 at (-0.3,14.4), z 17.15 at (1.3,12.5)
+== leg_G_EndLegs: height 11.30, bed contact 306.4 mm2, flat ceilings 2.3, overhang 45-80 deg from vertical 133.7, 30-45 deg 4.2 mm2
+     ceiling patch     2.3 mm2 at z   9.75: 1.8 x 2.1 (bridge span about 1.8)
+     mid-air starts (local low points off the bed): 0
+== leg_G_EndLegs_Mirror: height 11.30, bed contact 306.4 mm2, flat ceilings 2.3, overhang 45-80 deg from vertical 133.7, 30-45 deg 4.2 mm2
+     ceiling patch     2.3 mm2 at z   9.75: 1.8 x 2.1 (bridge span about 1.8)
+     mid-air starts (local low points off the bed): 0
+== leg_G_MidLegs: height 16.23, bed contact 305.4 mm2, flat ceilings 0.0, overhang 45-80 deg from vertical 53.8, 30-45 deg 98.4 mm2
+     mid-air starts (local low points off the bed): 0
+== leg_G_MidLegs_Mirror: height 16.23, bed contact 305.4 mm2, flat ceilings 0.0, overhang 45-80 deg from vertical 53.8, 30-45 deg 98.4 mm2
+     mid-air starts (local low points off the bed): 0
+== servo_bar_A: height 11.45, bed contact 912.0 mm2, flat ceilings 10.7, overhang 45-80 deg from vertical 64.5, 30-45 deg 32.2 mm2
+     ceiling patch    10.7 mm2 at z   0.01: 0.2 x 91.3 (bridge span about 0.2)
+     mid-air starts (local low points off the bed): 0
+== servo_bar_B: height 11.45, bed contact 912.0 mm2, flat ceilings 10.7, overhang 45-80 deg from vertical 64.5, 30-45 deg 32.2 mm2
+     ceiling patch    10.7 mm2 at z   0.01: 0.2 x 91.3 (bridge span about 0.2)
+     mid-air starts (local low points off the bed): 0

@@ -1,0 +1,27 @@
+C10 board in the base. Board = Ref_Board, 99 solids, bbox x 65.1600..89.5233 y 13.8486..31.6286 z 42.1000..50.6000
+PASS  board ∩ base                                                   measured 0.000000 mm3   limit 0
+PASS  board ∩ shell                                                  measured 0.000000 mm3   limit 0
+  XIAO PCB solid: volume 445.404 bbox x 68.2683..89.2233 y 13.8486..31.6286 z 42.1000..43.3500
+PASS  PCB underside on the ribs: gap (board lowest z - rib top 42.1) measured 0.000000 (board lowest z 42.100000)   limit 0
+PASS  rib contact area                                               measured 55.133 mm2 (rib tops 64.086 mm2, 3 faces; board faces at z 42.1: 9)   limit > 0
+PASS  board to rear wall inner x 64.60                               measured 0.5850 at board (65.164, 16.407, 49.050)   limit > 0 (reported)
+PASS  board to front wall inner x 89.85                              measured 0.3267 at board (89.523, 16.349, 47.530)   limit > 0 (reported)
+PASS  board to side wall inner y 2.05                                measured 11.7986 at board (70.173, 13.849, 43.350)   limit > 0 (reported)
+PASS  board to side wall inner y 43.45                               measured 11.8214 at board (87.318, 31.629, 43.350)   limit > 0 (reported)
+  USB-C receptacle: 24 solids, bbox x 66.741..74.641 y 18.261..27.201 z 42.360..46.560 (rear face x 66.741; rear wall inner face x 64.60, outer 62.80)
+PASS  USB-C receptacle (projected) inside the window                 measured y 18.261..27.201 z 42.360..46.560 -> margins y- 2.011  y+ 2.049  z- 1.360  z+ 4.440   limit window y 16.25..29.25 z 41..51, all > 0
+PASS  USB-C plug overmold 12.35 x 6.5 centred (y 22.731, z 44.460) inside the window measured y 16.556..28.906 z 41.210..47.710 -> margins y- 0.306  y+ 0.344  z- 0.210  z+ 3.290   limit window y 16.25..29.25 z 41..51, all > 0
+  board solid near the SD socket: bbox x 65.160..80.220 y 15.878..27.969 z 48.950..50.600 vol 135.830
+PASS  microSD card mouth (Seeed Z -12.417..-1.437, Y 6.7..8.15) inside the window measured y 16.433..27.413 z 49.050..50.500 -> margins y- 0.183  y+ 1.837  z- 8.050  z+ 0.500   limit window y 16.25..29.25 z 41..51, all > 0
+PASS  LED 1 (y 10.25) to board                                       measured 0.8779 at LED (87.191, 13.012, 43.617) board (87.191, 13.849, 43.350)   limit > 0
+PASS  LED 1 (y 10.25) to ribs                                        measured 1.0205 at LED (87.050, 12.543, 42.725) rib (87.050, 13.350, 42.100)   limit > 0
+PASS  LED 1 (y 10.25) to floor                                       measured 2.0000   limit > 0
+PASS  LED 1 (y 10.25) ∩ base                                         measured 0.000000 mm3 (Ø5.0 body in the Ø5.0 hole: line-to-line fit, radial clearance 0.000)   limit 0
+PASS  LED 2 (y 35.25) to board                                       measured 0.8996 at LED (87.318, 32.486, 43.622) board (87.318, 31.629, 43.350)   limit > 0
+PASS  LED 2 (y 35.25) to ribs                                        measured 1.0205 at LED (87.050, 32.957, 42.725) rib (87.050, 32.150, 42.100)   limit > 0
+PASS  LED 2 (y 35.25) to floor                                       measured 2.0000   limit > 0
+PASS  LED 2 (y 35.25) ∩ base                                         measured 0.000000 mm3 (Ø5.0 body in the Ø5.0 hole: line-to-line fit, radial clearance 0.000)   limit 0
+PASS  board highest point below the seat z 52                        measured 50.6000 (vertices 50.6000, tessellation 50.6000): 1.4000 below   limit < 52
+PASS  shell internals (fork, plate, lips, walls) to board            measured 2.2125  board (65.184, 16.433, 50.565)  shell (63.500, 16.433, 52.000)   limit > 0
+INFO  shell internals to the stiff tail                              3.7700
+---- c10: 21 checks, 0 FAIL, 162.5 s

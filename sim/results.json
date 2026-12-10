@@ -1,0 +1,746 @@
+{
+ "meta": {
+  "mode": "default",
+  "cfg": {
+   "N": 120,
+   "bench_budget": 36000,
+   "bench_seeds": 4,
+   "main_runs": 8,
+   "main_budget": 40000,
+   "n_screen": 8000,
+   "polish_k": 8,
+   "polish_budget": 2400,
+   "polish_N": 360,
+   "log_rate": 0.2
+  },
+  "benchmark": {
+   "baseline": {
+    "evals_requested": 36000,
+    "evals_actual": [
+     36000,
+     36000,
+     36000,
+     36000
+    ],
+    "runs": 4,
+    "best": [
+     4.9766,
+     3.3967,
+     0.5334,
+     0.4576
+    ],
+    "median": 1.965,
+    "feasible_runs": 4,
+    "first_feasible_eval": [
+     9182,
+     13214,
+     6000,
+     8222
+    ],
+    "seconds": [
+     131.0,
+     135.3,
+     130.0,
+     133.7
+    ],
+    "evals_per_s": 272.0
+   },
+   "de": {
+    "evals_requested": 36000,
+    "evals_actual": [
+     36000,
+     36000,
+     36000,
+     36000
+    ],
+    "runs": 4,
+    "best": [
+     0.138,
+     0.1347,
+     0.3924,
+     0.1411
+    ],
+    "median": 0.1396,
+    "feasible_runs": 4,
+    "first_feasible_eval": [
+     9566,
+     8606,
+     6000,
+     8222
+    ],
+    "seconds": [
+     135.9,
+     142.0,
+     147.5,
+     146.8
+    ],
+    "evals_per_s": 252.0
+   }
+  },
+  "winner": "de",
+  "polish": [
+   {
+    "search_score": 0.1256,
+    "before": 0.1256,
+    "after": 0.1136,
+    "evals": 2401
+   },
+   {
+    "search_score": 0.1312,
+    "before": 0.1312,
+    "after": 0.1296,
+    "evals": 2401
+   },
+   {
+    "search_score": 0.1427,
+    "before": 0.1427,
+    "after": 0.1401,
+    "evals": 2401
+   },
+   {
+    "search_score": 0.1733,
+    "before": 0.1733,
+    "after": 0.1576,
+    "evals": 2401
+   },
+   {
+    "search_score": 0.2077,
+    "before": 0.1906,
+    "after": 0.1814,
+    "evals": 2401
+   },
+   {
+    "search_score": 0.2531,
+    "before": 0.2531,
+    "after": 0.1635,
+    "evals": 2401
+   },
+   {
+    "search_score": 0.2778,
+    "before": 0.2356,
+    "after": 0.1701,
+    "evals": 2401
+   },
+   {
+    "search_score": 0.3155,
+    "before": 0.3155,
+    "after": 0.2311,
+    "evals": 2401
+   }
+  ],
+  "verified_candidates": {
+   "checked": 130,
+   "passed": 100
+  },
+  "total_evals": 608000,
+  "logged_rows": 177535,
+  "never_works_hints": [
+   {
+    "rule": "beta0 < 32.2",
+    "failure": "joint 6 not a peak",
+    "support": 8127,
+    "held": 0.99,
+    "counter_examples": 81,
+    "base_rate": 0.173,
+    "rows": 126912
+   },
+   {
+    "rule": "|bendB| < 45.4",
+    "failure": "joint 6 not a peak",
+    "support": 2752,
+    "held": 0.9902,
+    "counter_examples": 27,
+    "base_rate": 0.173,
+    "rows": 126912
+   },
+   {
+    "rule": "G > 48",
+    "failure": "sharp point (radius)",
+    "support": 11536,
+    "held": 0.99,
+    "counter_examples": 115,
+    "base_rate": 0.406,
+    "rows": 126912
+   },
+   {
+    "rule": "G/(|2-8|+|4-9|) > 0.645",
+    "failure": "sharp point (radius)",
+    "support": 10671,
+    "held": 0.9901,
+    "counter_examples": 106,
+    "base_rate": 0.406,
+    "rows": 126912
+   },
+   {
+    "rule": "G/(B68+F79) > 0.847",
+    "failure": "sharp point (radius)",
+    "support": 10230,
+    "held": 0.9901,
+    "counter_examples": 101,
+    "base_rate": 0.406,
+    "rows": 126912
+   },
+   {
+    "rule": "G/L > 4.59",
+    "failure": "sharp point (radius)",
+    "support": 3714,
+    "held": 0.99,
+    "counter_examples": 37,
+    "base_rate": 0.406,
+    "rows": 126912
+   }
+  ],
+  "seconds": 399.7,
+  "target": {
+   "_about": "Target foot path and hard rules for optimise.py. Edit freely; keys starting with _ are comments.",
+   "FLAT_TOL": 5.0,
+   "_FLAT_TOL": "Spring travel between joints 7 and 9 (mm). Every frame with foot z < lowest z + FLAT_TOL is pressed to the ground and counts as stance.",
+   "terms": {
+    "_how": "Each term scores ((distance outside [min,max]) / tol)^2, times weight. 0 inside the range. 'primary' terms drive the first search stage; the others enter at secondary_factor there and at full weight in the second stage and the polish.",
+    "stride": {
+     "ref": 30.0,
+     "scale": 10.0,
+     "decay": 7.0,
+     "weight": 1.0,
+     "primary": true,
+     "_": "distance the foot travels inside the FLAT_TOL band: horizontal extent of the longest continuous stance run (mm). Decreasing reward 10*exp(-(stride-30)/7): 10 at 30, 2.4 at 40, 0.57 at 50, 0.14 at 60; no cap. Below 30 is infeasible (hard.stride_min_mm)."
+    },
+    "lift": {
+     "min": 15.0,
+     "max": null,
+     "tol": 2.0,
+     "weight": 1.0,
+     "primary": true,
+     "_": "top of the loop minus bottom (mm), no upper cap; the hard rule >= 10 is in 'hard'"
+    },
+    "touchdown": {
+     "min": 3.0,
+     "max": null,
+     "tol": 1.0,
+     "weight": 0.3,
+     "primary": false,
+     "_": "height of the first stance frame (in time) above the lowest point (mm): the foot comes in near the top of the band at the front and descends (a smirk, front higher)"
+    },
+    "residual": {
+     "min": null,
+     "max": 5.0,
+     "tol": 0.5,
+     "weight": 1.0,
+     "primary": false,
+     "_": "largest distance of a stance frame from that line (mm); keep max = FLAT_TOL"
+    },
+    "speed_cv": {
+     "min": null,
+     "max": 0.1,
+     "tol": 0.05,
+     "weight": 1.0,
+     "primary": false,
+     "_": "std/|mean| of dx/dtheta over the stance frames (even foot speed)"
+    },
+    "speed_wrong_sign": {
+     "min": null,
+     "max": 0.0,
+     "tol": 0.05,
+     "weight": 1.0,
+     "primary": false,
+     "_": "share of stance frames whose foot moves against the stance direction"
+    },
+    "reach": {
+     "min": 35.0,
+     "max": null,
+     "tol": 2.0,
+     "weight": 1.0,
+     "primary": false,
+     "_": "lowest foot point below the servo shaft (mm)"
+    },
+    "contacts": {
+     "min": null,
+     "max": 1,
+     "tol": 1.0,
+     "weight": 0.25,
+     "primary": false,
+     "_": "separate ground contacts per turn; not required to be 1 (user), a light nudge only because double taps scuff"
+    },
+    "duty": {
+     "min": 0.3,
+     "max": 0.4,
+     "tol": 0.05,
+     "weight": 0.0,
+     "primary": false,
+     "_": "REPORTED ONLY (user 2026-12-07: about a third of the turn is fine)"
+    },
+    "abs_tilt_deg": {
+     "min": null,
+     "max": 1.0,
+     "tol": 2.0,
+     "weight": 0.0,
+     "primary": false,
+     "_": "off: it would fight the touchdown term"
+    }
+   },
+   "secondary_factor": 0.1,
+   "hard": {
+    "_about": "Hard rules (user). A design breaking any of these is infeasible, whatever its score.",
+    "peak_mm": 1.0,
+    "bendB_min_deg": 20.0,
+    "bar_clearance_mm": 0.0,
+    "radius_min_mm": 3.0,
+    "lift_min_mm": 10.0,
+    "D_range": [
+     3.0,
+     80.0
+    ],
+    "G_range": [
+     3.0,
+     80.0
+    ],
+    "p2z": 25.0,
+    "_p2z": "joint 2 fixed at (0, 25) by the body (user 2026-12-07); legcore.BOUNDS holds it",
+    "stride_min_mm": 30.0
+   }
+  },
+  "written": "2026-12-07 21:19"
+ },
+ "results": [
+  {
+   "settings": {
+    "Emax": 6.5,
+    "E": 6.5,
+    "p2x": 0.0,
+    "p2z": 25.0,
+    "B26": 10.300382,
+    "F47": 10.300382,
+    "B68": 50.316364,
+    "bendB": 105.916058,
+    "D": 24.251393,
+    "F79": 59.387638,
+    "bendF": 175.178677,
+    "G": 34.37173,
+    "Gfoot": 89.788528,
+    "bendG": 0.0
+   },
+   "beta0": 2.743066,
+   "phi0": 1.625841,
+   "dir": -1,
+   "metrics": {
+    "stride": 61.346,
+    "stride_all": 61.346,
+    "touchdown": 5.0,
+    "duty": 0.199,
+    "lift": 33.245,
+    "reach": 140.765,
+    "contacts": 1.0,
+    "tilt_deg": 0.398,
+    "residual": 3.415,
+    "speed_cv": 0.087,
+    "speed_wrong_sign": 0.0,
+    "m_peak": 0.114,
+    "m_angle689": 18.458,
+    "m_bars": 3.679,
+    "n_loop_cross": 0.0,
+    "r_min": 3.104,
+    "detmin": 0.163,
+    "score": 0.1136,
+    "feasible": true,
+    "fails": ""
+   },
+   "x": [
+    25.0,
+    10.30038,
+    157.16609,
+    105.91606,
+    50.31636,
+    93.15385,
+    59.38764,
+    175.17868,
+    89.78853
+   ],
+   "name": "opt 1: stride in band 61, lift 33, touchdown 5.0, duty 0.20, reach 141 (score 0.11)"
+  },
+  {
+   "settings": {
+    "Emax": 6.5,
+    "E": 6.5,
+    "p2x": 0.0,
+    "p2z": 25.0,
+    "B26": 9.145133,
+    "F47": 9.145133,
+    "B68": 52.624601,
+    "bendB": -100.026939,
+    "D": 25.597974,
+    "F79": 58.39441,
+    "bendF": 174.932435,
+    "G": 34.220407,
+    "Gfoot": 89.979141,
+    "bendG": 0.0
+   },
+   "beta0": 0.894534,
+   "phi0": 2.263087,
+   "dir": -1,
+   "metrics": {
+    "stride": 60.419,
+    "stride_all": 60.419,
+    "touchdown": 4.993,
+    "duty": 0.21,
+    "lift": 32.239,
+    "reach": 138.004,
+    "contacts": 1.0,
+    "tilt_deg": -0.479,
+    "residual": 3.463,
+    "speed_cv": 0.088,
+    "speed_wrong_sign": 0.0,
+    "m_peak": 0.329,
+    "m_angle689": 32.028,
+    "m_bars": 2.645,
+    "n_loop_cross": 0.0,
+    "r_min": 3.002,
+    "detmin": 0.157,
+    "score": 0.1296,
+    "feasible": true,
+    "fails": ""
+   },
+   "x": [
+    25.0,
+    9.14513,
+    51.25303,
+    -100.02694,
+    52.6246,
+    129.66531,
+    58.39441,
+    174.93244,
+    89.97914
+   ],
+   "name": "opt 2: stride in band 60, lift 32, touchdown 5.0, duty 0.21, reach 138 (score 0.13)"
+  },
+  {
+   "settings": {
+    "Emax": 6.5,
+    "E": 6.5,
+    "p2x": 0.0,
+    "p2z": 25.0,
+    "B26": 8.610291,
+    "F47": 8.610291,
+    "B68": 54.985011,
+    "bendB": 105.66856,
+    "D": 25.521396,
+    "F79": 59.465832,
+    "bendF": -174.039827,
+    "G": 31.243204,
+    "Gfoot": 87.553105,
+    "bendG": 0.0
+   },
+   "beta0": 2.732238,
+   "phi0": 1.39379,
+   "dir": -1,
+   "metrics": {
+    "stride": 60.153,
+    "stride_all": 60.153,
+    "touchdown": 4.938,
+    "duty": 0.201,
+    "lift": 37.355,
+    "reach": 139.643,
+    "contacts": 1.0,
+    "tilt_deg": 0.491,
+    "residual": 3.473,
+    "speed_cv": 0.087,
+    "speed_wrong_sign": 0.0,
+    "m_peak": 0.064,
+    "m_angle689": 20.853,
+    "m_bars": 2.11,
+    "n_loop_cross": 0.0,
+    "r_min": 3.139,
+    "detmin": 0.134,
+    "score": 0.1347,
+    "feasible": true,
+    "fails": ""
+   },
+   "x": [
+    25.0,
+    8.61029,
+    156.5457,
+    105.66856,
+    54.98501,
+    79.85831,
+    59.46583,
+    -174.03983,
+    87.55311
+   ],
+   "name": "opt 3: stride in band 60, lift 37, touchdown 4.9, duty 0.20, reach 140 (score 0.13)"
+  },
+  {
+   "settings": {
+    "Emax": 6.5,
+    "E": 6.5,
+    "p2x": 0.0,
+    "p2z": 25.0,
+    "B26": 9.715358,
+    "F47": 9.715358,
+    "B68": 48.191246,
+    "bendB": -107.844307,
+    "D": 24.715859,
+    "F79": 56.066607,
+    "bendF": -178.163411,
+    "G": 33.3759,
+    "Gfoot": 89.295147,
+    "bendG": 0.0
+   },
+   "beta0": 0.938531,
+   "phi0": 2.086372,
+   "dir": -1,
+   "metrics": {
+    "stride": 59.982,
+    "stride_all": 59.982,
+    "touchdown": 4.971,
+    "duty": 0.201,
+    "lift": 34.177,
+    "reach": 137.969,
+    "contacts": 1.0,
+    "tilt_deg": -0.41,
+    "residual": 3.406,
+    "speed_cv": 0.089,
+    "speed_wrong_sign": 0.0,
+    "m_peak": 0.201,
+    "m_angle689": 16.214,
+    "m_bars": 3.193,
+    "n_loop_cross": 0.0,
+    "r_min": 3.083,
+    "detmin": 0.155,
+    "score": 0.138,
+    "feasible": true,
+    "fails": ""
+   },
+   "x": [
+    25.0,
+    9.71536,
+    53.77384,
+    -107.84431,
+    48.19125,
+    119.54031,
+    56.06661,
+    -178.16341,
+    89.29515
+   ],
+   "name": "opt 4: stride in band 60, lift 34, touchdown 5.0, duty 0.20, reach 138 (score 0.14)"
+  },
+  {
+   "settings": {
+    "Emax": 6.5,
+    "E": 6.5,
+    "p2x": 0.0,
+    "p2z": 25.0,
+    "B26": 7.506888,
+    "F47": 7.506888,
+    "B68": 58.733028,
+    "bendB": 112.427923,
+    "D": 28.191194,
+    "F79": 58.392787,
+    "bendF": -155.632734,
+    "G": 29.122507,
+    "Gfoot": 89.597258,
+    "bendG": 0.0
+   },
+   "beta0": 2.58825,
+   "phi0": 1.010979,
+   "dir": -1,
+   "metrics": {
+    "stride": 59.876,
+    "stride_all": 59.876,
+    "touchdown": 5.0,
+    "duty": 0.21,
+    "lift": 48.735,
+    "reach": 141.585,
+    "contacts": 1.0,
+    "tilt_deg": 0.647,
+    "residual": 3.561,
+    "speed_cv": 0.095,
+    "speed_wrong_sign": 0.0,
+    "m_peak": 1.011,
+    "m_angle689": 23.332,
+    "m_bars": 1.007,
+    "n_loop_cross": 0.0,
+    "r_min": 3.001,
+    "detmin": 0.075,
+    "score": 0.1401,
+    "feasible": true,
+    "fails": ""
+   },
+   "x": [
+    25.0,
+    7.50689,
+    148.29581,
+    112.42792,
+    58.73303,
+    57.92484,
+    58.39279,
+    -155.63273,
+    89.59726
+   ],
+   "name": "opt 5: stride in band 60, lift 49, touchdown 5.0, duty 0.21, reach 142 (score 0.14)"
+  },
+  {
+   "settings": {
+    "Emax": 6.5,
+    "E": 6.5,
+    "p2x": 0.0,
+    "p2z": 25.0,
+    "B26": 8.830017,
+    "F47": 8.830017,
+    "B68": 58.47668,
+    "bendB": -120.646956,
+    "D": 27.020588,
+    "F79": 59.210047,
+    "bendF": 173.080697,
+    "G": 28.339685,
+    "Gfoot": 89.457298,
+    "bendG": 0.0
+   },
+   "beta0": 1.200365,
+   "phi0": 2.337656,
+   "dir": -1,
+   "metrics": {
+    "stride": 59.567,
+    "stride_all": 59.567,
+    "touchdown": 4.891,
+    "duty": 0.2,
+    "lift": 54.627,
+    "reach": 142.368,
+    "contacts": 1.0,
+    "tilt_deg": -0.822,
+    "residual": 3.534,
+    "speed_cv": 0.104,
+    "speed_wrong_sign": 0.0,
+    "m_peak": 1.968,
+    "m_angle689": 14.576,
+    "m_bars": 2.33,
+    "n_loop_cross": 0.0,
+    "r_min": 3.368,
+    "detmin": 0.072,
+    "score": 0.1541,
+    "feasible": true,
+    "fails": ""
+   },
+   "x": [
+    25.0,
+    8.83002,
+    68.77584,
+    -120.64696,
+    58.47668,
+    133.93785,
+    59.21005,
+    173.0807,
+    89.4573
+   ],
+   "name": "opt 6: stride in band 60, lift 55, touchdown 4.9, duty 0.20, reach 142 (score 0.15)"
+  },
+  {
+   "settings": {
+    "Emax": 6.5,
+    "E": 6.5,
+    "p2x": 0.0,
+    "p2z": 25.0,
+    "B26": 9.002819,
+    "F47": 9.002819,
+    "B68": 52.415733,
+    "bendB": 110.875687,
+    "D": 26.253491,
+    "F79": 55.755148,
+    "bendF": -175.181952,
+    "G": 31.123555,
+    "Gfoot": 89.724219,
+    "bendG": 0.0
+   },
+   "beta0": 2.597549,
+   "phi0": 1.372607,
+   "dir": -1,
+   "metrics": {
+    "stride": 59.185,
+    "stride_all": 59.185,
+    "touchdown": 4.986,
+    "duty": 0.2,
+    "lift": 39.603,
+    "reach": 137.242,
+    "contacts": 1.0,
+    "tilt_deg": 0.681,
+    "residual": 3.441,
+    "speed_cv": 0.087,
+    "speed_wrong_sign": 0.0,
+    "m_peak": 1.196,
+    "m_angle689": 23.394,
+    "m_bars": 2.503,
+    "n_loop_cross": 0.0,
+    "r_min": 3.236,
+    "detmin": 0.122,
+    "score": 0.1546,
+    "feasible": true,
+    "fails": ""
+   },
+   "x": [
+    25.0,
+    9.00282,
+    148.82859,
+    110.87569,
+    52.41573,
+    78.64458,
+    55.75515,
+    -175.18195,
+    89.72422
+   ],
+   "name": "opt 7: stride in band 59, lift 40, touchdown 5.0, duty 0.20, reach 137 (score 0.15)"
+  },
+  {
+   "settings": {
+    "Emax": 6.5,
+    "E": 6.5,
+    "p2x": 0.0,
+    "p2z": 25.0,
+    "B26": 7.618263,
+    "F47": 7.618263,
+    "B68": 59.885878,
+    "bendB": -97.557419,
+    "D": 31.544535,
+    "F79": 58.884579,
+    "bendF": 127.168075,
+    "G": 32.538923,
+    "Gfoot": 89.134861,
+    "bendG": 0.0
+   },
+   "beta0": 0.845245,
+   "phi0": -3.110633,
+   "dir": -1,
+   "metrics": {
+    "stride": 59.051,
+    "stride_all": 59.051,
+    "touchdown": 4.978,
+    "duty": 0.226,
+    "lift": 42.199,
+    "reach": 140.896,
+    "contacts": 1.0,
+    "tilt_deg": -0.441,
+    "residual": 3.479,
+    "speed_cv": 0.088,
+    "speed_wrong_sign": 0.0,
+    "m_peak": 0.053,
+    "m_angle689": 35.909,
+    "m_bars": 1.03,
+    "n_loop_cross": 0.0,
+    "r_min": 3.0,
+    "detmin": 0.074,
+    "score": 0.1576,
+    "feasible": true,
+    "fails": ""
+   },
+   "x": [
+    25.0,
+    7.61826,
+    48.42897,
+    -97.55742,
+    59.88588,
+    -178.22617,
+    58.88458,
+    127.16807,
+    89.13486
+   ],
+   "name": "opt 8: stride in band 59, lift 42, touchdown 5.0, duty 0.23, reach 141 (score 0.16)"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{'EndLegs': 120, 'MidLegs': 120}
+== EndLegs
+   D-B          min 0.294 at pose 18 at [-24.0, 69.2, 29.1] | lap pair: max of per-pose min 0.295; in-plane min 0.294 at pose 18 at [-24.0, 69.2, 29.1]
+   D-F          min 0.295 at pose 49 at [-15.5, 69.5, 9.9] | lap pair: max of per-pose min 0.295; in-plane min 0.295 at pose 49 at [-15.5, 69.5, 9.9]
+   G-B          min 0.300 at pose 0 at [-37.3, 80.1, 5.2] | lap pair: max of per-pose min 0.300; in-plane min 0.503 at pose 40 at [-37.0, 79.8, 12.1]
+   G-F          min 0.300 at pose 0 at [-29.5, 80.1, -19.7] | lap pair: max of per-pose min 0.300; in-plane min 0.431 at pose 46 at [-41.7, 79.8, -7.7]
+   F-E          min 0.300 at pose 0 at [16.1, 62.5, 16.3] | lap pair: max of per-pose min 0.300; in-plane min 0.434 at pose 69 at [5.0, 62.5, 18.9]
+   K1-F         min 1.499 at pose 113 at [8.1, 61.0, 15.2]
+   K4out-K1     min 5.701 at pose 30 at 
+   B-F          min 6.866 at pose 30 at [-32.0, 76.7, -1.1]
+   K8in-F       min 8.289 at pose 30 at [-33.0, 75.7, -0.0]
+   K7in-E       min 9.066 at pose 117 at [-3.7, 63.1, 11.4]
+   K7in-B       min 9.951 at pose 90 at [-9.3, 63.1, 33.0]
+   K2out-F      min 10.058 at pose 90 at [7.4, 62.0, 35.8]
+   K2out-E      min 11.627 at pose 90 at [8.6, 61.2, 35.5]
+   K7out-B      min 11.647 at pose 30 at [-16.0, 76.7, 6.3]
+   K8out-F      min 11.672 at pose 30 at [-33.3, 84.8, -0.4]
+   K1-D         min 11.729 at pose 117 at [6.7, 61.0, 13.1]
+   K4out-B      min 12.531 at pose 90 at [8.6, 66.5, 23.0]
+   K4out-D      min 14.583 at pose 44 at [1.3, 67.2, 8.9]
+   K7out-G      min 14.875 at pose 30 at [-16.2, 79.1, 4.7]
+   K2out-D      min 14.895 at pose 90 at [6.5, 64.5, 37.7]
+   K8in-D       min 15.340 at pose 30 at [-32.4, 75.2, 2.3]
+   K1-B         min 17.251 at pose 14 at [7.8, 60.2, 15.3]
+   K6in-F       min 17.528 at pose 24 at [-20.0, 63.7, 24.2]
+   K6out-F      min 17.529 at pose 0 at [-20.0, 76.3, 26.5]
+   K9in-B       min 18.526 at pose 40 at [-43.7, 75.8, -14.7]
+   K7out-E      min 18.747 at pose 117 at [-3.7, 76.3, 11.4]
+   K9out-B      min 19.373 at pose 39 at [-43.1, 84.8, -15.5]
+   K8out-D      min 19.881 at pose 30 at [-32.4, 84.8, 2.3]
+   D-G          never within range (> 8 mm, or > 20 for fasteners)
+   D-E          never within range (> 8 mm, or > 20 for fasteners)
+   G-E          never within range (> 8 mm, or > 20 for fasteners)
+   B-E          never within range (> 8 mm, or > 20 for fasteners)
+== MidLegs
+   D-B          min 0.294 at pose 100 at [5.8, 84.2, 22.6] | lap pair: max of per-pose min 0.295; in-plane min 0.294 at pose 100 at [5.8, 84.2, 22.6]
+   D-F          min 0.294 at pose 27 at [19.0, 86.0, 17.1] | lap pair: max of per-pose min 0.296; in-plane min 0.294 at pose 27 at [19.0, 86.0, 17.1]
+   F-E          min 0.300 at pose 0 at [28.6, 62.5, 16.1] | lap pair: max of per-pose min 0.300; in-plane min 0.434 at pose 19 at [32.0, 62.5, 16.2]
+   G-B          min 0.300 at pose 0 at [-9.3, 100.2, 18.2] | lap pair: max of per-pose min 0.300; in-plane min 0.539 at pose 89 at [12.0, 99.8, 0.6]
+   G-F          min 0.300 at pose 0 at [-6.2, 100.2, -8.6] | lap pair: max of per-pose min 0.300; in-plane min 0.497 at pose 27 at [-0.4, 99.8, 6.1]
+   K1-F         min 0.372 at pose 53 at [35.6, 61.0, 13.3]
+   K7out-B      min 3.237 at pose 90 at [18.1, 94.1, -3.0]
+   K8in-F       min 3.575 at pose 90 at [13.6, 92.8, -3.7]
+   K7out-K8in   min 3.896 at pose 90 at 
+   B-F          min 5.053 at pose 90 at [17.1, 91.2, -3.3]
+   K4out-K1     min 5.701 at pose 90 at 
+   K7out-G      min 6.403 at pose 90 at [18.1, 94.1, -3.3]
+   K8in-D       min 6.705 at pose 90 at [13.6, 92.8, -3.7]
+   K2out-F      min 11.101 at pose 30 at [33.6, 62.0, 35.5]
+   K2out-E      min 11.627 at pose 30 at [33.6, 61.2, 35.5]
+   K4out-B      min 12.531 at pose 30 at [33.6, 66.5, 23.0]
+   K7in-K4out   min 12.927 at pose 65 at 
+   K8out-F      min 13.340 at pose 90 at [13.1, 104.8, -6.6]
+   K7in-B       min 13.546 at pose 30 at [17.4, 78.1, 23.3]
+   K1-B         min 13.875 at pose 77 at [32.8, 61.0, 15.3]
+   K6in-F       min 16.346 at pose 90 at [14.4, 78.7, 17.3]
+   K7in-E       min 16.392 at pose 50 at [27.1, 75.6, 10.4]
+   K4out-D      min 16.515 at pose 54 at [37.9, 69.7, 14.3]
+   K6out-F      min 16.529 at pose 59 at [13.2, 91.3, 19.5]
+   K6out-G      min 17.584 at pose 115 at [5.2, 94.1, 28.6]
+   K8out-D      min 17.978 at pose 90 at [14.4, 104.8, -3.6]
+   K9in-B       min 19.525 at pose 50 at [15.1, 95.8, -15.2]
+   K9out-B      min 20.332 at pose 50 at [15.1, 104.8, -15.2]
+   D-G          never within range (> 8 mm, or > 20 for fasteners)
+   D-E          never within range (> 8 mm, or > 20 for fasteners)
+   G-E          never within range (> 8 mm, or > 20 for fasteners)
+   B-E          never within range (> 8 mm, or > 20 for fasteners)

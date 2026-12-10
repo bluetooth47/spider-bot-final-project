@@ -1,0 +1,12 @@
+mining: round    rules remove  12568 rows, wrongly 11 with round
+mining: peak     rules remove  15267 rows, wrongly 0 with peak
+mining: allrules rules remove  38763 rows, wrongly 0 with allrules
+mining: rules 1-6        n= 60702 assemble  70.2%  turn  49.1%  allrules 47 (0.077%)
+mining: + allrules set   n= 21939 assemble  57.8%  turn  41.6%  allrules 47 (0.214%)
+mining: + all new        n= 17335 assemble  58.9%  turn  42.5%  allrules 47 (0.271%)
+holdout: round    rules remove   5475 rows, wrongly 9 with round
+holdout: peak     rules remove   6679 rows, wrongly 2 with peak
+holdout: allrules rules remove  17040 rows, wrongly 0 with allrules
+holdout: rules 1-6        n= 26838 assemble  70.6%  turn  49.7%  allrules 23 (0.086%)
+holdout: + allrules set   n=  9798 assemble  58.6%  turn  41.9%  allrules 23 (0.235%)
+holdout: + all new        n=  7778 assemble  59.4%  turn  42.4%  allrules 23 (0.296%)

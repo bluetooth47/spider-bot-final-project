@@ -1,0 +1,38 @@
+== G_EndLegs joint 8 (hole at x 0.0):
+   ring r 2.1: lap face y 25.150..25.150; outer surface y 29.150..29.750; thickness 4.000..4.600 (min at 90 deg, max at 0 deg); rays missing material 0
+   ring r 2.5: lap face y 25.150..25.150; outer surface y 29.150..29.750; thickness 4.000..4.600 (min at 70 deg, max at 0 deg); rays missing material 0
+   ring r 3.0: lap face y 25.150..25.150; outer surface y 29.150..29.750; thickness 4.000..4.600 (min at 50 deg, max at 0 deg); rays missing material 0
+   ring r 3.5: lap face y 25.150..25.150; outer surface y 29.142..29.750; thickness 3.992..4.600 (min at 290 deg, max at 0 deg); rays missing material 0
+== G_EndLegs joint 9 (hole at x 26.0):
+   ring r 2.1: lap face y 25.150..25.150; outer surface y 29.241..29.749; thickness 4.091..4.599 (min at 90 deg, max at 180 deg); rays missing material 0
+   ring r 2.5: lap face y 25.150..25.150; outer surface y 29.150..29.750; thickness 4.000..4.600 (min at 80 deg, max at 180 deg); rays missing material 0
+   ring r 3.0: lap face y 25.150..25.150; outer surface y 29.150..29.750; thickness 4.000..4.600 (min at 70 deg, max at 180 deg); rays missing material 0
+   ring r 3.5: lap face y 25.150..25.150; outer surface y 29.150..29.749; thickness 4.000..4.599 (min at 50 deg, max at 180 deg); rays missing material 0
+== G_MidLegs joint 8 (hole at x 0.0):
+   ring r 2.1: lap face y 45.150..45.150; outer surface y 49.150..49.750; thickness 4.000..4.600 (min at 90 deg, max at 0 deg); rays missing material 0
+   ring r 2.5: lap face y 45.150..45.150; outer surface y 49.150..49.750; thickness 4.000..4.600 (min at 70 deg, max at 0 deg); rays missing material 0
+   ring r 3.0: lap face y 45.150..45.150; outer surface y 49.150..49.750; thickness 4.000..4.600 (min at 50 deg, max at 0 deg); rays missing material 0
+   ring r 3.5: lap face y 45.150..45.150; outer surface y 49.142..49.748; thickness 3.992..4.598 (min at 260 deg, max at 0 deg); rays missing material 0
+== G_MidLegs joint 9 (hole at x 27.0):
+   ring r 2.1: lap face y 45.150..45.150; outer surface y 49.241..49.750; thickness 4.091..4.600 (min at 270 deg, max at 180 deg); rays missing material 0
+   ring r 2.5: lap face y 45.150..45.150; outer surface y 49.150..49.750; thickness 4.000..4.600 (min at 90 deg, max at 180 deg); rays missing material 0
+   ring r 3.0: lap face y 45.150..45.150; outer surface y 49.150..49.750; thickness 4.000..4.600 (min at 70 deg, max at 180 deg); rays missing material 0
+   ring r 3.5: lap face y 45.150..45.150; outer surface y 49.150..49.750; thickness 4.000..4.600 (min at 50 deg, max at 180 deg); rays missing material 0
+B_EndLegs_Shape    joint 2: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(2.25), np.float64(6.25))]
+B_EndLegs_Shape    joint 6: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(8.7), np.float64(12.7), np.float64(17.3), np.float64(21.3))]
+B_EndLegs_Shape    joint 8: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(20.85), np.float64(24.85))]
+B_MidLegs_Shape    joint 2: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(2.25), np.float64(6.25))]
+B_MidLegs_Shape    joint 6: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(23.7), np.float64(27.7), np.float64(32.3), np.float64(36.3))]
+B_MidLegs_Shape    joint 8: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(40.85), np.float64(44.85))]
+F_EndLegs_Shape    joint 4: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(7.5), np.float64(11.5))]
+F_EndLegs_Shape    joint 7: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(8.7), np.float64(12.7), np.float64(17.3), np.float64(21.3))]
+F_EndLegs_Shape    joint 9: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(20.85), np.float64(24.85))]
+F_MidLegs_Shape    joint 4: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(7.5), np.float64(11.5))]
+F_MidLegs_Shape    joint 7: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(23.7), np.float64(27.7), np.float64(32.3), np.float64(36.3))]
+F_MidLegs_Shape    joint 9: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(40.85), np.float64(44.85))]
+D_EndLegs_Shape    joint 6: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(13.0), np.float64(17.0))]
+D_EndLegs_Shape    joint 7: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(13.0), np.float64(17.0))]
+D_MidLegs_Shape    joint 6: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(28.0), np.float64(32.0))]
+D_MidLegs_Shape    joint 7: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(28.0), np.float64(32.0))]
+E_Horn             joint 1: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(0.0), np.float64(4.5)), (np.float64(3.0), np.float64(4.5))]
+E_Horn             joint 4: material along the pin axis at r 2.3 / 2.9 (y crossings): [(np.float64(0.0), np.float64(7.2)), (np.float64(2.0), np.float64(7.2))]

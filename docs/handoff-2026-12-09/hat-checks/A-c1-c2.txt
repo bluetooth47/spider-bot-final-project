@@ -1,0 +1,255 @@
+hat_build.py  params /home/null/Projects/spider-bot/docs/cad-scripts/hat_params.py  TMP_ONLY False  OVERWRITE False
+crown outer side (x,z):  [(62.8, 52.0), (62.8, 53.8), (64.8, 69.7), (71.6625, 70.5), (78.525, 68.0), (85.3875, 70.5), (92.25, 69.7), (92.25, 52.0)]
+crown inner side (x,z):  [(64.6, 45.0), (64.6, 53.6872), (66.4098, 68.0755), (71.4472, 68.6627), (78.525, 66.0843), (85.6028, 68.6627), (90.45, 68.0976), (90.45, 45.0)]
+crown outer front (y,z): [(9.75, 52.0), (9.75, 53.8), (11.75, 69.7), (17.25, 70.5), (22.75, 68.0), (28.25, 70.5), (33.75, 69.7), (35.75, 53.8), (35.75, 52.0)]
+crown inner front (y,z): [(11.55, 45.0), (11.55, 53.6872), (13.3649, 68.116), (16.9862, 68.6427), (22.75, 66.0228), (28.5138, 68.6427), (32.1351, 68.116), (33.95, 53.6872), (33.95, 45.0)]
+brim profile: bspline
+saved /home/null/Projects/spider-bot/cad/spoide_hat.FCStd
+wrote /home/null/Projects/spider-bot/print/hat_base.stl (998 facets)
+wrote /home/null/Projects/spider-bot/print/hat_shell.stl (11006 facets)
+C1 Hat_Base
+  isValid True
+  solids 1  shells 1  shell closed [True]
+  volume 5437.3606  area 6498.7905  faces 71
+  check(True): no error raised (returned None)
+  mesh 0.03: facets 998  isSolid True  hasNonManifolds False  self-intersections 0  volume 5437.6162
+C1 Hat_Shell
+  isValid True
+  solids 1  shells 1  shell closed [True]
+  volume 7471.0840  area 8244.0662  faces 85
+  check(True): no error raised (returned None)
+  mesh 0.03: facets 11006  isSolid True  hasNonManifolds False  self-intersections 0  volume 7469.1919
+C1 STL hat_base (/home/null/Projects/spider-bot/print/hat_base.stl, 49984 bytes)
+  facets 998  closed(isSolid) True  hasNonManifolds False  self-intersections 0
+  volume 5437.6104 vs CAD 5437.3606  diff 0.2497 = 0.0046 percent
+  bbox x 62.8000..92.2500  y 0.2500..45.2500  z 0.0000..15.5000
+  CAD bbox moved by z -38.00: x 62.8000..92.2500  y 0.2500..45.2500  z 0.0000..15.5000
+  lowest z 0.000000 (expect 0)
+C1 STL hat_shell (/home/null/Projects/spider-bot/print/hat_shell.stl, 550384 bytes)
+  facets 11006  closed(isSolid) True  hasNonManifolds False  self-intersections 0
+  volume 7469.1724 vs CAD 7471.0840  diff -1.9117 = -0.0256 percent
+  bbox x 50.5284..104.5250  y -3.2498..48.7500  z 0.0000..18.5000
+  CAD bbox moved by z -52.00: x 50.5249..104.5250  y -3.2504..48.7502  z -0.0000..18.5000
+  lowest z 0.000000 (expect 0)
+C2 Hat_Base (read from the solid)
+  bbox x 62.8000..92.2500  y 0.2500..45.2500  z 38.0000..53.5000   (expect x 62.80..92.25 y 0.25..45.25 z 38..53.5 incl. lips)
+  bbox x min                                                 measured    62.8000  expected    62.8000  ok
+  bbox x max                                                 measured    92.2500  expected    92.2500  ok
+  bbox y min                                                 measured     0.2500  expected     0.2500  ok
+  bbox y max                                                 measured    45.2500  expected    45.2500  ok
+  bbox z min                                                 measured    38.0000  expected    38.0000  ok
+  bbox z max (lip top)                                       measured    53.5000  expected    53.5000  ok
+  planar faces normal x at: 62.8000(500.00), 63.4000(2.16), 63.6000(17.82), 64.6000(416.66), 69.0500(35.60), 71.0500(32.00), 87.0500(47.00), 89.0500(47.00), 89.8500(507.39), 90.8500(17.82), 91.0500(2.16), 92.2500(590.73)
+  planar faces normal y at: 0.2500(412.30), 2.0500(313.10), 11.6500(2.64), 13.3500(10.00), 13.6000(0.36), 14.4000(0.36), 16.2500(18.00), 22.3500(0.36), 23.1500(0.36), 29.2500(18.00), 31.1000(0.36), 31.9000(0.36), 32.1500(10.00), 33.8500(2.64), 43.4500(313.10), 45.2500(412.30)
+  planar faces normal z at: 38.0000(1296.98), 39.6000(952.99), 41.0000(23.40), 42.1000(64.09), 51.0000(23.40), 52.0000(234.54), 52.9000(0.96), 53.5000(17.76)
+  rear wall from faces x 62.80 / 64.60                       measured     1.8000  expected     1.8000  ok
+  front wall from faces x 89.85 / 92.25                      measured     2.4000  expected     2.4000  ok
+  side wall from faces y 0.25 / 2.05                         measured     1.8000  expected     1.8000  ok
+  side wall from faces y 43.45 / 45.25                       measured     1.8000  expected     1.8000  ok
+  floor from faces z 38.0 / 39.6                             measured     1.6000  expected     1.6000  ok
+  ray +x at (y 5, z 45): [62.8000..64.6000, 89.8500..92.2500]
+  rear wall (ray)                                            measured     1.8000  expected     1.8000  ok
+  front wall (ray)                                           measured     2.4000  expected     2.4000  ok
+  ray +y at (x 75, z 45): [0.2500..2.0500, 43.4500..45.2500]
+  side wall y- (ray)                                         measured     1.8000  expected     1.8000  ok
+  side wall y+ (ray)                                         measured     1.8000  expected     1.8000  ok
+  ray +z at (x 75, y 22.75): [38.0000..39.6000]
+  floor (ray)                                                measured     1.6000  expected     1.6000  ok
+  ray +z at (70.05, 15) through rear rib: [38.0000..42.1000]
+  rear rib top z                                             measured    42.1000  expected    42.1000  ok
+  ray +z at (88.05, 15) through front rib: [38.0000..42.1000]
+  front rib top z                                            measured    42.1000  expected    42.1000  ok
+  ray +x at (y 15, z 41): [62.8000..64.6000, 69.0500..71.0500, 87.0500..89.0500, 89.8500..92.2500]   (expect rib x 69.05..71.05, 87.05..89.05)
+  rear rib x0                                                measured    69.0500  expected    69.0500  ok
+  rear rib x1                                                measured    71.0500  expected    71.0500  ok
+  front rib x0                                               measured    87.0500  expected    87.0500  ok
+  front rib x1                                               measured    89.0500  expected    89.0500  ok
+  ray +y at (x 88.05, z 41) front rib: [13.3500..32.1500]
+  front rib y0                                               measured    13.3500  expected    13.3500  ok
+  front rib y1                                               measured    32.1500  expected    32.1500  ok
+  ray +y at (x 70.05, z 41) rear rib: [13.3500..19.9044, 25.5956..32.1500]  (expect 13.35..19.9044, 25.5956..32.15: cut by the cable hole)
+  rear rib y0                                                measured    13.3500  expected    13.3500  ok
+  rear rib y1                                                measured    32.1500  expected    32.1500  ok
+  ray +y at (x 63.7, z 46) rear wall: [0.2500..16.2500, 29.2500..45.2500]
+  window y0                                                  measured    16.2500  expected    16.2500  ok
+  window y1                                                  measured    29.2500  expected    29.2500  ok
+  ray +z at (63.7, 22.75) rear wall: [38.0000..41.0000, 51.0000..53.0000]
+  window z0                                                  measured    41.0000  expected    41.0000  ok
+  window z1                                                  measured    51.0000  expected    51.0000  ok
+  ray +x at (y 22.75, z 46) through window: [] (expect nothing before x 64.6 cavity)
+  cylinders axis x: ['r 2.5000 at (y 35.2500, z 44.5000)', 'r 2.5000 at (y 10.2500, z 44.5000)']
+  eye hole at (10.25, 44.50): r 2.5000 ok
+    ray +x along the eye axis: [] (expect empty: open through the front wall)
+  eye hole at (35.25, 44.50): r 2.5000 ok
+    ray +x along the eye axis: [] (expect empty: open through the front wall)
+  cylinders axis z: ['r 3.0000 at (x 71.0000, y 22.7500) z 38.000..42.100']
+  cable hole r 3.0 axis z at (71, 22.75): ok
+  point (71, 22.75, 38.8) inside solid: False (expect False)
+  point (71, 22.75, 41.0) inside solid: False (expect False)
+  ray +z along the cable axis: [] (expect empty)
+  ray +x at (y 18, z 52.5): [63.6000..64.6000, 89.8500..90.8500]  (expect rear lip 63.60..64.60, front 89.85..90.85)
+  rear lip x0                                                measured    63.6000  expected    63.6000  ok
+  rear lip x1                                                measured    64.6000  expected    64.6000  ok
+  front lip x0                                               measured    89.8500  expected    89.8500  ok
+  front lip x1                                               measured    90.8500  expected    90.8500  ok
+  ray +x at (y 18, z 53.3) through the chamfers: [64.0000..64.6000, 89.8500..90.4500]  (expect 64.00..64.60, 89.85..90.45)
+  rear lip at z 53.3 x0 (chamfer)                            measured    64.0000  expected    64.0000  ok
+  front lip at z 53.3 x1 (chamfer)                           measured    90.4500  expected    90.4500  ok
+  ray +y at (x 64.10, z 53.0) rear lip: [11.6500..33.8500]
+  rear lip y0                                                measured    11.6500  expected    11.6500  ok
+  rear lip y1                                                measured    33.8500  expected    33.8500  ok
+  ray +z at (64.40, 13.0) (flat top of the rear lip, outside the chamfer): [38.0000..53.5000]
+  rear lip top z                                             measured    53.5000  expected    53.5000  ok
+  rear lip height above rim 52                               measured     1.5000  expected     1.5000  ok
+  ray +y at (x 90.35, z 53.0) front lip: [11.6500..33.8500]
+  front lip y0                                               measured    11.6500  expected    11.6500  ok
+  front lip y1                                               measured    33.8500  expected    33.8500  ok
+  ray +z at (90.05, 13.0) (flat top of the front lip, outside the chamfer): [38.0000..53.5000]
+  front lip top z                                            measured    53.5000  expected    53.5000  ok
+  front lip height above rim 52                              measured     1.5000  expected     1.5000  ok
+  ray +y at (x 63.50, z 52.5) rear crush ribs: [13.6000..14.4000, 22.3500..23.1500, 31.1000..31.9000]
+    rear crush rib count 3 (expect 3), widths ['0.8000', '0.8000', '0.8000']
+    planar faces at x 63.40: 3, z ranges ['52.000..52.900', '52.000..52.900', '52.000..52.900']
+  ray +y at (x 90.95, z 52.5) front crush ribs: [13.6000..14.4000, 22.3500..23.1500, 31.1000..31.9000]
+    front crush rib count 3 (expect 3), widths ['0.8000', '0.8000', '0.8000']
+    planar faces at x 91.05: 3, z ranges ['52.000..52.900', '52.000..52.900', '52.000..52.900']
+  ray +x at (y 14.00, z 52.5): [63.4000..64.6000, 89.8500..91.0500]
+    rear rib proud (63.60 - start)                           measured     0.2000  expected     0.2000  ok
+    front rib proud (end - 90.85)                            measured     0.2000  expected     0.2000  ok
+    ray +z at (63.5, 14.00) through rear rib: [50.0000..52.9000] (rib top expect 52.9)
+  ray +x at (y 22.75, z 52.5): [63.4000..64.6000, 89.8500..91.0500]
+    rear rib proud (63.60 - start)                           measured     0.2000  expected     0.2000  ok
+    front rib proud (end - 90.85)                            measured     0.2000  expected     0.2000  ok
+    ray +z at (63.5, 22.75) through rear rib: [51.0000..52.9000] (rib top expect 52.9)
+  ray +x at (y 31.50, z 52.5): [63.4000..64.6000, 89.8500..91.0500]
+    rear rib proud (63.60 - start)                           measured     0.2000  expected     0.2000  ok
+    front rib proud (end - 90.85)                            measured     0.2000  expected     0.2000  ok
+    ray +z at (63.5, 31.50) through rear rib: [50.0000..52.9000] (rib top expect 52.9)
+C2 Hat_Shell (read from the solid)
+  bbox (BoundBox)        x 50.5284..104.5250  y -3.2498..48.7500  z 52.0000..70.5000
+  bbox (optimal, exact)  x 50.5090..104.5444  y -3.2693..48.7694  z 51.9806..70.5000
+  (brim tips reach z 59.8000 at y -3.25/48.75, below the crown top 70.5, so z max is the crown)
+  (both bbox calls are approximate: optimal pads ~0.02; BoundBox follows the triangulation once meshed.
+   Exact extremes measured by rays through the extreme points instead:)
+  ray +x at (y 22.75, z 52.9): [50.5250..63.5000, 90.9500..104.5250]
+  ray +y at (x 77.525, z 58.9000 = mid brim at the tips): [-3.2500..-2.2148, 10.3915..12.2057, 33.2943..35.1085, 47.7148..48.7500]
+  extent x min (ray)                                         measured    50.5250  expected    50.5250  ok
+  extent x max (ray)                                         measured   104.5250  expected   104.5250  ok
+  extent y min (ray)                                         measured    -3.2500  expected    -3.2500  ok
+  extent y max (ray)                                         measured    48.7500  expected    48.7500  ok
+  extent z min (lowest vertex)                               measured    52.0000  expected    52.0000  ok
+  extent z max (highest vertex)                              measured    70.5000  expected    70.5000  ok
+  planar faces normal x at: 62.8000(1.95), 63.5000(22.40), 64.6000(1.95), 82.5500(247.52), 84.0500(253.49), 88.2500(255.59), 89.7500(23.84), 90.4500(47.44), 90.9500(22.40), 92.2500(243.31), 93.4500(46.02)
+  planar faces normal y at: 9.7500(11.04), 11.5500(40.69), 16.2500(8.25), 19.4500(14.69), 26.0500(14.69), 29.2500(8.25), 33.9500(40.69), 35.7500(11.04)
+  planar faces normal z at: 52.0000(185.02), 53.6000(20.68), 57.5000(19.50)
+  ray +z at (100, 22.75): [52.0000..53.8000]
+  brim bottom z at centre line                               measured    52.0000  expected    52.0000  ok
+  brim top z at centre line                                  measured    53.8000  expected    53.8000  ok
+  brim vertical thickness at centre line                     measured     1.8000  expected     1.8000  ok
+  ray +z at (77.525, -3.20): [57.9540..59.7540]
+  brim underside z at y -3.20 (brim_under_z)                 measured    57.9540  expected    57.9540  ok
+  brim vertical thickness at y -3.20                         measured     1.8000  expected     1.8000  ok
+  ray +z at (77.525, 48.70): [57.9540..59.7540]
+  brim underside z at y 48.70 (brim_under_z)                 measured    57.9540  expected    57.9540  ok
+  brim vertical thickness at y 48.70                         measured     1.8000  expected     1.8000  ok
+  ray +x at (y 22.75, z 52.9): [90.9500..104.5250]
+  brim front x                                               measured   104.5250  expected   104.5250  ok
+  overhang past the face (brim front - 92.25)                measured    12.2750  expected    12.2750  ok
+  brim at (77.525, -3.00), u -0.9904, slope -0.8967: shortest distance underside point -> top face 1.3701; along the underside normal 1.3720; 1.8/sqrt(1+slope^2) = 1.3401
+  brim at (77.525, 48.50), u 0.9904, slope 0.8967: shortest distance underside point -> top face 1.3701; along the underside normal 1.3720; 1.8/sqrt(1+slope^2) = 1.3401
+  at the very tips (u = +-1, a single point of the ellipse at x 77.525) slope 0.9231 -> 1.8/sqrt(1+slope^2) = 1.3226
+  faces in plane x 92.25: 3, z ranges ['52.000..52.375 (area 0.97)', '52.000..52.375 (area 0.97)', '53.800..69.700 (area 241.36)']
+  -> front face is a plane with normal exactly +-x (vertical) at x 92.25: ok
+  vertices at z 69.7: x [64.8, 73.8585, 83.1915, 92.25]  y [11.75, 19.01, 26.49, 33.75]
+  rear wall top x at z 69.7 (min vertex x)                   measured    64.8000  expected    64.8000  ok
+  front top x at z 69.7 (max vertex x)                       measured    92.2500  expected    92.2500  ok
+  side wall y- at z 69.7 (min vertex y)                      measured    11.7500  expected    11.7500  ok
+  side wall y+ at z 69.7 (max vertex y)                      measured    33.7500  expected    33.7500  ok
+  vertices at z 70.5: [(71.6625, 17.25), (71.6625, 28.25), (85.3875, 17.25), (85.3875, 28.25)]
+  top z (max vertex z)                                       measured    70.5000  expected    70.5000  ok
+  ray -z at (78.525, 22.75): [66.0228..68.0000]
+  pinch z at (78.525, 22.75)                                 measured    68.0000  expected    68.0000  ok
+  rear wall thickness along normal (ray [2.0000..3.8000])    measured     1.8000  expected     1.8000  ok
+  side wall y- thickness along normal (ray [2.0000..3.8000]) measured     1.8000  expected     1.8000  ok
+  side wall y+ thickness along normal (ray [2.0000..3.8000]) measured     1.8000  expected     1.8000  ok
+  front wall (in the slot, below the concho) thickness along normal (ray [2.0000..3.8000]) measured     1.8000  expected     1.8000  ok
+  ray +x at (y 22.75, z 61.75): [63.8000..65.6142, 82.5500..84.0500]  (rear wall horizontal = 1.8*sqrt(1+(2/15.9)^2) = 1.8142)
+  ray +y at (x 75, z 61.75): [10.7500..12.5642, 32.9358..34.7500]
+  crown top thickness:
+    (70.000, 17.000): vertical 68.4940..70.3062 = 1.8122; along face normal (-0.116,-0.000,0.993): 1.8000
+    (70.000, 28.500): vertical 68.4940..70.3062 = 1.8122; along face normal (-0.116,-0.000,0.993): 1.8000
+    (86.000, 17.000): vertical 68.6164..70.4286 = 1.8122; along face normal (0.116,-0.000,0.993): 1.8043
+    (86.000, 28.500): vertical 68.6164..70.4286 = 1.8122; along face normal (0.116,-0.000,0.993): 1.8043
+    (78.525, 22.750): vertical 66.0228..68.0000 = 1.9772
+  min distance between the crown's outer top faces (16) and ceiling faces (18): 1.8000 at (66.41, 18.979, 69.714) -> (66.41, 18.234, 68.075)
+  ray +x at (y 14, z 61): [63.7057..65.5198, 82.5500..84.0500, 88.2500..92.2500]  (rear wall, plate 82.55..84.05, fork+front wall 88.25..92.25)
+  back plate x0                                              measured    82.5500  expected    82.5500  ok
+  back plate x1                                              measured    84.0500  expected    84.0500  ok
+  fork back face x                                           measured    88.2500  expected    88.2500  ok
+  front wall outer x                                         measured    92.2500  expected    92.2500  ok
+  pocket between plate and fork                              measured     4.2000  expected     4.2000  ok
+  ray +x at (y 22.75, z 55) in the slot: [90.4500..93.4500]  (fork absent: wall 90.45.. + concho ..93.45)
+  fork front face / wall inner face x in the slot            measured    90.4500  expected    90.4500  ok
+  ray +y at (x 89.35, z 56) through the fork: [0.0000..2.5179, 10.0267..19.4500, 26.0500..35.4733, 42.9821..46.0000]
+  slot y0                                                    measured    19.4500  expected    19.4500  ok
+  slot y1                                                    measured    26.0500  expected    26.0500  ok
+  slot width                                                 measured     6.6000  expected     6.6000  ok
+  cylinders axis x: ['r 6.5000 c(y 22.7500, z 60.0000) x 92.250..93.050', 'r 3.3000 c(y 22.7500, z 60.0000) x 88.250..90.450']
+  slot round top: r 3.3000 centre (y 22.7500, z 60.0000), x 88.2500..90.4500  (expect r 3.3 at (22.75, 60), x 88.25..90.45)
+  ray +z at (89.35, 22.75) in the slot: [63.3000..68.0000] (slot top expect 63.3 = 60 + 3.3)
+  vertices at x 88.25, z 52 (fork foot bottom): y [11.55, 18.25, 27.25, 33.95]
+  lead-in opening at z 52: candidates [18.25, 27.25]
+  lead-in width at z 52                                      measured     9.0000  expected     9.0000  ok
+  ray +y at (x 89.0, z 52.6) fork foot: [8.1291..18.8500, 26.6500..37.3709]
+  lead-in opening at z 52.6 (9.0 - 2*0.6)                    measured     7.8000  expected     7.8000  ok
+  ray +y at (x 89.0, z 52.01): [9.7500..18.2600, 27.2400..35.7500]
+  lead-in opening at z 52.01 (9.0 - 2*0.01)                  measured     8.9800  expected     8.9800  ok
+  ray +y at (x 83.3, z 55) through the plate: [0.8867..5.3628, 9.9009..16.2500, 29.2500..35.5991, 40.1372..44.6133]
+  notch y0                                                   measured    16.2500  expected    16.2500  ok
+  notch y1                                                   measured    29.2500  expected    29.2500  ok
+  ray +z at (83.3, 22.75): [57.5000..68.0000]
+  notch top z                                                measured    57.5000  expected    57.5000  ok
+  ray +x at (y 22.75, z 55) through the notch: [] (expect plate absent)
+  concho cylinder r 6.5000 centre (y 22.7500, z 60.0000) x 92.2500..93.0500
+  ray +x at (y 22.75, z 66): [88.2500..93.4500]
+  concho outer face x                                        measured    93.4500  expected    93.4500  ok
+  cone face: apex (99.5500, 22.7500, 60.0000) axis (1.000,0.000,0.000) semi-angle -45.0000 deg, x 93.0500..93.4500, radius from the surface at x 93.0500: 6.5000, at x 93.4500: 6.1000
+  concho chamfer: radius at x 93.45                          measured     6.1000  expected     6.1000  ok
+  concho chamfer: x where it meets r 6.5                     measured    93.0500  expected    93.0500  ok
+  cone face: apex (88.2682, 22.7500, 60.0000) axis (1.000,0.000,0.000) semi-angle 42.5104 deg, x 90.4500..93.4500, radius from the surface at x 90.4500: 2.0000, at x 93.4500: 4.7500
+  lens cone radius at x 90.45 (surface)                      measured     2.0000  expected     2.0000  ok
+  lens cone radius at x 93.45 (surface)                      measured     4.7500  expected     4.7500  ok
+  lens hole at x 90.4505: open z 57.9995..62.0005 -> r 2.0005 (expect 2.0000 at x 90.45)
+  lens hole at x 91.4995: open z 57.0380..62.9620 -> r 2.9620 (expect 2.9625 at x 91.50)
+  lens hole at x 93.4495: open z 55.2505..64.7495 -> r 4.7495 (expect 4.7500 at x 93.45)
+  ray +x along the lens axis from x 85: [] (expect empty: clear line through fork slot, wall and concho)
+  rabbet faces in plane x 63.50: 1, ['y 11.550..33.950 z 52.000..53.000']
+  rabbet faces in plane x 90.95: 1, ['y 11.550..33.950 z 52.000..53.000']
+  ray +x at (y 18, z 52.5): [60.0000..63.5000, 88.2500..89.7500, 90.9500..100.0000] (rear wall 62.8..63.5, front wall 90.95..92.25 and fork foot 88.25..89.75, plate)
+  ray +x at (y 18, z 53.3) through the rabbet slopes: [60.0000..63.8000, 88.2500..89.7500, 90.6500..100.0000] (expect rear wall to 63.80, front wall from 90.65)
+  ray +z at (64.00, 18): [53.5000..63.3400]
+  ray +z at (90.00, 18): [53.6000..69.9623]
+  ray +z at (90.70, 18): [53.2500..69.8807]
+  piece brim         valid True solids 1 volume 3969.7496 bbox x 50.5249..104.5250  y -3.2504..48.7502  z 52.0000..59.8004
+  piece crown_outer  valid True solids 1 volume 12004.4502 bbox x 62.8000..92.2500  y 9.7500..35.7500  z 52.0000..70.5000
+  piece cavity       valid True solids 1 volume 12091.0604 bbox x 64.6000..90.4500  y 11.5500..33.9500  z 45.0000..68.6427
+  piece fork         valid True solids 1 volume 717.3379 bbox x 88.2500..90.4500  y 11.5500..33.9500  z 52.0000..68.3541
+  piece plate        valid True solids 1 volume 483.1826 bbox x 82.5500..84.0500  y 11.5500..33.9500  z 52.0000..68.0970
+References
+  board solids 99 (XIAO 38 + Sense board 61; the 4 Camer_Module solids are excluded, 4 excluded leaf solids seen); compound solids 99; bbox x 65.1600..89.5233  y 13.8486..31.6286  z 42.1000..50.6000
+  ref_board  placement identity True  solids 99  valid True  bbox x 65.1600..89.5233  y 13.8486..31.6286  z 42.1000..50.6000
+  ref_camera placement identity True  solids 2  valid True  bbox x 84.2500..90.0100  y 18.7500..26.7500  z 56.0000..64.0000
+  ref_tail   placement identity True  solids 1  valid True  bbox x 82.7500..87.7500  y 15.8500..28.3500  z 47.9500..48.2300
+  ref_leds   placement identity True  solids 2  valid True  bbox x 86.6500..95.2500  y 7.3500..38.1500  z 41.6000..47.4000
+  camera body bbox x 84.2500..90.0100  y 18.7500..26.7500  z 56.0000..64.0000
+  camera lens bbox x 86.3500..89.9100  y 22.0000..23.5000  z 59.2500..60.7500
+  camera body planar faces normal x at: 84.2500(64.00), 86.3500(19.18), 88.2500(15.22), 88.8500(3.11), 89.0000(3.10), 89.7500(3.11), 90.0100(10.80)
+  camera lens planar faces normal x at: 86.3500(1.77)
+  camera back face x (body x min)                            measured    84.2500  expected    84.2500  ok
+  camera collar front face x (planar face near 88.25)        measured    88.2500  expected    88.2500  ok
+  lens tip x (max x of camera)                               measured    90.0100  expected    90.0100  ok
+  camera cylinders axis x: ['r 0.750 (y 22.7500, z 60.0000)', 'r 2.650 (y 22.7500, z 60.0000)', 'r 3.000 (y 22.7500, z 60.0000)', 'r 3.160 (y 22.7500, z 60.0000)', 'r 3.250 (y 22.7500, z 60.0000)', 'r 3.925 (y 22.7500, z 60.0000)']
+  lens axis y (mean of cylinder centres)                     measured    22.7500  expected    22.7500  ok
+  lens axis z (mean of cylinder centres)                     measured    60.0000  expected    60.0000  ok
+  axis spread: y 22.7500..22.7500  z 60.0000..60.0000
+  flex edge z (camera body z min)                            measured    56.0000  expected    56.0000  ok

@@ -1,0 +1,254 @@
+[
+ {
+  "doc": "spoide_legs",
+  "obj": "G_EndLegs_Shape",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/legs__G_EndLegs_Shape.brep",
+  "placement": [
+   [
+    -9.970204691614226,
+    -0.0,
+    42.16027162514126
+   ],
+   [
+    0.0,
+    -0.6574193706655362,
+    0.0,
+    0.7535248974478085
+   ]
+  ],
+  "sig": "36b2e580ae74"
+ },
+ {
+  "doc": "spoide_legs",
+  "obj": "G_MidLegs_Shape",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/legs__G_MidLegs_Shape.brep",
+  "placement": [
+   [
+    -12.361590397492336,
+    -0.0,
+    24.720195033930523
+   ],
+   [
+    0.0,
+    -0.607017531766599,
+    0.0,
+    0.7946884396592075
+   ]
+  ],
+  "sig": "e680d9348ea0"
+ },
+ {
+  "doc": "spoide_legs",
+  "obj": "G_EndLegs_Mirror_Shape",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/legs__G_EndLegs_Mirror_Shape.brep",
+  "placement": [
+   [
+    -9.970204691614226,
+    -0.0,
+    42.16027162514126
+   ],
+   [
+    0.0,
+    -0.6574193706655362,
+    0.0,
+    0.7535248974478085
+   ]
+  ],
+  "sig": "95bea7b12d45"
+ },
+ {
+  "doc": "spoide_legs",
+  "obj": "G_MidLegs_Mirror_Shape",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/legs__G_MidLegs_Mirror_Shape.brep",
+  "placement": [
+   [
+    -12.361590397492336,
+    -0.0,
+    24.720195033930523
+   ],
+   [
+    0.0,
+    -0.607017531766599,
+    0.0,
+    0.7946884396592075
+   ]
+  ],
+  "sig": "50873610410b"
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg1_B_G",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/asm__Leg1_B_G.brep",
+  "placement": [
+   [
+    1.175204288785892,
+    55.0,
+    24.954723672448946
+   ],
+   [
+    0.0,
+    -0.09228151561079306,
+    0.0,
+    0.9957329571107782
+   ]
+  ],
+  "sig": "36b2e580ae74",
+  "src": "G_EndLegs_Mirror_Shape",
+  "fit": 1.9831653811696786e-13,
+  "current_check_max": 2.051057638235116e-13
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg1_A_G",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/asm__Leg1_A_G.brep",
+  "placement": [
+   [
+    1.175204288785892,
+    55.0,
+    24.954723672448946
+   ],
+   [
+    0.0,
+    -0.09228151561079306,
+    0.0,
+    0.9957329571107782
+   ]
+  ],
+  "sig": "50862be39c4f",
+  "src": "G_EndLegs_Mirror_Shape",
+  "fit": 3.538474288117394e-13,
+  "current_check_max": 3.4990171833002054e-13
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg2_B_G",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/asm__Leg2_B_G.brep",
+  "placement": [
+   [
+    14.73847882846863,
+    55.0,
+    30.258250124633918
+   ],
+   [
+    0.0,
+    0.07203149829152367,
+    0.0,
+    0.9974023577543208
+   ]
+  ],
+  "sig": "e680d9348ea0",
+  "src": "G_MidLegs_Shape",
+  "fit": 6.978759846633744e-13,
+  "current_check_max": 6.919001101023959e-13
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg2_A_G",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/asm__Leg2_A_G.brep",
+  "placement": [
+   [
+    14.73847882846863,
+    55.0,
+    30.258250124633918
+   ],
+   [
+    0.0,
+    0.07203149829152367,
+    0.0,
+    0.9974023577543208
+   ]
+  ],
+  "sig": "d63781c98c11",
+  "src": "G_MidLegs_Mirror_Shape",
+  "fit": 2.7484530613007538e-11,
+  "current_check_max": 2.7476159548965455e-11
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg3_B_G",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/asm__Leg3_B_G.brep",
+  "placement": [
+   [
+    132.56227269534008,
+    55.0,
+    27.966487843162597
+   ],
+   [
+    0.0,
+    0.3212406366232863,
+    0.0,
+    0.9469975994593998
+   ]
+  ],
+  "sig": "50873610410b",
+  "src": "G_MidLegs_Mirror_Shape",
+  "fit": 3.2727281393827116e-12,
+  "current_check_max": 3.2787183054694343e-12
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg3_A_G",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/asm__Leg3_A_G.brep",
+  "placement": [
+   [
+    132.56227269534008,
+    55.0,
+    27.966487843162597
+   ],
+   [
+    0.0,
+    0.3212406366232863,
+    0.0,
+    0.9469975994593998
+   ]
+  ],
+  "sig": "f1bd29970e39",
+  "src": "G_MidLegs_Shape",
+  "fit": 1.630427322752055e-11,
+  "current_check_max": 1.6290282790281075e-11
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg4_B_G",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/asm__Leg4_B_G.brep",
+  "placement": [
+   [
+    168.73148294487137,
+    55.0,
+    15.48534193517044
+   ],
+   [
+    0.0,
+    0.02358347856554721,
+    0.0,
+    0.9997218710915293
+   ]
+  ],
+  "sig": "95bea7b12d45",
+  "src": "G_EndLegs_Shape",
+  "fit": 5.430424836358013e-13,
+  "current_check_max": 5.512690991555048e-13
+ },
+ {
+  "doc": "spoide_assembly",
+  "obj": "Leg4_A_G",
+  "brep": "/home/null/Projects/spider-bot/docs/handoff-2026-12-09/breps/stage/6-g-spotface/asm__Leg4_A_G.brep",
+  "placement": [
+   [
+    168.73148294487137,
+    55.0,
+    15.48534193517044
+   ],
+   [
+    0.0,
+    0.02358347856554721,
+    0.0,
+    0.9997218710915293
+   ]
+  ],
+  "sig": "000d1df0ad2a",
+  "src": "G_EndLegs_Shape",
+  "fit": 5.090680442690987e-13,
+  "current_check_max": 5.225750785540667e-13
+ }
+]

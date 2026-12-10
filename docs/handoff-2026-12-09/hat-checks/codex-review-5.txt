@@ -1,0 +1,7 @@
+FIXED — Each `save()` or `saveAs()` is recorded immediately after it returns. Success logging runs after the loop, so a console error cannot interrupt the pair.
+
+FIXED — The exclusive per-`OUTDIR` lock covers the clash check, backup moves, installation, and rollback. A competing export cannot enter backup cleanup while the first holds the lock.
+
+No new defects found within the requested scope.
+
+VERDICT: PASS

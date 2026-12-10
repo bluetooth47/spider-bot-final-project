@@ -1,0 +1,240 @@
+{
+ "C10": {
+  "board_top_z": 50.6,
+  "clear_front_wall": 0.3266586855864375,
+  "clear_rear_wall": 0.584979735081475,
+  "clear_side_wall": 11.821399955412502,
+  "led1": {
+   "board": 0.8778859493945141,
+   "floor": 2.0,
+   "overlap_base": 0.0,
+   "ribs": 1.0204591567825296
+  },
+  "led2": {
+   "board": 0.899610190899717,
+   "floor": 2.0,
+   "overlap_base": 0.0,
+   "ribs": 1.0204591567825338
+  },
+  "pass": true,
+  "plug_margins": [
+   0.3062740529271615,
+   0.3437259470728371,
+   0.210000014901226,
+   3.289999985098774
+  ],
+  "rib_contact_area": 55.1332,
+  "sd_margins": [
+   0.18299999999999983,
+   1.8369999999999997,
+   8.050000000000004,
+   0.5
+  ],
+  "shell_internals_to_board": 2.212488616130419,
+  "usb_margins": [
+   2.0112740529271598,
+   2.0487259470728354,
+   1.3600000149011393,
+   4.439999985098694
+  ]
+ },
+ "C11": {
+  "front lip front (locating) face x 90.85": [
+   0.09999999999999964,
+   0.10000000000000142,
+   0.10000000000000853,
+   0.10000000000000853
+  ],
+  "front lip inner face x 89.85": [
+   0.09999999999999432
+  ],
+  "lip ends y 11.65": [
+   0.09999999999999432,
+   0.09999999999999964
+  ],
+  "lip ends y 33.85": [
+   0.09999999999999432,
+   0.09999999999999432
+  ],
+  "lip tops z 53.5": [
+   0.09999999999999432,
+   0.09999999999999432
+  ],
+  "overlap": 0.43199999999998484,
+  "overlap_pieces": 6,
+  "pass": true,
+  "rear lip rear (locating) face x 63.60": [
+   0.09999999999999432,
+   0.09999999999999964,
+   0.10000000000000142,
+   0.10000000000000142
+  ],
+  "seat_contact_front": 37.0,
+  "seat_contact_rear": 21.92,
+  "shift_+x": 0.10001953125,
+  "shift_+y": 0.10001953125,
+  "shift_-x": 0.10001953125,
+  "shift_-y": 0.10001953125
+ },
+ "C12": {
+  "Hat_Base": {
+   "sampled": 493,
+   "stl_vertex_to_cad_max": 3.75048442793404e-06,
+   "unmatched": 0
+  },
+  "Hat_Shell": {
+   "sampled": 4000,
+   "stl_vertex_to_cad_max": 0.0009666873404288118,
+   "unmatched": 2
+  },
+  "pass": true
+ },
+ "C3": {
+  "collar_bearing_area": 8.8796,
+  "lateral_+y": 0.14,
+  "lateral_-y": 0.14,
+  "overlap_nominal_mm3": 0.0,
+  "overlap_plus_x_0.02": 0.1778845929358831,
+  "pass": true,
+  "play_free_travel": 0.2,
+  "ribbon_L": {
+   "0.3": 8.368159022157235,
+   "0.5": 8.536137056289203,
+   "0.75": 8.757794697379333,
+   "1.0": 8.993710237753481,
+   "1.2": 9.193752903714508
+  },
+  "ribbon_plate_clear_r0.50": 1.5074813431681342,
+  "ribbon_plate_clear_r0.69": 1.5074813431681342,
+  "ribbon_r_at_8.7": 0.6862778839566113,
+  "seeed_flex_length": 9.26260867745991,
+  "slot_round_top_r_3.3": 0.1399999999999995,
+  "slot_side_y_19.45": 0.14000000000000057,
+  "slot_side_y_26.05": 0.14000000000000057,
+  "slot_top_vertical": 0.1400000000000574
+ },
+ "C4": {
+  "brim_front_angle_from_centre": 23.129476217239414,
+  "brim_front_angle_from_disc_edge": 20.579833758061195,
+  "clear_half_angle_ahead": 20.579834415429364,
+  "clear_half_angle_everything": 20.579834415429364,
+  "clear_half_angle_lens": 49.262640227052856,
+  "cone66_overlap": 72.49354865675468,
+  "cone90_overlap": 202.54648307920763,
+  "margin_at_90.45": 0.8104583333333153,
+  "margin_at_93.45": 0.5595416666666031,
+  "min_dist_to_93.45": 0.4128063185123854,
+  "min_dist_to_94.00": 0.3959797974644432,
+  "overlap_to_93.45": 0.0,
+  "overlap_to_94.00": 0.0,
+  "pass": true
+ },
+ "C5": {
+  "max_overlap": {
+   "base_nonrib": 0,
+   "board": 0,
+   "camera": 0,
+   "mid_camera": 0,
+   "tail": 0
+  },
+  "midplay_min_dist": 0.09999999999999432,
+  "midplay_min_dist_dz": 8.75,
+  "pass": true,
+  "rib_engage_dz": 0.75
+ },
+ "C6": {
+  "base_ServoBar_A": 0.25,
+  "base_ServoBar_B": 0.25,
+  "base_body_contact_area": 1296.5452,
+  "d_base_Abdomen_Bowl": 63.30721232998886,
+  "d_base_Abdomen_Hourglass": 80.99293060317115,
+  "d_base_Abdomen_Lid": 76.7109020935095,
+  "d_base_ServoA1": 48.11499246596636,
+  "d_base_ServoA2": 23.18517845521142,
+  "d_base_ServoA3": 2.5,
+  "d_base_ServoA4": 2.5,
+  "d_base_ServoB1": 48.11499246596636,
+  "d_base_ServoB2": 23.18517845521142,
+  "d_base_ServoB3": 2.5,
+  "d_base_ServoB4": 2.5,
+  "d_shell_Abdomen_Bowl": 54.01658497810815,
+  "d_shell_Abdomen_Hourglass": 70.10073891620503,
+  "d_shell_Abdomen_Lid": 73.861039375429,
+  "d_shell_HalfA_placed": 14.0,
+  "d_shell_HalfB": 14.0,
+  "d_shell_ServoA1": 41.794104691222486,
+  "d_shell_ServoA2": 23.25073387077495,
+  "d_shell_ServoA3": 17.871076625531696,
+  "d_shell_ServoA4": 17.871075804681745,
+  "d_shell_ServoB1": 41.8044219727757,
+  "d_shell_ServoB2": 23.243539183744346,
+  "d_shell_ServoB3": 17.871076590880595,
+  "d_shell_ServoB4": 17.87107577003064,
+  "d_shell_ServoBar_A": 12.157855567983491,
+  "d_shell_ServoBar_B": 12.157859416147723,
+  "dome_base_overlap": 1604.253555440257,
+  "max_overlap_servos_abdomen": 0.0,
+  "pass": true
+ },
+ "C7": {
+  "guard_worst": 0.0014029035136828762,
+  "identity_worst": 0.0,
+  "min_base": 12.000000001008482,
+  "min_base_part": "Leg4_A_B",
+  "min_brim": 15.792245589818748,
+  "min_brim_part": "Leg4_A_B",
+  "min_shell": 15.792245589818748,
+  "min_shell_part": "Leg4_A_B",
+  "min_shell_pose": 83,
+  "pass": true,
+  "third_joint_worst": 4.0194366942304644e-14
+ },
+ "C9": {
+  "base_needs_support": 0,
+  "islands_base": 0,
+  "islands_shell": 0,
+  "pass": true,
+  "shell_extra_support": 0,
+  "support_inside_mm2": 327.63886915813515,
+  "support_outside_mm2": {
+   "0.0": 1405.753166523154,
+   "0.2": 991.5183438356147,
+   "1.0": 550.9578812897181
+  },
+  "thickness": {
+   "Hat_Base": {
+    "area_lt_0.8": 35.08843345959775,
+    "area_lt_1.2": 160.00329224907279,
+    "min": 0.0024461907269139717,
+    "unaccepted_lt_1.0_area": 5.001747754189433,
+    "unaccepted_lt_1.0_n": 37,
+    "unaccepted_lt_1.0_opposed_face_area": 0.0
+   },
+   "Hat_Shell": {
+    "area_lt_0.8": 110.64081258180538,
+    "area_lt_1.2": 167.43270881921842,
+    "min": 0.002541825715086334,
+    "unaccepted_lt_1.0_area": 135.95545681004825,
+    "unaccepted_lt_1.0_n": 1242,
+    "unaccepted_lt_1.0_opposed_face_area": 0.0
+   },
+   "brim_normal_min": 0.007668756570708691
+  }
+ },
+ "WEDGE": {
+  "max_height": 3.355480194091797,
+  "max_height_front": 2.938068389892578,
+  "max_height_left": 3.3548011779785156,
+  "max_height_rear": 2.9381866455078125,
+  "max_height_right": 3.355480194091797,
+  "note": "report only, not pass/fail",
+  "open_area_front": 23.922393569305168,
+  "open_area_left": 90.6637479253176,
+  "open_area_rear": 23.92380833986427,
+  "open_area_right": 90.66359231964881,
+  "outside_brim_edge_length": 7.757815126050422,
+  "outside_brim_max": 0.5770623670045492,
+  "outside_brim_places": 4,
+  "pass": null
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "rows": 177535,
+ "precheck_rejected": 5566,
+ "rules": [
+  {
+   "rule": "beta0 < 32.2",
+   "failure": "joint 6 not a peak",
+   "support": 8127,
+   "held": 0.99,
+   "counter_examples": 81,
+   "base_rate": 0.173,
+   "rows": 126912
+  },
+  {
+   "rule": "|bendB| < 45.4",
+   "failure": "joint 6 not a peak",
+   "support": 2752,
+   "held": 0.9902,
+   "counter_examples": 27,
+   "base_rate": 0.173,
+   "rows": 126912
+  },
+  {
+   "rule": "G > 48",
+   "failure": "sharp point (radius)",
+   "support": 11536,
+   "held": 0.99,
+   "counter_examples": 115,
+   "base_rate": 0.406,
+   "rows": 126912
+  },
+  {
+   "rule": "G/(|2-8|+|4-9|) > 0.645",
+   "failure": "sharp point (radius)",
+   "support": 10671,
+   "held": 0.9901,
+   "counter_examples": 106,
+   "base_rate": 0.406,
+   "rows": 126912
+  },
+  {
+   "rule": "G/(B68+F79) > 0.847",
+   "failure": "sharp point (radius)",
+   "support": 10230,
+   "held": 0.9901,
+   "counter_examples": 101,
+   "base_rate": 0.406,
+   "rows": 126912
+  },
+  {
+   "rule": "G/L > 4.59",
+   "failure": "sharp point (radius)",
+   "support": 3714,
+   "held": 0.99,
+   "counter_examples": 37,
+   "base_rate": 0.406,
+   "rows": 126912
+  }
+ ]
+}

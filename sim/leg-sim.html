@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spider leg simulator</title>
+<style>
+  :root {
+    --bg:#f3f2ee; --panel:#ffffff; --raised:#f7f6f2; --ink:#1f2328; --muted:#5d6670; --line:#e2e0da;
+    --accent:#2f6fb3; --accent-ink:#ffffff; --good:#1d7a45; --bad:#b3261e; --warn-bg:#fdf4e3; --warn-line:#e8c98c;
+    --canvas:#fbfbf9; --grid:#ecebe6; --body-fill:rgba(110,110,110,0.10); --body-stroke:#a9a9a9;
+    --servo:rgba(47,95,160,0.55); --reach:rgba(200,30,40,0.5); --ground:#b4ad9f; --label-bg:rgba(255,255,255,0.88); --hot:rgba(255,196,0,0.55); --band:rgba(29,122,69,0.08);
+    color-scheme: light;
+  }
+  [data-theme=dark] {
+    --bg:#15171a; --panel:#1d2024; --raised:#24282d; --ink:#e6e8eb; --muted:#9aa3ad; --line:#30353b;
+    --accent:#6aa5e8; --accent-ink:#0f1114; --good:#5cc489; --bad:#f07a70; --warn-bg:#2c2618; --warn-line:#6b5a2e;
+    --canvas:#191b1e; --grid:#24272b; --body-fill:rgba(200,200,200,0.07); --body-stroke:#5a6068;
+    --servo:rgba(120,165,230,0.55); --reach:rgba(240,110,110,0.55); --ground:#5d5a52; --label-bg:rgba(29,32,36,0.9); --hot:rgba(255,200,40,0.45); --band:rgba(92,196,137,0.10);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; color:var(--ink); background:var(--bg); display:flex; height:100vh; }
+  #side { width:384px; flex:0 0 384px; display:flex; flex-direction:column; background:var(--panel); border-right:1px solid var(--line); }
+  .head { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; padding:16px 16px 8px; }
+  h1 { font-size:17px; margin:0 0 2px; }
+  .sub { color:var(--muted); font-size:12px; }
+  .legpick { padding:0 16px 10px; display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; font-size:12px; color:var(--muted); }
+  .legpick .seg { display:flex; gap:0; }
+  .legpick .seg button { border-radius:0; margin-left:-1px; padding:4px 9px; }
+  .legpick .seg button:first-child { border-radius:6px 0 0 6px; margin-left:0; } .legpick .seg button:last-child { border-radius:0 6px 6px 0; }
+  .legpick .seg button[aria-checked=true] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; position:relative; }
+  .legpick input[type=number] { width:56px; }
+  .tabs { display:flex; gap:2px; padding:0 12px; border-bottom:1px solid var(--line); }
+  .tabs button { border:0; background:none; border-radius:0; padding:8px 7px; font-size:13px; white-space:nowrap; color:var(--muted); font-weight:600; border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .tabs button:hover { background:none; color:var(--ink); }
+  .tabs button[aria-selected=true] { color:var(--ink); border-bottom-color:var(--accent); }
+  #c-out .pairh { font-weight:600; margin:10px 0 4px; font-size:13px; }
+  #c-out .pairh.bad { color:var(--bad); } #c-out .pairh.warn { color:var(--ink); } #c-out .pairh.ok { color:var(--good); font-weight:500; margin:6px 0; }
+  #c-out button.coll { display:flex; gap:8px; align-items:flex-start; width:100%; text-align:left; margin:0 0 4px; padding:6px 8px; font-size:12px; line-height:1.35; background:var(--raised); border:1px solid var(--line); border-radius:6px; color:var(--ink); cursor:pointer; }
+  #c-out button.coll:hover { border-color:var(--muted); }
+  #c-out button.coll[aria-pressed=true] { border-color:var(--bad); box-shadow:inset 3px 0 0 var(--bad); }
+  #c-out button.coll .ic { color:var(--muted); font-weight:700; } #c-out button.coll.hit .ic { color:var(--bad); }
+  #c-out button.coll > span:nth-child(2) { flex:1; }
+  #c-out .sub2 { display:block; color:var(--muted); margin-top:1px; }
+  #c-out .go { color:var(--accent); font-weight:600; white-space:nowrap; }
+  #c-out details summary { cursor:pointer; color:var(--accent); margin:2px 0 6px; font-size:12px; }
+  .badge { display:inline-block; min-width:18px; padding:0 5px; margin-left:4px; border-radius:9px; background:var(--bad); color:#fff; font-size:11px; line-height:18px; text-align:center; }
+  .panes { flex:1; overflow-y:auto; padding:12px 16px 28px; }
+  fieldset { border:0; margin:0 0 20px; padding:0; }
+  legend { font-weight:600; font-size:13px; padding:0; margin-bottom:6px; }
+  .row { display:grid; grid-template-columns: 22px 1fr 68px 30px; gap:8px; align-items:center; margin:2px 0 8px; }
+  .lockbtn { width:30px; height:28px; padding:0; font-size:14px; line-height:1; opacity:0.55; }
+  .lockbtn[aria-pressed=true] { opacity:1; background:var(--warn-bg); border-color:var(--warn-line); }
+  .row.is-locked input { opacity:0.55; }
+  .row label { grid-column: 1 / span 4; font-size:12px; color:var(--muted); margin-bottom:-6px; }
+  .chip { width:20px; height:20px; border-radius:50%; color:#fff; font-weight:700; font-size:11px; display:flex; align-items:center; justify-content:center; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  input[type=number], select, textarea { font:inherit; color:var(--ink); background:var(--raised); border:1px solid var(--line); border-radius:6px; padding:3px 6px; }
+  input[type=number] { width:68px; }
+  input[type=checkbox] { accent-color:var(--accent); }
+  .locked { background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:8px; padding:8px 10px; font-size:12px; margin:0 0 8px; }
+  .hint { color:var(--muted); font-size:12px; margin:0 0 8px; }
+  #status { display:flex; gap:8px; flex-wrap:wrap; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--line); }
+  .stat { display:flex; flex-direction:column; padding:4px 10px; border-radius:8px; background:var(--raised); min-width:70px; }
+  .stat .k { font-size:11px; color:var(--muted); }
+  .stat .v { font-weight:600; font-variant-numeric:tabular-nums; }
+  .stat.good .v { color:var(--good); } .stat.bad .v { color:var(--bad); }
+  .stat button { padding:0 6px; font-size:12px; margin-left:4px; }
+  #rulemsg { padding:6px 14px; font-size:13px; background:var(--warn-bg); border-bottom:1px solid var(--warn-line); }
+  #rulemsg:empty { display:none; }
+  #stage { flex:1; position:relative; min-height:0; display:flex; }
+  #stage[hidden] { display:none; }
+  #cv { flex:1; width:100%; min-height:0; background:var(--canvas); cursor:grab; }
+  #legend { position:absolute; left:12px; bottom:10px; font-size:12px; color:var(--muted); background:var(--label-bg); padding:3px 8px; border-radius:6px; pointer-events:none; }
+  #main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  #bar { display:flex; gap:10px; align-items:center; padding:8px 14px; background:var(--panel); border-top:1px solid var(--line); }
+  #bar input[type=range] { flex:1; }
+  #bar .lbl { color:var(--muted); font-size:13px; }
+  button { font:inherit; color:var(--ink); padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:var(--raised); cursor:pointer; }
+  button:hover { border-color:var(--muted); }
+  button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  textarea { width:100%; height:90px; font:12px monospace; margin-top:8px; }
+  .opts label { display:block; margin:4px 0; font-size:13px; }
+  table td { padding:3px 0; }
+  #lower { flex:1; display:flex; border-top:1px solid var(--line); min-height:0; }
+  #lower[hidden] { display:none; }
+  .view2 { flex:1; position:relative; display:flex; min-width:0; }
+  .view2[hidden] { display:none; }
+  .view2 + .view2 { border-left:1px solid var(--line); }
+  .view2 canvas { flex:1; width:100%; min-height:0; background:var(--canvas); cursor:grab; }
+  .view2 .legend2 { position:absolute; left:10px; bottom:8px; font-size:12px; color:var(--muted); background:var(--label-bg); padding:3px 8px; border-radius:6px; pointer-events:none; }
+  .view2 .vtitle { position:absolute; left:10px; top:8px; font-size:12px; font-weight:600; color:var(--ink); background:var(--label-bg); padding:3px 8px; border-radius:6px; pointer-events:none; }
+  .view2 .vbtn { position:absolute; right:10px; top:8px; font-size:12px; padding:2px 8px; }
+  .view2 .vbtn button[aria-pressed=true] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
+  .num { text-align:right; padding-right:10px; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<div id="side">
+  <header class="head">
+    <div><h1>Spider leg simulator</h1>
+    <div class="sub">One side of the spider: four legs, each set separately; the other side mirrors it. Front is to the right. Millimetres and degrees. In the 3D view, click Side or Top to drag joints; scroll to zoom.</div></div>
+    <button id="b-theme" aria-label="Switch between light and dark">Dark</button>
+  </header>
+  <div class="legpick">
+    <span>Editing leg</span>
+    <div class="seg" role="radiogroup" aria-label="Which leg you are editing" id="legseg"></div>
+    <label title="Where this leg is in its turn when leg 1 is at 0°: the gait timing">starts at <input type="number" id="phase" step="5" aria-label="This leg's timing offset in degrees"> °</label>
+    <button id="b-copyleg">Copy this leg</button><select id="copyto" aria-label="Leg to copy this one onto"></select>
+    <span>show</span><span id="legshow" style="display:flex;gap:8px"></span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="shape">Shape</button>
+    <button role="tab" data-tab="rules">Rules<span id="rulebadge"></span></button>
+    <button role="tab" data-tab="angles">Angles</button>
+    <button role="tab" data-tab="side">Sideways</button>
+    <button role="tab" data-tab="save">View &amp; save</button>
+  </nav>
+  <div class="panes">
+  <section data-pane="shape">
+  <fieldset><legend>Bars</legend><div id="g-L"></div></fieldset>
+  <fieldset><legend>Bends</legend><div id="g-K"></div>
+    <div class="hint">A bend turns the second part of the bar away from a straight line. 0° = straight; positive = turns anticlockwise in this view.</div>
+  </fieldset>
+  <fieldset><legend>Horn (E)</legend>
+    <div class="locked">Maximum horn length: <input type="number" id="emax" step="0.01" value="6.5"> mm.
+    Set by the servo spacing, so neighbouring horns never hit. The E slider cannot go past it.</div>
+    <div id="g-E"></div>
+  </fieldset>
+  <fieldset><legend>Top pivot on the body (joint 2)</legend><div id="g-P"></div></fieldset>
+  
+  
+  </section>
+  <section data-pane="rules" hidden>
+  <fieldset><legend>The six rules</legend>
+    <label class="opts" style="font-size:13px;display:block"><input type="checkbox" id="o-lock" checked> Don't let me break a rule (a change that breaks one is undone)</label>
+    <div id="rulelist" style="font-size:12px;margin-top:6px"></div>
+  </fieldset>
+  <fieldset><legend>Pair two settings</legend>
+    <div class="hint">Paired settings change together. "Same amount" keeps the gap between them; "keep equal" copies the value.</div>
+    <select id="pa"></select> with <select id="pb"></select>
+    <select id="pm"><option value="delta">same amount</option><option value="equal">keep equal</option><option value="mirror">opposite amount</option></select>
+    <button id="b-pair">Pair</button>
+    <div id="pairs" style="margin-top:6px;font-size:13px"></div>
+  </fieldset>
+  </section>
+  <section data-pane="angles" hidden>
+  <fieldset><legend>Angles (at the horn angle shown)</legend>
+    <div class="hint">Bar angle: measured from straight forward (0°), up is positive. Joint angle: the inside angle between two bars meeting there. Range: lowest to highest over a full turn.</div>
+    <label class="opts" style="font-size:13px;display:block;margin-bottom:6px"><input type="checkbox" id="o-angles"> show bar angles on the drawing</label>
+    <table id="angtab" style="width:100%;font-size:12px;border-collapse:collapse"></table>
+  </fieldset>
+  </section>
+  <section data-pane="side" hidden>
+  <fieldset><legend>How far out each joint sits</legend>
+    <div class="hint">Distance from the body side (the servo horn face) out to each joint, in mm. Bars run straight from joint to joint, so from above they go diagonally. The motion is unchanged: every pin still points straight out of the body, and the lengths on the Shape tab are the lengths seen from the side. You can also drag a joint up or down in the 3D view when it is on Top.</div>
+    <label class="opts" style="font-size:13px;display:block;margin:0 0 4px"><input type="checkbox" id="o-real" checked> real part sizes in 3D (bars, forks, horns, posts)</label>
+    <label class="opts" style="font-size:13px;display:block;margin-bottom:8px"><input type="checkbox" id="o-nb" checked> the other three legs (all views)</label>
+    <div id="g-O"></div>
+  </fieldset>
+  <fieldset><legend>Jogs: where a bar steps out</legend>
+    <div class="hint">A bar can stay at its first joint's distance out, step across, then run at its second joint's distance. Each row: how far along the bar (seen from the side) the step starts and ends, in %. 0 and 100 is a straight slant end to end; 30 and 45 keeps it flat for the first 30%, steps out by 45% and runs flat from there.</div>
+    <div id="g-J"></div>
+  </fieldset>
+  <fieldset><legend>Collisions</legend>
+    <div class="hint">Every part of every leg against every part of the others, over the whole turn. Bars are square, the fork knuckles at joints 6, 7, 8 and 9 are as wide as a fork end, and each horn has its real shape (hub, boss and thickness). It runs by itself after each change.</div>
+    <div class="row"><label>bar size (wide and thick)</label><span></span><span></span><input type="number" id="c-bar" step="0.1" min="1" aria-label="Bar size in mm"><span></span></div>
+    <div class="row"><label>fork end, across (knuckle at joints 6, 7, 8, 9)</label><span></span><span></span><input type="number" id="c-fork" step="0.1" min="1" aria-label="Fork end across in mm"><span></span></div>
+    <div class="row"><label>horn thickness</label><span></span><span></span><input type="number" id="c-horn" step="0.1" min="0.5" aria-label="Horn thickness in mm"><span></span></div>
+    <div class="row"><label>horn hub radius / boss radius</label><span></span><input type="number" id="c-hub" step="0.01" min="0.5" aria-label="Horn hub radius in mm"><input type="number" id="c-boss" step="0.01" min="0.5" aria-label="Horn boss radius in mm"><span></span></div>
+    <div class="row"><label>this leg's horn sits out on a post (0 = flat on the servo); post radius</label><span></span><input type="number" id="c-post" step="0.5" min="0" aria-label="This leg's horn post length in mm"><input type="number" id="c-postr" step="0.1" min="0.5" aria-label="Post radius in mm"><span></span></div>
+    <div class="row"><label>flag anything closer than (mm)</label><span></span><span></span><input type="number" id="c-margin" step="0.1" min="0" aria-label="Warning gap in mm"><span></span></div>
+    <label class="opts" style="font-size:13px;display:block;margin:2px 0 4px"><input type="radio" name="c-timing" value="any" id="c-any"> any timing (the servos drift: every leg can be at any angle)</label>
+    <label class="opts" style="font-size:13px;display:block;margin-bottom:8px"><input type="radio" name="c-timing" value="set" id="c-set"> only the timing offsets as set ("starts at")</label>
+    <div id="c-out" style="font-size:12px"></div>
+  </fieldset>
+  <fieldset><legend>Bar lengths in 3D</legend>
+    <div class="hint">Seen from the side (what the Shape tab sets), how far the bar steps out, and its true length end to end.</div>
+    <table id="bartab" style="width:100%;font-size:12px;border-collapse:collapse"></table>
+  </fieldset>
+  </section>
+  <section data-pane="save" hidden>
+  <fieldset><legend>Save / load</legend>
+    <div id="presets-row" style="margin-bottom:6px;font-size:13px">Optimiser presets:
+      <select id="presets" style="max-width:100%"><option value="">(no presets.js found; run optimise.py)</option></select></div>
+    <button id="b-copy" class="primary">Copy this leg</button> <button id="b-copyall">Copy all four</button> <button id="b-load">Load from box</button> <button id="b-reset">Reset</button>
+    <textarea id="io" spellcheck="false" placeholder="settings JSON appears here"></textarea>
+    <div class="hint" style="margin-top:6px">Settings are also kept in this browser automatically.</div>
+  </fieldset>
+  <fieldset class="opts"><legend>Show</legend>
+    <label><input type="checkbox" id="o-path" checked> foot path</label>
+    <label hidden><input type="checkbox" id="o-body" checked> body side and neighbouring servos</label>
+    <label hidden><input type="checkbox" id="o-ghost"> ghost poses every 30°</label>
+    <label><input type="checkbox" id="o-labels" checked> joint numbers</label>
+    <select id="o-servo" hidden aria-hidden="true"><option value="0">1</option><option value="1">2</option><option value="2" selected>3</option><option value="3">4</option></select>
+  </fieldset>
+  </section>
+  </div>
+</div>
+
+<div id="main">
+  <div id="status" aria-live="polite"></div>
+  <div id="rulemsg" role="status"></div>
+  <div id="stage" hidden><canvas id="cv" aria-label="Leg drawing"></canvas>
+    <div id="legend">grey: body side · blue boxes: servos · red dashed: horn reach at the maximum</div></div>
+  <div id="lower">
+    <div class="view2" id="w-top" hidden><canvas id="cvt" tabindex="0" aria-label="Leg seen from above. Drag a joint up or down to set how far out it sits."></canvas>
+      <div class="vtitle">From above</div>
+      <div class="legend2">front → right · outward ↓ · drag a joint up or down · double-click: fit</div></div>
+    <div class="view2" id="w-3d"><canvas id="cv3" tabindex="0" aria-label="3D view. Middle-drag pans, Shift and middle-drag orbits, scroll zooms, double middle-click fits. Arrow keys orbit, plus and minus zoom, F fits."></canvas>
+      <div class="vtitle">3D</div><div class="vbtn" style="padding:0;border:0;display:flex;gap:4px"><button id="b-3dreset" title="Home view (corner)">⌂ Home</button><button id="b-3dfront" title="Side view, as the main drawing">Side</button><button id="b-3dtop" title="Looking down">Top</button><button id="b-3dside" title="Looking from the front">Front</button></div>
+      <div class="legend2">middle-drag: pan · Shift + middle-drag: orbit · scroll: zoom · double middle-click: fit</div></div>
+  </div>
+  <div id="bar">
+    <button id="b-play" class="primary">Pause</button>
+    <button id="b-dir" title="Which way the horn turns">Turning: ↺</button>
+    <span class="lbl">Horn angle</span><input type="range" id="theta" min="0" max="360" step="1" value="0"><span id="thv" style="width:42px">0°</span>
+    <span class="lbl">Speed</span><input type="range" id="speed" min="5" max="180" value="60" style="flex:0 0 110px">
+  </div>
+</div>
+
+<script src="presets.js"></script>
+<script>
+"use strict";
+// ---------------------------------------------------------------- parameters
+const COL_LIGHT = { A:"#6b6b6b", B:"#1e8449", D:"#2471a3", E:"#d0141e", F:"#8e44ad", G:"#e67e22" };
+const COL_DARK = { A:"#8d939a", B:"#3fb36d", D:"#4a9ad8", E:"#e8434b", F:"#b06fd0", G:"#f0913a" };   // brighter, for the dark canvas
+const COL = Object.assign({}, COL_LIGHT);
+const DEFAULTS = {
+  E: 6.5,                          // horn: joint 1 to joint 4 (sketch says 6.68; 6.5 for clearance)
+  p2x: 0.0, p2z: 25.0,             // joint 2 relative to the shaft: directly above it, 25 mm (set by the body)
+  B26: 19.09, B68: 14.00, bendB: 0, // bar B: 2-6, then 6-8, bent at 6
+  D: 30.86,                        // bar D: 6-7
+  F47: 8.20, F79: 14.87, bendF: 0,  // bar F: 4-7, then 7-9, bent at 7
+  G: 38.64, Gfoot: 36.86, bendG: 0  // bar G: 8-9, then on to the foot, bent at 9
+};
+const SPEC = {
+  E:     ["g-E", "E", "horn length (joint 1 → 4)", 1, 20, 0.05],
+  p2x:   ["g-P", "A", "joint 2, forward of the shaft", -40, 40, 0.1],
+  p2z:   ["g-P", "A", "joint 2, above the shaft", 0, 60, 0.1],
+  B26:   ["g-L", "B", "B: joint 2 → 6", 4, 80, 0.05],
+  B68:   ["g-L", "B", "B: joint 6 → 8", 0, 80, 0.05],
+  D:     ["g-L", "D", "D: joint 6 → 7", 4, 80, 0.05],
+  F47:   ["g-L", "F", "F: joint 4 → 7", 2, 80, 0.05],
+  F79:   ["g-L", "F", "F: joint 7 → 9", 0, 80, 0.05],
+  G:     ["g-L", "G", "G: joint 8 → 9", 2, 90, 0.05],
+  Gfoot: ["g-L", "G", "G: joint 9 → foot", 0, 120, 0.05],
+  bendB: ["g-K", "B", "bend in B at joint 6", -180, 180, 0.5],
+  bendF: ["g-K", "F", "bend in F at joint 7", -180, 180, 0.5],
+  bendG: ["g-K", "G", "bend in G at joint 9 (toward the foot)", -180, 180, 0.5],
+};
+let P = Object.assign({}, DEFAULTS);
+try { Object.assign(P, JSON.parse(localStorage.getItem("spiderLeg") || "{}")); } catch (e) {}
+if (!["2", "3"].includes(localStorage.getItem("spiderLegVer"))) {   // 2026-12-07: E 6.5 for clearance, joint 2 above joint 1
+  P.E = 6.5; P.p2x = 0; localStorage.setItem("spiderLegEmax", "6.5"); localStorage.setItem("spiderLegVer", "2");
+}
+const emaxEl = document.getElementById("emax");
+emaxEl.value = localStorage.getItem("spiderLegEmax") || "6.5";
+
+// ---------------------------------------------------------------- the six hard rules (rule mining, 2026-12-07)
+// r = distance from joint 1 to joint 2; the gap 2-to-4 swings between r - E and r + E as the horn turns.
+const poly = a => 2 * Math.max(...a) < a.reduce((x, y) => x + y, 0);   // a closed loop: longest side shorter than the rest together
+const R2 = Q => Math.hypot(Q.p2x, Q.p2z);
+const S28 = Q => Math.sqrt(Q.B26 ** 2 + Q.B68 ** 2 + 2 * Q.B26 * Q.B68 * Math.cos(Q.bendB * Math.PI / 180));
+const RULES = [
+  { name: "rule 1", text: "knee loop 6-7-9-8: longest of D, B68, F79, G shorter than the other three", ok: Q => poly([Q.D, Q.B68, Q.F79, Q.G]) },
+  { name: "rule 2", text: "top loop 2-6-7-4 closes at every horn angle (D, B26, F47 and the gap 2-to-4)", ok: Q => poly([Q.D, Q.B26, Q.F47, Math.abs(R2(Q) - Q.E)]) && poly([Q.D, Q.B26, Q.F47, R2(Q) + Q.E]) },
+  { name: "rule 3", text: "joint 2 farther from the shaft than the horn length", ok: Q => R2(Q) > Q.E },
+  { name: "rule 4", text: "knee can peak: D + F47 longer than p2z + E, and longer than B26", ok: Q => Q.D + Q.F47 > R2(Q) + Q.E && Q.D + Q.F47 > Q.B26 },
+  { name: "rule 5", text: "no sharp point: G shorter than D + p2z + E, and shorter than p2z + span 2-to-8", ok: Q => Q.G < Q.D + R2(Q) + Q.E && Q.G < R2(Q) + S28(Q) },
+  { name: "rule 6", text: "no sharp point: D shorter than B26 + p2z + E", ok: Q => Q.D < Q.B26 + R2(Q) + Q.E },
+];
+const ruleFails = Q => RULES.filter(r => !r.ok(Q)).length;
+function ruleList() {
+  const nf = ruleFails(P); document.getElementById("rulebadge").innerHTML = nf ? `<span class="badge" aria-label="${nf} broken">${nf}</span>` : "";
+  document.getElementById("rulelist").innerHTML = RULES.map(r => { const ok = r.ok(P);
+    return `<div style="margin:0 0 6px;color:${ok ? "var(--good)" : "var(--bad)"}">${ok ? "✓" : "✗"} <b>${r.name}</b> <span style="color:var(--muted)">${r.text}</span></div>`; }).join("");
+}
+let PAIRS = []; try { PAIRS = JSON.parse(localStorage.getItem("spiderLegPairs") || "[]"); } catch (e) {}
+let HOT = null;   // the setting under the pointer or keyboard: its part is lit on the drawing
+const HOT_PART = { E: [[1, 4]], p2x: [[1, 2]], p2z: [[1, 2]], B26: [[2, 6]], B68: [[6, 8]], D: [[6, 7]], F47: [[4, 7]], F79: [[7, 9]], G: [[8, 9]], Gfoot: [[9, "foot"]],
+  bendB: [[2, 6], [6, 8]], bendF: [[4, 7], [7, 9]], bendG: [[8, 9], [9, "foot"]] };
+let LOCKS = new Set(); try { LOCKS = new Set(JSON.parse(localStorage.getItem("spiderLegLocks") || "[]")); } catch (e) {}
+if (localStorage.getItem("spiderLegVer") === "2") {   // 2026-12-07: joint 2 fixed 25 mm above the shaft, locked
+  P.p2x = 0; P.p2z = 25; LOCKS.add("p2x"); LOCKS.add("p2z"); localStorage.setItem("spiderLegLocks", JSON.stringify([...LOCKS]));
+  localStorage.setItem("spiderLeg", JSON.stringify(P)); localStorage.setItem("spiderLegVer", "3");
+}
+const inputs = {};
+for (const [k, [grp, letter, label, mn, mx, st]] of Object.entries(SPEC)) {
+  const g = document.getElementById(grp);
+  const row = document.createElement("div"); row.className = "row";
+  row.innerHTML = `<label>${label}</label><span class="chip" style="background:${COL[letter]}">${letter}</span>
+    <input type="range" min="${mn}" max="${mx}" step="${st}"><input type="number" step="${st}">
+    <button class="lockbtn" aria-pressed="false" aria-label="Lock ${k}" title="Lock ${k}: it keeps its value, even when you drag a joint">🔓</button>`;
+  g.appendChild(row);
+  const lb = row.querySelector(".lockbtn");
+  const showLock = () => { const on = LOCKS.has(k); lb.textContent = on ? "🔒" : "🔓"; lb.setAttribute("aria-pressed", String(on)); row.classList.toggle("is-locked", on);
+    row.querySelectorAll("input").forEach(el => el.disabled = on); };
+  lb.onclick = () => { LOCKS.has(k) ? LOCKS.delete(k) : LOCKS.add(k); localStorage.setItem("spiderLegLocks", JSON.stringify([...LOCKS])); showLock(); };
+  const [r, n] = row.querySelectorAll("input");
+  const set = (v, seen) => { const top = !seen, snap = top ? Object.assign({}, P) : null, before = top ? ruleFails(P) : 0; v = +v; if (k === "E") v = Math.min(v, +emaxEl.value); const old = P[k]; P[k] = v; r.value = v; n.value = +v.toFixed(2);
+    seen = seen || new Set([k]);
+    for (const pr of PAIRS) {           // paired settings follow (each one once, so chains work and never loop)
+      const other = pr.a === k ? pr.b : pr.b === k ? pr.a : null;
+      if (!other || seen.has(other) || LOCKS.has(other)) continue;   // a locked setting never follows its pair
+      seen.add(other);
+      inputs[other].set(pr.m === "equal" ? v : pr.m === "mirror" ? P[other] - (v - old) : P[other] + (v - old), seen);
+    }
+    if (top && document.getElementById("o-lock").checked && ruleFails(P) > before) {
+      const broke = RULES.filter(r => !r.ok(P) && r.ok(snap)).map(r => r.name).join(", ");
+      // stop at the edge instead: the furthest value toward the one asked for that still keeps every rule
+      const old0 = snap[k], tryAt = t => { Object.assign(P, snap); inputs[k].set(old0 + (v - old0) * t, new Set([k])); return ruleFails(P) <= before; };
+      let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (tryAt(mid)) lo = mid; else hi = mid; }
+      tryAt(lo); syncInputs();
+      document.getElementById("rulemsg").textContent = `Stopped at ${k} = ${P[k].toFixed(2)}: ${(+v).toFixed(2)} would break ${broke}.`;
+    } else if (top) document.getElementById("rulemsg").textContent = "";
+    changed(false, true); };
+  r.addEventListener("input", () => set(r.value)); n.addEventListener("change", () => set(n.value));
+  for (const el of [r, n]) { el.addEventListener("focus", () => { HOT = k; draw(); }); el.addEventListener("blur", () => { HOT = null; draw(); }); }
+  row.addEventListener("mouseenter", () => { HOT = k; draw(); }); row.addEventListener("mouseleave", () => { if (![r, n].includes(document.activeElement)) { HOT = null; draw(); } });
+  inputs[k] = { r, n, set };
+  showLock();
+}
+function renderPairs() {
+  const names = { delta: "same amount", equal: "kept equal", mirror: "opposite amount" };
+  const box = document.getElementById("pairs"); box.innerHTML = "";
+  PAIRS.forEach((pr, i) => {
+    const d = document.createElement("div");
+    d.innerHTML = `🔗 <b>${pr.a}</b> ↔ <b>${pr.b}</b> (${names[pr.m]}) <button style="padding:0 6px">✕</button>`;
+    d.querySelector("button").onclick = () => { PAIRS.splice(i, 1); savePairs(); };
+    box.appendChild(d);
+  });
+  if (!PAIRS.length) box.textContent = "No pairs yet.";
+}
+function savePairs() { localStorage.setItem("spiderLegPairs", JSON.stringify(PAIRS)); renderPairs(); }
+for (const id of ["pa", "pb"]) { const sel = document.getElementById(id); for (const k of Object.keys(SPEC)) { const o = document.createElement("option"); o.value = o.textContent = k; sel.appendChild(o); } }
+document.getElementById("pb").value = "F47"; document.getElementById("pa").value = "B26";
+document.getElementById("b-pair").onclick = () => {
+  const a = document.getElementById("pa").value, b = document.getElementById("pb").value, m = document.getElementById("pm").value;
+  if (a === b || PAIRS.some(p => (p.a === a && p.b === b) || (p.a === b && p.b === a))) return;
+  PAIRS.push({ a, b, m }); savePairs();
+  if (m === "equal") inputs[b].set(P[a]);
+};
+renderPairs();
+// ---------------------------------------------------------------- how far out each joint sits (views only; motion unchanged)
+const DEPTH_JOINTS = [1, 2, 4, 6, 7, 8, 9, "foot"];
+const DEPTH_DEFAULTS = { 1: 2, 2: 2, 4: 6, 6: 52, 7: 56, 8: 52, 9: 56, foot: 60 };
+let DEP = Object.assign({}, DEPTH_DEFAULTS); try { Object.assign(DEP, JSON.parse(localStorage.getItem("spiderLegDepth") || "{}")); } catch (e) {}
+const saveDep = () => { localStorage.setItem("spiderLegDepth", JSON.stringify(DEP)); if (typeof saveLegs === "function") saveLegs(); barTable(); draw(); if (typeof scheduleCollide === "function") scheduleCollide(); };
+const depInputs = {};
+for (const j of DEPTH_JOINTS) {
+  const row = document.createElement("div"); row.className = "row";
+  const name = j === "foot" ? "the foot" : `joint ${j}`;
+  row.innerHTML = `<label>${name}${j === 1 || j === 2 ? " (on the body)" : ""}</label><span class="chip" style="background:var(--muted)">${j === "foot" ? "f" : j}</span>
+    <input type="range" min="0" max="100" step="0.5" aria-label="${name}, mm out from the body"><input type="number" step="0.5" min="0" aria-label="${name}, mm out"><span></span>`;
+  document.getElementById("g-O").appendChild(row);
+  const [r, n] = row.querySelectorAll("input");
+  const set = v => { DEP[j] = Math.max(0, +v || 0); r.value = DEP[j]; n.value = +DEP[j].toFixed(2); saveDep(); };
+  r.addEventListener("input", () => set(r.value)); n.addEventListener("change", () => set(n.value));
+  depInputs[j] = { r, n, set };
+}
+const jogInputs = {};
+function syncJog() { for (const k in jogInputs) { const J = jogOf(ACTIVE, k); jogInputs[k][0].value = J[0]; jogInputs[k][1].value = J[1]; } }
+function syncDep() { if (typeof syncJog === "function" && LEGS) syncJog(); for (const j in depInputs) { depInputs[j].r.value = DEP[j]; depInputs[j].n.value = +(+DEP[j]).toFixed(2); } }
+const BARS3 = [["E", 1, 4, "E"], ["B26", 2, 6, "B"], ["B68", 6, 8, "B"], ["D", 6, 7, "D"], ["F47", 4, 7, "F"], ["F79", 7, 9, "F"], ["G", 8, 9, "G"], ["Gfoot", 9, "foot", "G"]];
+// a jog: a bar stays at its start's distance out until s1 of the way along (seen from the side), steps across, and runs at its end's distance from s2 on.
+// 0 and 100 is the plain slant from end to end.
+const JOG_BARS = ["B26", "B68", "F47", "F79", "Gfoot"];
+const jogOf = (k, name) => { const J = LEGS && LEGS[k] && LEGS[k].JOG && LEGS[k].JOG[name]; return J ? J : [0, 100]; };
+// the 3D points a bar runs through, for leg k at frame f (body coordinates: x along the body, y out, z up)
+function barPts(k, f, name, a, b) {
+  const D = LEGS[k].DEP, ox = SERVO_X[k], A = [f.p[a][0] + ox, D[a], f.p[a][1]], B = [f.p[b][0] + ox, D[b], f.p[b][1]];
+  const [s1, s2] = jogOf(k, name).map(v => Math.min(1, Math.max(0, v / 100))), at = (t, y) => [A[0] + (B[0] - A[0]) * t, y, A[2] + (B[2] - A[2]) * t];
+  const pts = [A]; if (s1 > 0) pts.push(at(s1, D[a])); if (s2 < 1) pts.push(at(Math.max(s1, s2), D[b])); pts.push(B); return pts;
+}
+function barTable() {
+  document.getElementById("bartab").innerHTML = `<tr style="color:var(--muted)"><td></td><td class="num">side</td><td class="num">out</td><td class="num">true</td></tr>` +
+    BARS3.map(([k, a, b, l]) => { const side = P[k], dy = Math.abs(DEP[b] - DEP[a]), [s1, s2] = LEGS ? jogOf(ACTIVE, k).map(v => Math.min(100, Math.max(0, v)) / 100) : [0, 1];
+      const tru = side * s1 + Math.hypot(side * Math.max(0, s2 - s1), dy) + side * (1 - Math.max(s1, s2));   // flat, step, flat
+      return `<tr style="border-top:1px solid var(--line)"><td><span style="color:${COL[l]};font-weight:700">${l}</span> ${a} → ${b}${s1 > 0 || s2 < 1 ? " (jog)" : ""}</td><td class="num">${(+side).toFixed(1)}</td><td class="num">${dy.toFixed(1)}</td><td class="num"><b>${tru.toFixed(1)}</b></td></tr>`; }).join("");
+}
+syncDep(); barTable();
+// ---------------------------------------------------------------- four legs on one side (the other side mirrors it); leg k sits on servo k
+const oServo = document.getElementById("o-servo");
+var LEGS = null; try { LEGS = JSON.parse(localStorage.getItem("spiderLegLegs") || "null"); } catch (e) {}
+let ACTIVE = +(localStorage.getItem("spiderLegActive") || oServo.value);
+if (!Array.isArray(LEGS) || LEGS.length !== 4) LEGS = [0, 1, 2, 3].map(() => ({ P: Object.assign({}, P), DEP: Object.assign({}, DEP), branch: 0, phase: 0 }));
+LEGS.forEach(L => { L.P = Object.assign({}, DEFAULTS, L.P); L.DEP = Object.assign({}, DEPTH_DEFAULTS, L.DEP); L.phase = +L.phase || 0; L.branch = +L.branch || 0; L.hidden = !!L.hidden; L.post = +L.post || 0; L.JOG = Object.assign({}, L.JOG || {}); L.SW = null; });
+P = LEGS[ACTIVE].P; DEP = LEGS[ACTIVE].DEP; oServo.value = String(ACTIVE);
+function saveLegs() {
+  localStorage.setItem("spiderLegLegs", JSON.stringify(LEGS.map(L => ({ P: L.P, DEP: L.DEP, branch: L.branch, phase: L.phase, hidden: L.hidden, post: L.post, JOG: L.JOG }))));
+  localStorage.setItem("spiderLegActive", String(ACTIVE));
+}
+const phaseEl = document.getElementById("phase"), copyEl = document.getElementById("copyto");
+function legPicker() {
+  const seg = document.getElementById("legseg"); seg.innerHTML = "";
+  ["1 back", "2", "3", "4 front"].forEach((n, i) => { const b = document.createElement("button"); b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(i === ACTIVE));
+    b.textContent = n; b.onclick = () => selectLeg(i); seg.appendChild(b); });
+  phaseEl.value = LEGS[ACTIVE].phase;
+  const sh = document.getElementById("legshow"); sh.innerHTML = "";
+  LEGS.forEach((L, i) => { const l = document.createElement("label"); l.style.cssText = "display:flex;align-items:center;gap:3px;color:var(--ink)";
+    l.innerHTML = `<input type="checkbox" ${L.hidden ? "" : "checked"} aria-label="Show leg ${i + 1}">${i + 1}`;
+    l.querySelector("input").onchange = e => { L.hidden = !e.target.checked; saveLegs(); TV.init = false; draw(); }; sh.appendChild(l); });
+  copyEl.innerHTML = [0, 1, 2, 3].filter(i => i !== ACTIVE).map(i => `<option value="${i}">to leg ${i + 1}</option>`).join("") + `<option value="all">to all the others</option>`;
+}
+// jog rows: two numbers per bar, for the leg being edited
+for (const k of JOG_BARS) {
+  const bar = BARS3.find(b => b[0] === k), row = document.createElement("div"); row.className = "row";
+  row.innerHTML = `<label><span style="color:${COL[bar[3]]};font-weight:700">${bar[3]}</span> ${bar[1]} → ${bar[2]}: step from / to (%)</label><span></span>
+    <input type="number" min="0" max="100" step="5" aria-label="${bar[3]} ${bar[1]} to ${bar[2]}: step starts at this percent along"><input type="number" min="0" max="100" step="5" aria-label="${bar[3]} ${bar[1]} to ${bar[2]}: step ends at this percent along"><span></span>`;
+  document.getElementById("g-J").appendChild(row);
+  const [a, b] = row.querySelectorAll("input"); jogInputs[k] = [a, b];
+  const set = () => { let v1 = Math.min(100, Math.max(0, +a.value || 0)), v2 = Math.min(100, Math.max(0, b.value === "" ? 100 : +b.value)); if (v2 < v1) v2 = v1;
+    a.value = v1; b.value = v2; if (v1 === 0 && v2 === 100) delete LEGS[ACTIVE].JOG[k]; else LEGS[ACTIVE].JOG[k] = [v1, v2]; saveLegs(); barTable(); draw(); scheduleCollide(); };
+  a.addEventListener("change", set); b.addEventListener("change", set);
+}
+syncJog();
+function selectLeg(i) {
+  if (i === ACTIVE) return;
+  LEGS[ACTIVE].branch = branch; LEGS[ACTIVE].SW = SW;
+  ACTIVE = i; P = LEGS[i].P; DEP = LEGS[i].DEP; branch = LEGS[i].branch; oServo.value = String(i);
+  clearInspect(); saveLegs(); syncInputs(); syncDep(); legPicker(); syncColl(); changed(true);
+}
+phaseEl.addEventListener("change", () => { LEGS[ACTIVE].phase = ((+phaseEl.value || 0) % 360 + 360) % 360; phaseEl.value = LEGS[ACTIVE].phase; saveLegs(); draw(); if (CS.timing === "set") scheduleCollide(); });
+document.getElementById("b-copyleg").onclick = () => {
+  const to = copyEl.value === "all" ? [0, 1, 2, 3].filter(i => i !== ACTIVE) : [+copyEl.value];
+  for (const t of to) { LEGS[t].P = Object.assign({}, P); LEGS[t].DEP = Object.assign({}, DEP); LEGS[t].JOG = JSON.parse(JSON.stringify(LEGS[ACTIVE].JOG)); LEGS[t].branch = branch; LEGS[t].SW = null; }
+  saveLegs(); draw(); scheduleCollide();
+  document.getElementById("rulemsg").textContent = `Copied leg ${ACTIVE + 1}'s bars and joint distances to leg${to.length > 1 ? "s" : ""} ${to.map(t => t + 1).join(", ")}.`;
+};
+// another leg's turn: solved with its own settings, then everything put back
+function legSW(k) {
+  if (k === ACTIVE) return SW;
+  if (!LEGS[k].SW) { const sP = P, sSW = SW, sB = branch, sN = nBranches;
+    P = LEGS[k].P; branch = LEGS[k].branch; solveAll(null); LEGS[k].SW = SW; P = sP; SW = sSW; branch = sB; nBranches = sN; }
+  return LEGS[k].SW;
+}
+// the frame leg k shows while the active leg is at the horn angle on the slider
+let INSPECT = null;   // {i, ai, j, aj}: two legs held at the angles of a collision, while it is shown
+function legFrame(k) {
+  if (INSPECT && (k === INSPECT.i || k === INSPECT.j) && k !== ACTIVE) { const sw = legSW(k); if (sw && sw.frames.length) return sw.frames[Math.min(k === INSPECT.i ? INSPECT.ai : INSPECT.aj, sw.frames.length - 1)]; }
+  if (k === ACTIVE) return nearestFrame();
+  const sw = legSW(k); if (!sw || !sw.frames.length) return null;
+  const a = Math.round(((theta + LEGS[k].phase - LEGS[ACTIVE].phase) % 360 + 360) % 360);
+  return sw.frames[Math.min(a, sw.frames.length - 1)];
+}
+const showOthers = () => document.getElementById("o-nb").checked;
+// ---------------------------------------------------------------- collisions between legs (3D, real thickness)
+let CS = { bar: 7.5, fork: 12.4, horn: 2.5, hub: 4.18, boss: 2.5, postR: 4, margin: 0.3, timing: "any" };
+try { Object.assign(CS, JSON.parse(localStorage.getItem("spiderLegColl") || "{}")); } catch (e) {}
+const cEl = id => document.getElementById(id);
+const C_FIELDS = { "c-bar": "bar", "c-fork": "fork", "c-horn": "horn", "c-hub": "hub", "c-boss": "boss", "c-postr": "postR", "c-margin": "margin" };
+function syncColl() { for (const id in C_FIELDS) cEl(id).value = CS[C_FIELDS[id]]; cEl("c-post").value = LEGS[ACTIVE].post; cEl(CS.timing === "set" ? "c-set" : "c-any").checked = true; }
+for (const id in C_FIELDS) cEl(id).addEventListener("change", () => { CS[C_FIELDS[id]] = Math.max(0, +cEl(id).value || 0); localStorage.setItem("spiderLegColl", JSON.stringify(CS)); scheduleCollide(); });
+cEl("c-post").addEventListener("change", () => { LEGS[ACTIVE].post = Math.max(0, +cEl("c-post").value || 0); saveLegs(); scheduleCollide(); draw(); });
+for (const id of ["c-any", "c-set"]) cEl(id).addEventListener("change", () => { CS.timing = cEl("c-set").checked ? "set" : "any"; localStorage.setItem("spiderLegColl", JSON.stringify(CS)); scheduleCollide(); });
+const FORK_JOINTS = [6, 7, 8, 9];
+// the parts of leg k at horn angle a: capsules {p, q, r} in body coordinates (x along the body, y out, z up), plus its horn and post
+function legParts(k, a) {
+  const sw = legSW(k); if (!sw || !sw.frames.length) return null;
+  const f = sw.frames[Math.min(a, sw.frames.length - 1)], D = LEGS[k].DEP, ox = SERVO_X[k], r = CS.bar / 2, P3 = j => [f.p[j][0] + ox, D[j], f.p[j][1]];
+  const caps = [];
+  for (const [name, a1, b1] of BARS3) if (name !== "E") { const Q = barPts(k, f, name, a1, b1); for (let n = 1; n < Q.length; n++) caps.push({ name, p: Q[n - 1], q: Q[n], r }); }
+  const half = Math.max(0, CS.fork / 2 - r);   // a fork knuckle: a short rod along the screw, as wide as a fork end
+  for (const j of FORK_JOINTS) { const c = P3(j); caps.push({ name: `knuckle ${j}`, p: [c[0], c[1] - half, c[2]], q: [c[0], c[1] + half, c[2]], r }); }
+  const post = LEGS[k].post;
+  if (post > 0) caps.push({ name: "post", p: [ox, 0, 0], q: [ox, post, 0], r: CS.postR });
+  const horn = { c: [ox, 0], b: [f.p[4][0] + ox, f.p[4][1]], y0: post, y1: post + CS.horn };
+  for (const cp of caps) cp.box = [Math.min(cp.p[0], cp.q[0]) - cp.r, Math.max(cp.p[0], cp.q[0]) + cp.r, Math.min(cp.p[1], cp.q[1]) - cp.r, Math.max(cp.p[1], cp.q[1]) + cp.r, Math.min(cp.p[2], cp.q[2]) - cp.r, Math.max(cp.p[2], cp.q[2]) + cp.r];
+  horn.box = [Math.min(horn.c[0] - CS.hub, horn.b[0] - CS.boss), Math.max(horn.c[0] + CS.hub, horn.b[0] + CS.boss), horn.y0, horn.y1, Math.min(horn.c[1] - CS.hub, horn.b[1] - CS.boss), Math.max(horn.c[1] + CS.hub, horn.b[1] + CS.boss)];
+  return { caps, horn };
+}
+function segSeg(p1, q1, p2, q2) { return segPts(p1, q1, p2, q2).d; }
+// closest points between two segments: {d, a, b}
+function segPts(p1, q1, p2, q2) {
+  const d1 = [q1[0] - p1[0], q1[1] - p1[1], q1[2] - p1[2]], d2 = [q2[0] - p2[0], q2[1] - p2[1], q2[2] - p2[2]], rr = [p1[0] - p2[0], p1[1] - p2[1], p1[2] - p2[2]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], a = dot(d1, d1), e = dot(d2, d2), f = dot(d2, rr);
+  let s = 0, t = 0;
+  if (a < 1e-12 && e < 1e-12) { s = t = 0; }
+  else if (a < 1e-12) { t = Math.min(1, Math.max(0, f / e)); }
+  else { const c = dot(d1, rr); if (e < 1e-12) { s = Math.min(1, Math.max(0, -c / a)); } else { const b = dot(d1, d2), den = a * e - b * b;
+      s = den > 1e-12 ? Math.min(1, Math.max(0, (b * f - c * e) / den)) : 0; t = (b * s + f) / e;
+      if (t < 0) { t = 0; s = Math.min(1, Math.max(0, -c / a)); } else if (t > 1) { t = 1; s = Math.min(1, Math.max(0, (b - c) / a)); } } }
+  const A = [p1[0] + d1[0] * s, p1[1] + d1[1] * s, p1[2] + d1[2] * s], B = [p2[0] + d2[0] * t, p2[1] + d2[1] * t, p2[2] + d2[2] * t];
+  return { d: Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), a: A, b: B };
+}
+const mid3 = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+// signed distance, in the side view, from (x, z) to a horn outline (hub circle and boss circle, and the band between them)
+function horn2d(h, x, z) {
+  const vx = h.b[0] - h.c[0], vz = h.b[1] - h.c[1], L2 = vx * vx + vz * vz; let best = Infinity;
+  for (let i = 0; i <= 20; i++) { const t = i / 20, px = h.c[0] + vx * t, pz = h.c[1] + vz * t; best = Math.min(best, Math.hypot(x - px, z - pz) - (CS.hub + (CS.boss - CS.hub) * t)); }
+  return best;
+}
+function capHorn(cp, h) {   // [gap, the point on the capsule's axis where it is closest]
+  let best = Infinity, pt = cp.p; const n = Math.max(2, Math.ceil(Math.hypot(cp.q[0] - cp.p[0], cp.q[1] - cp.p[1], cp.q[2] - cp.p[2]) / 0.75));
+  for (let i = 0; i <= n; i++) { const t = i / n, x = cp.p[0] + (cp.q[0] - cp.p[0]) * t, y = cp.p[1] + (cp.q[1] - cp.p[1]) * t, z = cp.p[2] + (cp.q[2] - cp.p[2]) * t;
+    const dy = Math.max(0, h.y0 - y, y - h.y1), dp = horn2d(h, x, z);
+    const g = (dy === 0 ? dp : Math.hypot(Math.max(0, dp), dy)) - cp.r; if (g < best) { best = g; pt = [x, Math.min(h.y1, Math.max(h.y0, y)), z]; } }
+  return [best, pt];
+}
+// points around a horn's whole outline in the side view: both round ends and the straight flanks between them
+function hornOutline(h) {
+  const P = []; for (const [cx, cz, r] of [[h.c[0], h.c[1], CS.hub], [h.b[0], h.b[1], CS.boss]]) for (let i = 0; i < 48; i++) P.push([cx + r * Math.cos(i * Math.PI / 24), cz + r * Math.sin(i * Math.PI / 24)]);
+  const H = P.filter(([x, z]) => horn2d(h, x, z) > -1e-6), out = [];
+  for (let i = 0; i < H.length; i++) out.push(H[i]);
+  const vx = h.b[0] - h.c[0], vz = h.b[1] - h.c[1], L = Math.hypot(vx, vz);   // flanks: sampled along both sides
+  if (L > 1e-9) { const nx = -vz / L, nz = vx / L, sin = (CS.hub - CS.boss) / L, cos = Math.sqrt(Math.max(0, 1 - sin * sin));
+    for (const sg of [1, -1]) { const ux = (nx * cos + vx / L * sin) * sg, uz = (nz * cos + vz / L * sin) * sg;
+      const ex = sg > 0 ? ux : (nx * -cos + vx / L * sin), ez = sg > 0 ? uz : (nz * -cos + vz / L * sin);
+      for (let t = 0; t <= 1; t += 0.05) { const px = h.c[0] + ex * CS.hub + (h.b[0] + ex * CS.boss - h.c[0] - ex * CS.hub) * t, pz = h.c[1] + ez * CS.hub + (h.b[1] + ez * CS.boss - h.c[1] - ez * CS.hub) * t; out.push([px, pz]); } } }
+  return out;
+}
+function hornHorn(h1, h2) {   // [gap, a point between them]: side-view outlines both ways, and the gap between their layers
+  const dy = Math.max(0, h1.y0 - h2.y1, h2.y0 - h1.y1), ym = dy > 0 ? (h1.y0 > h2.y1 ? (h1.y0 + h2.y1) / 2 : (h2.y0 + h1.y1) / 2) : (Math.max(h1.y0, h2.y0) + Math.min(h1.y1, h2.y1)) / 2;
+  let best = Infinity, pt = [h2.c[0], ym, h2.c[1]];
+  for (const [A, B] of [[h1, h2], [h2, h1]]) for (const [x, z] of hornOutline(B)) { const g = horn2d(A, x, z); if (g < best) { best = g; pt = [x, ym, z]; } }
+  if (dy > 0) best = Math.hypot(Math.max(0, best), dy);   // in different layers: only as close as the layers, and further if the outlines don't overlap
+  return [best, pt];
+}
+const boxApart = (A, B, m) => A[0] > B[1] + m || B[0] > A[1] + m || A[2] > B[3] + m || B[2] > A[3] + m || A[4] > B[5] + m || B[4] > A[5] + m;
+// every part pair of two legs closer than m: out[key] keeps the closest moment of each, with where it happens
+function pairAll(A, B, m, out, ai, aj) {
+  if (!A || !B) return;
+  const take = (gap, pi, pj, pt) => { if (gap >= m) return; const k = pi + "|" + pj, o = out[k]; if (!o || gap < o.gap) out[k] = { gap, pi, pj, pt, ai, aj }; };
+  for (const a of A.caps) { for (const b of B.caps) if (!boxApart(a.box, b.box, m)) { const r = segPts(a.p, a.q, b.p, b.q), k = r.d > 1e-9 ? (r.d + a.r - b.r) / 2 / r.d : 0.5;
+      take(r.d - a.r - b.r, a.name, b.name, [0, 1, 2].map(n => r.a[n] + (r.b[n] - r.a[n]) * k)); }
+    if (!boxApart(a.box, B.horn.box, m)) { const [g, pt] = capHorn(a, B.horn); take(g, a.name, "horn", pt); } }
+  for (const b of B.caps) if (!boxApart(b.box, A.horn.box, m)) { const [g, pt] = capHorn(b, A.horn); take(g, "horn", b.name, pt); }
+  if (!boxApart(A.horn.box, B.horn.box, m)) { const [g, pt] = hornHorn(A.horn, B.horn); take(g, "horn", "horn", pt); }
+}
+// the closest the two legs ever come, whatever the parts (for a pair that never comes within the margin)
+function pairGap(A, B) {
+  if (!A || !B) return Infinity; let g = Infinity;
+  for (const a of A.caps) { for (const b of B.caps) g = Math.min(g, segSeg(a.p, a.q, b.p, b.q) - a.r - b.r); g = Math.min(g, capHorn(a, B.horn)[0]); }
+  for (const b of B.caps) g = Math.min(g, capHorn(b, A.horn)[0]);
+  return Math.min(g, hornHorn(A.horn, B.horn)[0]);
+}
+let COLL = null, collTimer = null, COLL_HI = null;
+function scheduleCollide() { clearTimeout(collTimer); cEl("c-out").textContent = "checking…"; collTimer = setTimeout(runCollide, 250); }
+function runCollide() {
+  const t0 = performance.now(), res = [], m = CS.margin, step = CS.timing === "any" ? 6 : 2;
+  const cache = [0, 1, 2, 3].map(() => ({})), parts = (k, a) => cache[k][a] || (cache[k][a] = legParts(k, a));
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+    const out = {}, combos = [];
+    if (CS.timing === "any") { for (let ai = 0; ai < 360; ai += step) for (let aj = 0; aj < 360; aj += step) combos.push([ai, aj]); }
+    else for (let c = 0; c < 360; c += step) combos.push([Math.round(((c + LEGS[i].phase) % 360 + 360) % 360), Math.round(((c + LEGS[j].phase) % 360 + 360) % 360)]);
+    for (const [ai, aj] of combos) pairAll(parts(i, ai), parts(j, aj), m, out, ai, aj);
+    const list = Object.values(out).sort((a, b) => a.gap - b.gap).map(r => Object.assign(r, { i, j }));
+    let gap = list.length ? list[0].gap : Infinity;
+    if (!list.length) { const ok = combos.filter((c, n) => n % 7 === 0); for (const [ai, aj] of ok) gap = Math.min(gap, pairGap(parts(i, ai), parts(j, aj))); }   // only for the "apart by" figure
+    if (parts(i, 0) && parts(j, 0)) res.push({ i, j, gap, list });
+  }
+  clearInspect();   // the shapes changed, so a collision being shown is no longer where it was
+  COLL = res; COLL_SEL = null; renderColl(performance.now() - t0); status(); draw();
+}
+const PART_NAME = { B26: "B (2 to 6)", B68: "B (6 to 8)", D: "D", F47: "F (4 to 7)", F79: "F (7 to 9, spring)", G: "G (8 to 9)", Gfoot: "G (9 to foot)", horn: "horn", post: "post" };
+const partName = n => PART_NAME[n] || (n.startsWith("knuckle") ? "fork at joint " + n.split(" ")[1] : n);
+let COLL_SEL = null;   // [pair index, contact index] of the collision being shown
+const COLL_MAX = 6;    // contacts listed per pair before "more"
+function renderColl(ms) {
+  const out = cEl("c-out"); if (!COLL) { out.textContent = ""; return; }
+  const m = CS.margin, open = out.querySelectorAll("details[open]"), keepOpen = new Set([...open].map(d => d.dataset.pair));
+  const row = (r, pi, ci) => { const hit = r.gap < 0, sel = COLL_SEL && COLL_SEL[0] === pi && COLL_SEL[1] === ci;
+    return `<button class="coll${hit ? " hit" : ""}" data-p="${pi}" data-c="${ci}" aria-pressed="${!!sel}">` +
+      `<span class="ic" aria-hidden="true">${hit ? "✗" : "!"}</span><span><b>${partName(r.pi)}</b> of leg ${r.i + 1} ${hit ? "hits" : "nearly touches"} <b>${partName(r.pj)}</b> of leg ${r.j + 1}` +
+      `<span class="sub2">${hit ? (-r.gap).toFixed(1) + " mm into each other" : r.gap.toFixed(1) + " mm apart"} · leg ${r.i + 1} at ${r.ai}°, leg ${r.j + 1} at ${r.aj}°</span></span><span class="go" aria-hidden="true">Show ›</span></button>`; };
+  const pair = (P, pi) => { const nb = P.list.filter(r => r.gap < 0).length, nt = P.list.length - nb;
+    if (!P.list.length) return `<div class="pairh ok">✓ Legs ${P.i + 1} and ${P.j + 1}: clear, ${P.gap < Infinity ? "about " + P.gap.toFixed(1) + " mm apart at the closest" : "never close"}</div>`;
+    const head = `<div class="pairh ${nb ? "bad" : "warn"}">${nb ? "✗" : "!"} Legs ${P.i + 1} and ${P.j + 1}: ${nb ? nb + (nb === 1 ? " hit" : " hits") : ""}${nb && nt ? ", " : ""}${nt ? nt + " too close" : ""}</div>`;
+    const first = P.list.slice(0, COLL_MAX).map((r, ci) => row(r, pi, ci)).join(""), rest = P.list.slice(COLL_MAX);
+    return head + first + (rest.length ? `<details data-pair="${pi}"${keepOpen.has(String(pi)) ? " open" : ""}><summary>${rest.length} more</summary>${rest.map((r, ci) => row(r, pi, ci + COLL_MAX)).join("")}</details>` : ""); };
+  out.innerHTML = `<div class="sub" style="margin-bottom:6px">${CS.timing === "any" ? "Any timing, every 6°" : "Timing as set, every 2°"}; ${(ms / 1000).toFixed(1)} s. Each part pair is listed once, at its worst moment. Pick one to see it in the 3D view.</div>` + COLL.map(pair).join("");
+  out.querySelectorAll("button.coll").forEach(b => b.onclick = () => showCollision(+b.dataset.p, +b.dataset.c));
+}
+function showCollision(pi, ci) {
+  const r = COLL[pi].list[ci]; COLL_SEL = [pi, ci];
+  INSPECT = { i: r.i, ai: r.ai, j: r.j, aj: r.aj }; COLL_HI = { [r.i]: r.pi, [r.j]: r.pj }; COLL_PT = r.pt;
+  playing = false; document.getElementById("b-play").textContent = "Play";
+  if (ACTIVE === r.i || ACTIVE === r.j) { theta = ACTIVE === r.i ? r.ai : r.aj; thEl.value = theta; thv.textContent = theta + "°"; }
+  LEGS[r.i].hidden = false; LEGS[r.j].hidden = false; document.getElementById("o-nb").checked = true; legPicker();
+  draw();   // lays the 3D view out, so its size is known before zooming
+  const W = cv3.width / devicePixelRatio, H = cv3.height / devicePixelRatio;
+  cam.t = r.pt.slice(); cam.s = Math.max(3, Math.min(W, H) / 75); saveCam();
+  cEl("c-out").querySelectorAll("button.coll").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.p === pi && +b.dataset.c === ci)));
+  document.getElementById("rulemsg").textContent = `${partName(r.pi)} of leg ${r.i + 1} and ${partName(r.pj)} of leg ${r.j + 1}: ${r.gap < 0 ? (-r.gap).toFixed(1) + " mm into each other" : r.gap.toFixed(1) + " mm apart"}, with leg ${r.i + 1} at ${r.ai}° and leg ${r.j + 1} at ${r.aj}°. The 3D view is zoomed on the spot (red ring); ⌂ Home shows the whole leg again, and Play or the horn angle lets go.`;
+  draw(); w3d.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+let COLL_PT = null;
+function clearInspect() { if (INSPECT) { INSPECT = null; COLL_HI = null; COLL_PT = null; COLL_SEL = null; document.getElementById("rulemsg").textContent = "";
+  cEl("c-out").querySelectorAll("button.coll").forEach(b => b.setAttribute("aria-pressed", "false")); } }
+function hiPart(li, k) {   // the part of leg li that is in the collision being shown (a knuckle lights the bars that meet there)
+  const h = COLL_HI && COLL_HI[li]; if (!h) return false;
+  if (h === k || (h === "horn" && k === "E")) return true;
+  if (h.startsWith("knuckle")) { const j = +h.split(" ")[1], bar = BARS3.find(b => b[0] === k); return !!bar && (bar[1] === j || bar[2] === j); }
+  return false;
+}
+// whether leg k is drawn: its own switch, and for the other legs also the "other three legs" box. The side view always draws the leg being edited.
+const legShown = k => !LEGS[k].hidden && (k === ACTIVE || showOthers());
+function syncInputs() { for (const k in inputs) { inputs[k].r.value = P[k]; inputs[k].n.value = +(+P[k]).toFixed(2); } }
+emaxEl.addEventListener("change", () => { localStorage.setItem("spiderLegEmax", emaxEl.value); inputs.E.r.max = Math.max(1, +emaxEl.value); if (P.E > +emaxEl.value) inputs.E.set(emaxEl.value); });
+inputs.E.r.max = +emaxEl.value;
+if (P.E > +emaxEl.value) P.E = +emaxEl.value;
+
+// ---------------------------------------------------------------- kinematics
+const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+function pose(th, beta, phi) {
+  const j1 = [0, 0], j2 = [P.p2x, P.p2z];
+  const j4 = [P.E * Math.cos(th), P.E * Math.sin(th)];
+  const j6 = [j2[0] + P.B26 * Math.cos(beta), j2[1] + P.B26 * Math.sin(beta)];
+  const bb = beta + rad(P.bendB);
+  const j8 = [j6[0] + P.B68 * Math.cos(bb), j6[1] + P.B68 * Math.sin(bb)];
+  const j7 = [j4[0] + P.F47 * Math.cos(phi), j4[1] + P.F47 * Math.sin(phi)];
+  const ff = phi + rad(P.bendF);
+  const j9 = [j7[0] + P.F79 * Math.cos(ff), j7[1] + P.F79 * Math.sin(ff)];
+  const g = Math.atan2(j9[1] - j8[1], j9[0] - j8[0]) + rad(P.bendG);
+  const foot = [j9[0] + P.Gfoot * Math.cos(g), j9[1] + P.Gfoot * Math.sin(g)];
+  return { 1: j1, 2: j2, 4: j4, 6: j6, 7: j7, 8: j8, 9: j9, foot };
+}
+function resid(th, beta, phi) {
+  const p = pose(th, beta, phi);
+  return [dist(p[6], p[7]) - P.D, dist(p[8], p[9]) - P.G];
+}
+function newton(th, beta, phi) {
+  for (let i = 0; i < 50; i++) {
+    const r = resid(th, beta, phi), h = 1e-7;
+    const rb = resid(th, beta + h, phi), rf = resid(th, beta, phi + h);
+    const a = (rb[0] - r[0]) / h, b = (rf[0] - r[0]) / h, c = (rb[1] - r[1]) / h, d = (rf[1] - r[1]) / h;
+    const det = a * d - b * c;
+    if (Math.abs(det) < 1e-12) return null;
+    let db = (d * r[0] - b * r[1]) / det, df = (-c * r[0] + a * r[1]) / det;
+    const m = Math.max(Math.abs(db), Math.abs(df)); if (m > 0.3) { db *= 0.3 / m; df *= 0.3 / m; }
+    beta -= db; phi -= df;
+    if (Math.abs(db) + Math.abs(df) < 1e-12) break;
+  }
+  const r = resid(th, beta, phi);
+  return Math.max(Math.abs(r[0]), Math.abs(r[1])) < 1e-6 ? [beta, phi] : null;
+}
+function seeds(th) {   // every distinct assembly at this horn angle (coarse scan, then Newton)
+  const out = [];
+  for (let i = 0; i < 48; i++) for (let k = 0; k < 48; k++) {
+    const s = newton(th, 2 * Math.PI * i / 48, 2 * Math.PI * k / 48);
+    if (!s) continue;
+    const norm = s.map(v => Math.atan2(Math.sin(v), Math.cos(v)));
+    if (!out.some(o => Math.abs(o[0] - norm[0]) < 1e-3 && Math.abs(o[1] - norm[1]) < 1e-3)) out.push(norm);
+  }
+  return out;
+}
+let SW = null, branch = 0, nBranches = 0;
+// Carry a pose from horn angle th0 (degrees) back to 0 by small steps, so the same assembly is kept.
+function carryToZero(th0, b, f) {
+  let r = newton(rad(th0), b, f); if (!r) return null; [b, f] = r;
+  const n = Math.max(1, Math.ceil(Math.abs(th0) * 4));
+  for (let k = n - 1; k >= 0; k--) {
+    const q = newton(rad(th0 * k / n), b, f);
+    if (!q || Math.abs(q[0] - b) > 0.5 || Math.abs(q[1] - f) > 0.5) return null;
+    [b, f] = q;
+  }
+  return [b, f];
+}
+// The pose shown now, carried to horn 0 under the current settings (null if it cannot be).
+function keptStart() { const f = nearestFrame(); return f ? carryToZero(Math.round(theta) % 360, f.beta, f.phi) : null; }
+function solveAll(start0) {
+  const N = 360, start = seeds(0);
+  nBranches = start.length;
+  if (!start.length && !start0) { SW = { ok: false, frames: [], jam: 0 }; return; }
+  if (branch >= start.length) branch = 0;
+  if (start0) {   // keep the assembly the leg is in: mark the matching branch for the switch button
+    const w = a => Math.atan2(Math.sin(a), Math.cos(a)); let best = Infinity;
+    start.forEach((q, i) => { const d = Math.abs(w(q[0] - start0[0])) + Math.abs(w(q[1] - start0[1])); if (d < best) { best = d; branch = i; } });
+  }
+  let [beta, phi] = start0 || start[branch];
+  const frames = []; let jam = null;
+  for (let i = 0; i <= N; i++) {
+    const th = 2 * Math.PI * i / N;
+    let s = null;
+    for (const sub of [1, 4, 16]) {           // smaller steps near trouble
+      let b = beta, f = phi, okSub = true;
+      for (let k = 1; k <= sub && i > 0; k++) {
+        const t = 2 * Math.PI * (i - 1 + k / sub) / N;
+        const r = newton(t, b, f); if (!r) { okSub = false; break; } [b, f] = r;
+      }
+      if (i === 0) { s = [beta, phi]; break; }
+      if (okSub) { s = [b, f]; break; }
+    }
+    if (!s) { jam = i; break; }
+    // a jump means it flipped to the other assembly: treat as a jam
+    if (i > 0 && (Math.abs(s[0] - beta) > 0.5 || Math.abs(s[1] - phi) > 0.5)) { jam = i; break; }
+    [beta, phi] = s;
+    frames.push({ th, beta, phi, p: pose(th, beta, phi) });
+  }
+  const closes = jam === null && dist(frames[0].p[8], frames[frames.length - 1].p[8]) < 0.05;
+  SW = { ok: jam === null && closes, frames, jam: jam === null ? (closes ? null : 360) : jam };
+}
+
+// ---------------------------------------------------------------- angles
+const BARS = [["E", 1, 4], ["B26", 2, 6], ["B68", 6, 8], ["D", 6, 7], ["F47", 4, 7], ["F79", 7, 9], ["G", 8, 9], ["Gfoot", 9, "foot"]];
+const JOINTS = [[4, 1, 7], [6, 2, 7], [6, 2, 8], [6, 7, 8], [7, 4, 6], [7, 4, 9], [7, 6, 9], [8, 6, 9], [9, 7, 8], [9, 8, "foot"]];
+const barAng = (p, a, b) => deg(Math.atan2(p[b][1] - p[a][1], p[b][0] - p[a][0]));
+const jointAng = (p, j, a, b) => { let d = Math.abs(barAng(p, j, a) - barAng(p, j, b)) % 360; return d > 180 ? 360 - d : d; };
+const fmtJ = k => k === "foot" ? "foot" : k;
+function angleList(p) {
+  return BARS.map(([n, a, b]) => [`bar ${n} (${a}→${fmtJ(b)})`, barAng(p, a, b)])
+    .concat(JOINTS.map(([j, a, b]) => [`joint ${fmtJ(a)}-${j}-${fmtJ(b)}`, jointAng(p, j, a, b)]));
+}
+let ANGR = null;   // range of each angle over the turn
+function angleRanges() {
+  ANGR = null; if (!SW || !SW.frames.length) return;
+  const L = SW.frames.map(f => angleList(f.p));
+  ANGR = L[0].map((_, i) => { const v = L.map(r => r[i][1]);
+    if (i < BARS.length) {     // bar angles wrap at ±180: unwrap before taking the range
+      const u = [v[0]]; for (let k = 1; k < v.length; k++) { let d = v[k] - v[k - 1]; d -= 360 * Math.round(d / 360); u.push(u[k - 1] + d); }
+      const lo = Math.min(...u), hi = Math.max(...u);
+      return hi - lo >= 359 ? "full turn" : `${lo.toFixed(0)}° to ${hi.toFixed(0)}° (${(hi - lo).toFixed(0)}° swing)`;
+    }
+    return `${Math.min(...v).toFixed(0)}–${Math.max(...v).toFixed(0)}°`; });
+}
+let angKey = "";
+function angleTable(p) {
+  const t = document.getElementById("angtab"); if (!p) { t.innerHTML = ""; angKey = ""; return; }
+  const L = angleList(p), key = L.map(r => r[1].toFixed(1)).join() + (ANGR ? ANGR.join() : "");
+  if (key === angKey) return; angKey = key;
+  t.innerHTML = `<tr style="color:var(--muted)"><td></td><td>now</td><td>over a turn</td></tr>` +
+    L.map(([n, v], i) => `<tr style="border-top:1px solid var(--line)${i === BARS.length ? ";border-top:2px solid var(--muted)" : ""}"><td>${n}</td><td style="text-align:right;padding-right:8px">${v.toFixed(1)}°</td><td>${ANGR ? ANGR[i] : ""}</td></tr>`).join("");
+}
+
+// ---------------------------------------------------------------- theme and tabs
+let TC = {};
+function readTheme() {
+  const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+  TC = { ink: v("--ink"), panel: v("--panel"), muted: v("--muted"), grid: v("--grid"), bodyFill: v("--body-fill"), bodyStroke: v("--body-stroke"),
+         servo: v("--servo"), hot: v("--hot"), reach: v("--reach"), ground: v("--ground"), labelBg: v("--label-bg"), band: v("--band"), good: v("--good"), bad: v("--bad") };
+  Object.assign(COL, document.documentElement.dataset.theme === "dark" ? COL_DARK : COL_LIGHT);
+}
+const themeBtn = document.getElementById("b-theme");
+function setTheme(t) {
+  document.documentElement.dataset.theme = t; localStorage.setItem("spiderLegTheme", t);
+  themeBtn.textContent = t === "dark" ? "Light" : "Dark"; readTheme(); if (typeof draw === "function" && SW) draw();
+}
+themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+setTheme(localStorage.getItem("spiderLegTheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+function showTab(name) {
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  document.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== name);
+  localStorage.setItem("spiderLegTab", name);
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+showTab(localStorage.getItem("spiderLegTab") || "shape");
+
+// ---------------------------------------------------------------- drawing
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+let view = { s: 7, ox: 0, oy: 0 }, theta = 0, playing = true;
+let dir = +(localStorage.getItem("spiderLegDir") || "1");   // 1 = anticlockwise in this view, -1 = clockwise
+function resize() { const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; if (!view.init) { view.ox = r.width * 0.42; view.oy = r.height * 0.38; view.init = true; } draw(); }
+window.addEventListener("resize", resize);
+new ResizeObserver(() => resize()).observe(cv);   // the status tiles can change height and move the canvas
+const M = p => [view.ox + p[0] * view.s, view.oy - p[1] * view.s];
+function line(a, b, col, w, dash) { const A = M(a), B = M(b); ctx.beginPath(); ctx.setLineDash(dash || []); ctx.moveTo(...A); ctx.lineTo(...B); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.stroke(); ctx.setLineDash([]); }
+function dot(p, r, fill, stroke) { const A = M(p); ctx.beginPath(); ctx.arc(A[0], A[1], r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); } }
+function label(p, s, col, dx = 0, dy = 0, chip = false) {
+  const A = M(p); ctx.font = "bold 13px system-ui";
+  if (chip) { ctx.beginPath(); ctx.arc(A[0] + dx, A[1] + dy, 11, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(s, A[0] + dx, A[1] + dy + 4.5); }
+  else { ctx.fillStyle = TC.ink; ctx.fillRect(A[0] + dx - 9, A[1] + dy - 10, 18, 16); ctx.fillStyle = TC.panel; ctx.textAlign = "center"; ctx.fillText(s, A[0] + dx, A[1] + dy + 3); }
+}
+function drawLeg(p, w = 1, alpha = 1, labels = false) {
+  ctx.globalAlpha = alpha;
+  if (alpha === 1 && HOT && HOT_PART[HOT]) for (const [a, b] of HOT_PART[HOT]) line(p[a], p[b], TC.hot, 20, null);
+  line(p[1], p[2], COL.A, 3 * w, [8, 5]);
+  line(p[2], p[6], COL.B, 8 * w); line(p[6], p[8], COL.B, 8 * w);
+  line(p[6], p[7], COL.D, 7 * w);
+  line(p[4], p[7], COL.F, 8 * w); line(p[7], p[9], COL.F, 8 * w);
+  line(p[8], p[9], COL.G, 9 * w); line(p[9], p.foot, COL.G, 9 * w);
+  line(p[1], p[4], COL.E, 9 * w);
+  for (const k of [1, 2, 4, 6, 7, 8, 9]) dot(p[k], 5 * w, TC.panel, TC.ink);
+  dot(p.foot, 6 * w, COL.G);
+  if (labels) {
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    label(mid(p[2], p[6]), "B", COL.B, 0, -14, true); label(mid(p[6], p[7]), "D", COL.D, 14, 0, true);
+    label(mid(p[1], p[4]), "E", COL.E, -14, 10, true); label(mid(p[4], p[7]), "F", COL.F, 0, 16, true);
+    label(mid(p[9], p.foot), "G", COL.G, 16, 0, true); label(mid(p[1], p[2]), "A", COL.A, -18, 0, true);
+    const off = { 1: [-16, 16], 2: [-16, -14], 4: [16, 16], 6: [0, -18], 7: [-18, 6], 8: [16, -12], 9: [18, 14] };
+    for (const k of [1, 2, 4, 6, 7, 8, 9]) label(p[k], String(k), TC.ink, ...off[k]);
+  }
+  ctx.globalAlpha = 1;
+}
+// servo spacing 25 mm (decided 2026-12-07; was 14.75, where neighbouring legs collide). 8.625 from each end of the body to the first shaft.
+const SERVO_PITCH = 25, SERVO_END = 8.625, SERVO_X = [0, 1, 2, 3].map(k => SERVO_END + k * SERVO_PITCH), BODY_L = 2 * SERVO_END + 3 * SERVO_PITCH, SHAFT_Z = 13.5;
+function drawBody() {
+  const sx = SERVO_X[+document.getElementById("o-servo").value];
+  const toLeg = (x, z) => [x - sx, z - SHAFT_Z];
+  ctx.beginPath();
+  const pts = [toLeg(0, 0), toLeg(BODY_L, 0), toLeg(BODY_L, 38), toLeg(BODY_L / 2, 43), toLeg(0, 38)];
+  pts.forEach((q, i) => { const A = M(q); i ? ctx.lineTo(...A) : ctx.moveTo(...A); });
+  ctx.closePath(); ctx.fillStyle = TC.bodyFill; ctx.fill(); ctx.strokeStyle = TC.bodyStroke; ctx.lineWidth = 1.5; ctx.stroke();
+  for (const x of SERVO_X) {
+    const c = toLeg(x, SHAFT_Z);
+    const a = M(toLeg(x - 6.125, 30.5)); ctx.strokeStyle = TC.servo; ctx.lineWidth = 1; ctx.strokeRect(a[0], a[1], 12.25 * view.s, 23 * view.s);
+    ctx.beginPath(); const C = M(c); ctx.arc(C[0], C[1], +emaxEl.value * view.s, 0, 7); ctx.setLineDash([4, 4]); ctx.strokeStyle = TC.reach; ctx.stroke(); ctx.setLineDash([]);
+  }
+}
+function nearestFrame() {
+  if (!SW || !SW.frames.length) return null;
+  const i = Math.round(theta / 360 * 360);
+  return SW.frames[Math.min(i, SW.frames.length - 1)];
+}
+function draw() {
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  const W = cv.width / devicePixelRatio, H = cv.height / devicePixelRatio;
+  ctx.clearRect(0, 0, W, H);
+  // grid
+  ctx.strokeStyle = TC.grid; ctx.lineWidth = 1;
+  const step = 10 * view.s;
+  for (let x = view.ox % step; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = view.oy % step; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  if (document.getElementById("o-body").checked) drawBody();
+  if (!SW) return;
+  const F = SW.frames;
+  if (document.getElementById("o-path").checked && F.length > 1) {
+    ctx.beginPath(); F.forEach((f, i) => { const A = M(f.p.foot); i ? ctx.lineTo(...A) : ctx.moveTo(...A); });
+    ctx.strokeStyle = SW.ok ? COL.G : COL.A; ctx.setLineDash([5, 5]); ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+    // ground line at the lowest point of the path
+    const zmin = Math.min(...F.map(f => f.p.foot[1]));
+    const W2 = cv.width / devicePixelRatio, top = M([0, zmin + 5])[1], bot = M([0, zmin])[1];
+    ctx.fillStyle = TC.band; ctx.fillRect(0, top, W2, bot - top);
+    line([-500, zmin], [500, zmin], TC.ground, 1, [2, 6]);
+    ctx.fillStyle = TC.muted; ctx.font = "12px system-ui"; ctx.textAlign = "left"; ctx.fillText("ground band: within 5 mm of the lowest point (spring 7-9)", 12, top - 4);
+    ctx.strokeStyle = TC.good; ctx.lineWidth = 4; ctx.lineCap = "round";
+    for (let i = 1; i < F.length; i++) if (F[i].p.foot[1] < zmin + 5 && F[i - 1].p.foot[1] < zmin + 5) {
+      const A = M(F[i - 1].p.foot), B = M(F[i].p.foot); ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.stroke(); }
+  }
+  // the other shown legs' ground boxes: each over its own foot path, at its own lowest point, so they can be lined up
+  if (document.getElementById("o-path").checked) for (let k = 0; k < 4; k++) {
+    if (k === ACTIVE || !legShown(k)) continue; const sw = legSW(k); if (!sw || sw.frames.length < 2) continue;
+    const dx = SERVO_X[k] - SERVO_X[ACTIVE], Fk = sw.frames, zl = Math.min(...Fk.map(q => q.p.foot[1])), fx = Fk.map(q => q.p.foot[0] + dx);
+    const A = M([Math.min(...fx) - 8, zl + 5]), B = M([Math.max(...fx) + 8, zl]);
+    ctx.fillStyle = TC.band; ctx.fillRect(A[0], A[1], B[0] - A[0], B[1] - A[1]);
+    ctx.strokeStyle = TC.good; ctx.globalAlpha = 0.5; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.strokeRect(A[0], A[1], B[0] - A[0], B[1] - A[1]); ctx.setLineDash([]);
+    ctx.lineWidth = 3; ctx.lineCap = "round";
+    for (let i = 1; i < Fk.length; i++) { const p0 = Fk[i - 1].p.foot, p1 = Fk[i].p.foot;
+      if (p0[1] < zl + 5 && p1[1] < zl + 5) { const P0 = M([p0[0] + dx, p0[1]]), P1 = M([p1[0] + dx, p1[1]]); ctx.beginPath(); ctx.moveTo(...P0); ctx.lineTo(...P1); ctx.stroke(); } }
+    ctx.globalAlpha = 1; ctx.fillStyle = TC.muted; ctx.font = "11px system-ui"; ctx.textAlign = "left"; ctx.fillText(`leg ${k + 1}`, A[0] + 3, B[1] + 13);
+  }
+  if (document.getElementById("o-ghost").checked) for (let a = 0; a < F.length; a += 30) drawLeg(F[a].p, 0.6, 0.18);
+  for (let k = 0; k < 4; k++) { if (k === ACTIVE || !legShown(k)) continue; const fk = legFrame(k); if (!fk) continue;
+    const dx = SERVO_X[k] - SERVO_X[ACTIVE], q = {}; for (const key in fk.p) q[key] = [fk.p[key][0] + dx, fk.p[key][1]]; drawLeg(q, 0.7, 0.22); }
+  const f = nearestFrame();
+  if (f) drawLeg(f.p, 1, 1, document.getElementById("o-labels").checked);
+  else {
+    ctx.fillStyle = TC.bad; ctx.font = "bold 18px system-ui"; ctx.textAlign = "left";
+    ctx.fillText("These lengths cannot be assembled at horn 0°: no pose exists.", 20, 40);
+  }
+  if (f && document.getElementById("o-angles").checked) {
+    ctx.font = "bold 12px system-ui"; ctx.textAlign = "left";
+    for (const [n, a, b] of BARS) { const A = M(f.p[a]), B = M(f.p[b]); const t = `${n} ${barAng(f.p, a, b).toFixed(0)}°`;
+      const x = (A[0] + B[0]) / 2 + 12, y = (A[1] + B[1]) / 2 + 18; ctx.fillStyle = TC.labelBg; ctx.fillRect(x - 3, y - 12, ctx.measureText(t).width + 6, 16); ctx.fillStyle = TC.ink; ctx.fillText(t, x, y); }
+  }
+  angleTable(f ? f.p : null);
+  drawTop(f);
+}
+// ---- view from above (x as in the side view, outward downward) and the 3D view
+const cvt = document.getElementById("cvt"), tctx = cvt.getContext("2d"), cv3 = document.getElementById("cv3"), c3 = cv3.getContext("2d");
+const lower = document.getElementById("lower"), wTop = document.getElementById("w-top"), w3d = document.getElementById("w-3d");
+const TV = { s: 4, ox: 0, oy: 30, init: false };
+const CAM0 = { yaw: -35, pitch: 28, s: 0, t: null };   // s 0 / t null = fit to the leg; t is the point the view orbits, kept at the centre
+let cam = Object.assign({}, CAM0); try { Object.assign(cam, JSON.parse(localStorage.getItem("spiderLeg3d2") || "{}")); } catch (e) {}
+const saveCam = () => localStorage.setItem("spiderLeg3d2", JSON.stringify(cam));
+function fit(c) { const r = c.getBoundingClientRect(); if (c.width !== Math.round(r.width * devicePixelRatio) || c.height !== Math.round(r.height * devicePixelRatio)) { c.width = r.width * devicePixelRatio; c.height = r.height * devicePixelRatio; } }
+new ResizeObserver(() => draw()).observe(cvt); new ResizeObserver(() => draw()).observe(cv3);
+const letterOf = { E: "E", B26: "B", B68: "B", D: "D", F47: "F", F79: "F", G: "G", Gfoot: "G" };
+function gridAndBody(c, W, H, T, sx) {
+  c.strokeStyle = TC.grid; c.lineWidth = 1; const step = 10 * TV.s;
+  for (let x = TV.ox % step; x < W; x += step) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+  for (let y = TV.oy % step; y < H; y += step) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  const b0 = T(-sx, -12), b1 = T(BODY_L - sx, 0);
+  c.fillStyle = TC.bodyFill; c.fillRect(b0[0], b0[1], b1[0] - b0[0], b1[1] - b0[1]);
+  c.strokeStyle = TC.bodyStroke; c.lineWidth = 1.5; c.beginPath(); c.moveTo(b0[0], b1[1]); c.lineTo(b1[0], b1[1]); c.stroke();
+  c.fillStyle = TC.muted; c.font = "12px system-ui"; c.textAlign = "left"; c.fillText("body side", b0[0] + 4, b1[1] - 4);
+}
+function drawTop(f) {
+  const showT = false, show3 = true;   // the 3D view is the only one shown; Side and Top in it replace the flat views
+  wTop.hidden = !showT; w3d.hidden = !show3; lower.hidden = !showT && !show3;
+  if (showT) { fit(cvt); if (!TV.init) fitTop(f); drawAbove(f); }
+  if (show3) { fit(cv3); draw3d(f); }
+}
+const Tt = (x, y) => [TV.ox + x * TV.s, TV.oy + y * TV.s];
+function fitTop(f) {
+  const W = cvt.width / devicePixelRatio, H = cvt.height / devicePixelRatio; if (!W || !H || !SW || !SW.frames.length) return;
+  const ks = [0, 1, 2, 3].filter(legShown).concat(legShown(ACTIVE) ? [] : [ACTIVE]), xs = ks.flatMap(k => { const sw = legSW(k); return sw && sw.frames.length ? sw.frames.flatMap(q => DEPTH_JOINTS.map(j => q.p[j][0] + SERVO_X[k])) : []; });
+  const x0 = Math.min(...xs, 0), x1 = Math.max(...xs, BODY_L), d1 = Math.max(...ks.flatMap(k => Object.values(LEGS[k].DEP)), 20) + 8;
+  TV.s = Math.min((W - 80) / (x1 - x0), (H - 70) / (d1 + 12)); TV.ox = 30 - x0 * TV.s; TV.oy = 34 + 12 * TV.s; TV.init = true;
+}
+function drawAbove(f) {
+  const c = tctx, W = cvt.width / devicePixelRatio, H = cvt.height / devicePixelRatio;
+  c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c.clearRect(0, 0, W, H);
+  gridAndBody(c, W, H, Tt, 0);
+  for (let d = 20; d <= 100; d += 20) { const y = Tt(0, d)[1]; c.fillStyle = TC.muted; c.font = "11px system-ui"; c.textAlign = "right"; c.fillText(`${d} mm out`, W - 8, y + 4); }
+  if (!f) return;
+  const leg = (li, alpha, main) => {
+    const f = legFrame(li), DEP = LEGS[li].DEP, dx = SERVO_X[li]; if (!f) return;
+    c.globalAlpha = alpha; c.lineCap = "round";
+    for (const [k, a, b, l] of BARS3) {
+      const A = Tt(f.p[a][0] + dx, DEP[a]), B = Tt(f.p[b][0] + dx, DEP[b]);
+      if (main && HOT === k) { c.strokeStyle = TC.hot; c.lineWidth = 18; c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.stroke(); }
+      if (hiPart(li, k)) { c.globalAlpha = 1; c.strokeStyle = TC.bad; c.lineWidth = 16; c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.stroke(); c.globalAlpha = alpha; }
+      c.strokeStyle = COL[l]; c.lineWidth = 7; c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.stroke();
+    }
+    for (const j of DEPTH_JOINTS) { const A = Tt(f.p[j][0] + dx, DEP[j]); c.beginPath(); c.arc(A[0], A[1], j === "foot" ? 6 : 5, 0, 7);
+      c.fillStyle = j === "foot" ? COL.G : TC.panel; c.fill(); if (j !== "foot") { c.strokeStyle = TC.ink; c.lineWidth = 2; c.stroke(); } }
+    if (main && document.getElementById("o-labels").checked) {
+      c.font = "bold 12px system-ui"; c.textAlign = "center";
+      for (const j of DEPTH_JOINTS) { if (j === "foot") continue; const A = Tt(f.p[j][0] + dx, DEP[j]);
+        const t = tdrag && tdrag.j === j ? `${j}: ${DEP[j].toFixed(1)} mm` : String(j), w = c.measureText(t).width + 8;
+        c.fillStyle = TC.ink; c.fillRect(A[0] + 9, A[1] - 17, w, 15); c.fillStyle = TC.panel; c.textAlign = "left"; c.fillText(t, A[0] + 13, A[1] - 5); }
+    }
+    c.globalAlpha = 1;
+  };
+  for (let k = 0; k < 4; k++) if (k !== ACTIVE && legShown(k)) leg(k, 0.35, false);
+  if (legShown(ACTIVE)) leg(ACTIVE, 1, true);
+}
+// 3D: X forward, Y out from the body, Z up; orthographic camera turned by yaw (about Z) then tilted by pitch
+function camAxes() {   // screen right and screen up, in world coordinates
+  const y = rad(cam.yaw), p = rad(cam.pitch);
+  return { R: [Math.cos(y), Math.sin(y), 0], U: [Math.sin(y) * Math.sin(p), -Math.cos(y) * Math.sin(p), Math.cos(p)] };
+}
+function proj3(X, Yw, Z, ctr) {
+  const y = rad(cam.yaw), p = rad(cam.pitch), x0 = X - ctr[0], y0 = Yw - ctr[1], z0 = Z - ctr[2];
+  const u = x0 * Math.cos(y) + y0 * Math.sin(y), r = -x0 * Math.sin(y) + y0 * Math.cos(y);
+  const v = z0 * Math.cos(p) - r * Math.sin(p), depth = r * Math.cos(p) + z0 * Math.sin(p);
+  const W = cv3.width / devicePixelRatio, H = cv3.height / devicePixelRatio;
+  return [W / 2 + u * cam.s, H / 2 - v * cam.s, depth];
+}
+const L3 = { side: "Side: drag a joint to change the lengths · Shift + middle-drag: orbit · scroll: zoom",
+  top: "Top: drag a joint up or down to set how far out it sits · Shift + middle-drag: orbit · scroll: zoom",
+  free: "middle-drag: pan · Shift + middle-drag or left-drag: orbit · scroll: zoom · double middle-click: fit · Side or Top to drag joints" };
+function draw3d(f) {
+  { const m = snap3(), lg = w3d.querySelector(".legend2"), t = INSPECT ? L3.free : L3[m || "free"]; if (lg.textContent !== t) lg.textContent = t;
+    for (const [id, on] of [["b-3dfront", m === "side"], ["b-3dtop", m === "top"]]) document.getElementById(id).setAttribute("aria-pressed", String(on)); }
+  const c = c3, W = cv3.width / devicePixelRatio, H = cv3.height / devicePixelRatio;
+  c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c.clearRect(0, 0, W, H);
+  if (!f) return;
+  const sx = 0, ks = [0, 1, 2, 3].filter(legShown).concat(legShown(ACTIVE) ? [] : [ACTIVE]);
+  const F0 = SW && SW.frames.length ? SW.frames : [f];
+  const allPts = ks.flatMap(k => { const sw = legSW(k); return sw && sw.frames.length ? sw.frames.flatMap(q => DEPTH_JOINTS.map(j => [q.p[j][0] + SERVO_X[k], LEGS[k].DEP[j], q.p[j][1]])) : []; });
+  const xs = allPts.map(q => q[0]), zs = allPts.map(q => q[2]), ds = allPts.map(q => q[1]);
+  if (!cam.t) cam.t = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ds, 0) + Math.max(...ds)) / 2, (Math.min(...zs) + Math.max(...zs, 24.5)) / 2];
+  if (!cam.s) {   // fit: measure everything as drawn at scale 1, then scale and centre it
+    const zlo = Math.min(...zs);
+    const pts = allPts.concat([[0, 0, -13.5], [BODY_L, 0, 24.5], [0, 0, 24.5], [BODY_L, 0, -13.5], [Math.min(...xs) - 8, DEP.foot + 10, zlo], [Math.max(...xs) + 8, DEP.foot - 10, zlo]]);
+    cam.s = 1; const pr = pts.map(q => proj3(q[0], q[1], q[2], cam.t));
+    const x0 = Math.min(...pr.map(q => q[0])), x1 = Math.max(...pr.map(q => q[0])), y0 = Math.min(...pr.map(q => q[1])), y1 = Math.max(...pr.map(q => q[1]));
+    const { R, U } = camAxes(), cx = (x0 + x1) / 2 - W / 2, cy = (y0 + y1) / 2 - H / 2;
+    cam.t = cam.t.map((v, i) => v + R[i] * cx - U[i] * cy);
+    cam.s = Math.min((W - 40) / (x1 - x0), (H - 90) / (y1 - y0));
+  }
+  const ctr = cam.t, Pt = (X, Yw, Z) => proj3(X, Yw, Z, ctr);
+  const zmin = SW && SW.frames.length ? Math.min(...SW.frames.map(q => q.p.foot[1])) : -60;
+  // ground grid at the lowest foot point
+  c.strokeStyle = TC.grid; c.lineWidth = 1;
+  for (let x = -30; x <= 110; x += 10) { const A = Pt(x, -10, zmin), B = Pt(x, 100, zmin); c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke(); }
+  for (let y = -10; y <= 100; y += 10) { const A = Pt(-30, y, zmin), B = Pt(110, y, zmin); c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke(); }
+  // body side plate
+  const plate = [[-sx, -13.5], [BODY_L - sx, -13.5], [BODY_L - sx, 24.5], [-sx, 24.5]].map(([x, z]) => Pt(x, 0, z));
+  const drawPlate = () => { c.beginPath(); plate.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath();
+    c.fillStyle = TC.bodyFill; c.fill(); c.strokeStyle = TC.bodyStroke; c.lineWidth = 1.5; c.stroke(); };
+  // ground band per shown leg: a green box from that leg's lowest foot point up 5 mm (the spring 7-9), under its foot path
+  const band = (k, alpha) => {
+    const sw = legSW(k); if (!sw || sw.frames.length < 2) return;
+    const D = LEGS[k].DEP, ox = SERVO_X[k], F = sw.frames, zl = Math.min(...F.map(q => q.p.foot[1]));
+    const fx = F.map(q => q.p.foot[0] + ox), xa = Math.min(...fx) - 8, xb = Math.max(...fx) + 8, ya = D.foot - 10, yb = D.foot + 10, za = zl, zb = zl + 5;
+    const V = [[xa, ya, za], [xb, ya, za], [xb, yb, za], [xa, yb, za], [xa, ya, zb], [xb, ya, zb], [xb, yb, zb], [xa, yb, zb]].map(q => Pt(...q));
+    const faces = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+    c.fillStyle = TC.good; c.globalAlpha = 0.07 * alpha;
+    for (const fc of faces) { c.beginPath(); fc.forEach((m, i) => i ? c.lineTo(V[m][0], V[m][1]) : c.moveTo(V[m][0], V[m][1])); c.closePath(); c.fill(); }
+    c.globalAlpha = 0.55 * alpha; c.strokeStyle = TC.good; c.lineWidth = 1;
+    for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) { c.beginPath(); c.moveTo(V[a][0], V[a][1]); c.lineTo(V[b][0], V[b][1]); c.stroke(); }
+    c.globalAlpha = alpha;
+    c.beginPath(); F.forEach((q, i) => { const A = Pt(q.p.foot[0] + ox, D.foot, q.p.foot[1]); i ? c.lineTo(A[0], A[1]) : c.moveTo(A[0], A[1]); });
+    c.strokeStyle = COL.G; c.setLineDash([5, 5]); c.lineWidth = 1.5; c.stroke(); c.setLineDash([]);
+    c.strokeStyle = TC.good; c.lineWidth = 4; c.lineCap = "round";
+    for (let i = 1; i < F.length; i++) { const p0 = F[i - 1].p.foot, p1 = F[i].p.foot;
+      if (p0[1] < zb && p1[1] < zb) { const A = Pt(p0[0] + ox, D.foot, p0[1]), B = Pt(p1[0] + ox, D.foot, p1[1]); c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke(); } }
+    c.globalAlpha = 1;
+  };
+  if (document.getElementById("o-path").checked) for (let k = 0; k < 4; k++) if (legShown(k)) band(k, k === ACTIVE ? 1 : 0.6);
+  // the leg is all on the outer side of the body plate: seen from outside the plate is behind everything, from inside in front
+  const outside = Pt(0, 1, 0)[2] > Pt(0, 0, 0)[2];
+  const items = [{ d: outside ? -Infinity : Infinity, fn: drawPlate }];   // painter's order: farthest first (depth grows toward the viewer)
+  const real = document.getElementById("o-real").checked;
+  // a solid made by sliding a convex side-view outline (points [x, z]) out from y0 to y1; seen in an orthographic view it is the hull of both ends
+  const hull = P => { P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = []; for (const q of P) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (let i = P.length - 1; i >= 0; i--) { const q = P[i]; while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    return lo.slice(0, -1).concat(up.slice(0, -1)); };
+  const circ = (cx, cz, r, n = 24) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(i * 2 * Math.PI / n), cz + r * Math.sin(i * 2 * Math.PI / n)]);
+  const prism = (out, y0, y1) => { const e0 = out.map(([x, z]) => Pt(x, y0, z)), e1 = out.map(([x, z]) => Pt(x, y1, z));
+    const sum = e0.concat(e1).reduce((t, q) => t + q[2], 0) / (e0.length * 2);
+    return { d: sum, near: (e0[0][2] > e1[0][2] ? e0 : e1), H: hull(e0.concat(e1)) }; };
+  const path = Q => { c.beginPath(); Q.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); };
+  const solid = (S, fill, alpha, hot) => {
+    c.globalAlpha = alpha; c.lineJoin = "round";
+    if (hot) { c.globalAlpha = 1; path(S.H); c.strokeStyle = TC.bad; c.lineWidth = 6; c.stroke(); c.globalAlpha = alpha; }
+    path(S.H); c.fillStyle = fill; c.fill(); c.strokeStyle = TC.ink; c.lineWidth = 1; c.globalAlpha = alpha * 0.7; c.stroke();
+    path(S.near); c.globalAlpha = alpha * 0.45; c.stroke(); c.globalAlpha = 1; };
+  const leg = (li, alpha, main) => {
+    const f = legFrame(li), DEP = LEGS[li].DEP, dx = SERVO_X[li]; if (!f) return;
+    const J = j => Pt(f.p[j][0] + dx, DEP[j], f.p[j][1]), post = LEGS[li].post || 0;
+    const bw = real ? Math.max(2, CS.bar * cam.s) : 7;   // a bar is a capsule as thick as the bar: in this view exactly a line that wide with round ends
+    for (const [k, a, b, l] of BARS3) { if (real && k === "E") continue; const Q = barPts(li, f, k, a, b).map(q => Pt(...q));
+      for (let n = 1; n < Q.length; n++) { const A = Q[n - 1], B = Q[n]; items.push({ d: (A[2] + B[2]) / 2, fn: () => {
+      c.globalAlpha = alpha; c.lineCap = "round";
+      const line = (col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke(); };
+      if (main && HOT === k) line(TC.hot, bw + 11);
+      if (hiPart(li, k) && !(real && COLL_HI[li].startsWith("knuckle"))) { c.globalAlpha = 1; line(TC.bad, bw + 9); c.globalAlpha = alpha; }
+      if (real) { c.globalAlpha = alpha * 0.7; line(TC.ink, bw + 2); c.globalAlpha = alpha; }
+      line(COL[l], bw); c.globalAlpha = 1; } }); } }
+    if (real) {
+      // the horn: hub round the shaft, boss at joint 4, a plate CS.horn thick on top of its post
+      const c4 = [f.p[4][0] + dx, f.p[4][1]], H = prism(hull(circ(dx, 0, CS.hub, 32).concat(circ(c4[0], c4[1], CS.boss, 24))), post, post + CS.horn);
+      items.push({ d: H.d, fn: () => solid(H, COL.E, alpha, hiPart(li, "E") || (main && HOT === "E")) });
+      // fork knuckles at joints 6, 7, 8 and 9: as wide as a fork end, along the screw; D holds 6 and 7, G holds 8 and 9
+      for (const j of FORK_JOINTS) { const K = prism(circ(f.p[j][0] + dx, f.p[j][1], CS.bar / 2), DEP[j] - CS.fork / 2, DEP[j] + CS.fork / 2);
+        items.push({ d: K.d + 0.5, fn: () => solid(K, j < 8 ? COL.D : COL.G, alpha, COLL_HI && COLL_HI[li] === `knuckle ${j}`) }); }
+    }
+    if (post > 0) { const S = prism(circ(dx, 0, CS.postR), 0, post);
+      items.push({ d: S.d, fn: () => solid(S, TC.muted, alpha, COLL_HI && COLL_HI[li] === "post") }); }
+    for (const j of DEPTH_JOINTS) { const A = J(j); items.push({ d: A[2] + 1e6, fn: () => {   // joints after every bar, so a bar never hides its own pin
+      c.globalAlpha = alpha;
+      if (real) {   // the 2.8 hole, and the foot
+        if (j === "foot") { c.beginPath(); c.arc(A[0], A[1], Math.max(3, CS.bar / 2 * cam.s * 0.6), 0, 7); c.fillStyle = COL.G; c.fill(); }
+        else { c.beginPath(); c.arc(A[0], A[1], Math.max(2, 1.4 * cam.s), 0, 7); c.fillStyle = TC.ink; c.fill(); }
+      } else {
+        if (j !== "foot") { const p1 = Pt(f.p[j][0] + dx, DEP[j] - 4, f.p[j][1]), p2 = Pt(f.p[j][0] + dx, DEP[j] + 4, f.p[j][1]);
+          c.strokeStyle = TC.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); c.stroke(); }
+        c.beginPath(); c.arc(A[0], A[1], j === "foot" ? 6 : 4.5, 0, 7); c.fillStyle = j === "foot" ? COL.G : TC.panel; c.fill();
+        if (j !== "foot") { c.strokeStyle = TC.ink; c.lineWidth = 2; c.stroke(); }
+      }
+      const off = real ? Math.max(8, bw / 2 + 4) : 8;
+      if (main && j !== "foot" && document.getElementById("o-labels").checked) { c.font = "bold 12px system-ui"; c.textAlign = "left";
+        c.fillStyle = TC.ink; c.fillRect(A[0] + off, A[1] - off - 8, 16, 15); c.fillStyle = TC.panel; c.fillText(String(j), A[0] + off + 4, A[1] - off + 4); }
+      if (!main && j === 2) { c.font = "bold 12px system-ui"; c.textAlign = "center"; c.fillStyle = TC.muted; c.fillText(`leg ${li + 1}`, A[0], A[1] - off - 4); }
+      c.globalAlpha = 1; } }); }
+  };
+  const inColl = k => INSPECT && (k === INSPECT.i || k === INSPECT.j);   // while a collision is shown, its two legs stand out and the rest fade
+  for (let k = 0; k < 4; k++) if (k !== ACTIVE && legShown(k)) leg(k, INSPECT ? (inColl(k) ? 0.9 : 0.12) : 0.5, false);
+  if (legShown(ACTIVE)) leg(ACTIVE, INSPECT && !inColl(ACTIVE) ? 0.25 : 1, true);
+  items.sort((a, b) => a.d - b.d).forEach(it => it.fn());
+  if (COLL_PT) {   // the contact being shown: a ring that stays the same size on screen
+    const A = Pt(...COLL_PT), ring = (col, w) => { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); c.arc(A[0], A[1], 16, 0, 7);
+      for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { c.moveTo(A[0] + u * 20, A[1] + v * 20); c.lineTo(A[0] + u * 30, A[1] + v * 30); } c.stroke(); };
+    c.lineCap = "round"; ring(TC.panel, 7); ring(TC.bad, 3);
+  }
+  // axes key
+  const o0 = [W - 60, H - 46], ax = (X, Yw, Z, t) => { const a = proj3(0, 0, 0, [0, 0, 0]), b = proj3(X, Yw, Z, [0, 0, 0]);
+    const dx = (b[0] - a[0]) / cam.s * 22, dy = (b[1] - a[1]) / cam.s * 22; c.strokeStyle = TC.muted; c.lineWidth = 2; c.beginPath(); c.moveTo(...o0); c.lineTo(o0[0] + dx, o0[1] + dy); c.stroke();
+    c.fillStyle = TC.muted; c.font = "11px system-ui"; c.textAlign = "center"; c.fillText(t, o0[0] + dx * 1.35, o0[1] + dy * 1.35 + 4); };
+  ax(1, 0, 0, "front"); ax(0, 1, 0, "out"); ax(0, 0, 1, "up");
+}
+// top view: drag a joint up/down to set how far out it sits; elsewhere pans
+let tdrag = null;
+function topJointAt(e) {
+  const f = nearestFrame(); if (!f) return null; const r = cvt.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  let best = null, bd = 12; for (const j of DEPTH_JOINTS) { const A = Tt(f.p[j][0] + SERVO_X[ACTIVE], DEP[j]), d = Math.hypot(A[0] - x, A[1] - y); if (d < bd) { bd = d; best = j; } } return best;
+}
+cvt.addEventListener("mousedown", e => { if (e.button === 1) e.preventDefault(); const j = e.button === 0 ? topJointAt(e) : null;
+  if (j !== null) { playing = false; document.getElementById("b-play").textContent = "Play"; tdrag = { j, y0: e.clientY, d0: DEP[j] }; cvt.style.cursor = "ns-resize"; }
+  else { tdrag = { pan: true, x0: e.clientX, y0: e.clientY, ox: TV.ox, oy: TV.oy }; cvt.style.cursor = "grabbing"; } });
+window.addEventListener("mouseup", () => { if (tdrag) { const was = tdrag; tdrag = null; cvt.style.cursor = "grab"; if (!was.pan) saveDep(); else draw(); } });
+window.addEventListener("mousemove", e => {
+  if (!tdrag) { if (e.target === cvt) cvt.style.cursor = topJointAt(e) !== null ? "ns-resize" : "grab"; return; }
+  if (tdrag.pan) { TV.ox = tdrag.ox + e.clientX - tdrag.x0; TV.oy = tdrag.oy + e.clientY - tdrag.y0; draw(); return; }
+  const v = Math.max(0, Math.round((tdrag.d0 + (e.clientY - tdrag.y0) / TV.s) * 2) / 2);
+  DEP[tdrag.j] = v; depInputs[tdrag.j].r.value = v; depInputs[tdrag.j].n.value = v; barTable(); draw(); });
+cvt.addEventListener("wheel", e => { e.preventDefault(); const r = cvt.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; const k = Math.exp(-e.deltaY * 0.0015);
+  TV.ox = mx - (mx - TV.ox) * k; TV.oy = my - (my - TV.oy) * k; TV.s *= k; draw(); }, { passive: false });
+cvt.addEventListener("dblclick", () => { TV.init = false; draw(); });
+// 3D view, Fusion's mouse layout: middle-drag pans, Shift + middle-drag orbits (turntable, up stays up),
+// scroll zooms toward the pointer, double middle-click fits. Left-drag also orbits, for a touchpad.
+let d3 = null, lastMid = 0;
+const fit3 = () => { cam.s = 0; cam.t = null; saveCam(); draw(); };
+cv3.addEventListener("contextmenu", e => e.preventDefault());
+cv3.addEventListener("auxclick", e => { if (e.button === 1) e.preventDefault(); });
+// on Side or Top the 3D view is flat, and joints can be dragged as in the old flat views
+const snap3 = () => Math.abs(((cam.yaw % 360) + 540) % 360 - 180) < 1e-6 ? (Math.abs(cam.pitch) < 1e-6 ? "side" : Math.abs(cam.pitch - 89) < 1e-6 ? "top" : null) : null;
+function joint3At(e, list) {
+  const f = nearestFrame(); if (!f || !cam.t || !cam.s || !legShown(ACTIVE)) return null;
+  const r = cv3.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, D = LEGS[ACTIVE].DEP, dx = SERVO_X[ACTIVE];
+  let best = null, bd = Math.max(12, CS.bar / 2 * cam.s); for (const j of list) { const A = proj3(f.p[j][0] + dx, D[j], f.p[j][1], cam.t), d = Math.hypot(A[0] - x, A[1] - y); if (d < bd) { bd = d; best = j; } }
+  return best;
+}
+function sideAt(e) {   // pointer to the leg's own side-view coordinates, when the 3D view is on Side
+  const r = cv3.getBoundingClientRect(); return [cam.t[0] + (e.clientX - r.left - r.width / 2) / cam.s - SERVO_X[ACTIVE], cam.t[2] - (e.clientY - r.top - r.height / 2) / cam.s];
+}
+cv3.addEventListener("mousedown", e => {
+  if (jdrag || d3) { e.preventDefault(); return; }   // one gesture at a time: a second button does nothing until the first is let go
+  if (e.button === 0 && !e.shiftKey && snap3() && !INSPECT) {
+    const mode = snap3(), j = joint3At(e, mode === "side" ? DRAGGABLE : DEPTH_JOINTS);
+    if (j !== null) { e.preventDefault(); playing = false; document.getElementById("b-play").textContent = "Play";
+      if (mode === "side") { theta = Math.round(theta) % 360; const p0 = Object.assign({}, nearestFrame().p), g = sideAt(e), off = [p0[j][0] - g[0], p0[j][1] - g[1]];
+        jdrag = { k: j, p0, th: theta, at: ev => { const q = sideAt(ev); return [q[0] + off[0], q[1] + off[1]]; } }; cv3.style.cursor = "move"; }
+      else { d3 = { depth: j, y0: e.clientY, d0: LEGS[ACTIVE].DEP[j] }; cv3.style.cursor = "ns-resize"; }
+      return; } }
+  const orbit = e.button === 0 || (e.button === 1 && e.shiftKey);
+  if (e.button === 2) return;
+  d3 = { orbit, mid: e.button === 1, moved: false, x: e.clientX, y: e.clientY, yaw: cam.yaw, pitch: cam.pitch, t: cam.t ? cam.t.slice() : null };
+  cv3.style.cursor = orbit ? "move" : "grabbing"; e.preventDefault(); });
+window.addEventListener("mouseup", () => { if (!d3) return;
+  if (d3.depth !== undefined) { d3 = null; cv3.style.cursor = "grab"; saveDep(); return; }
+  if (d3.mid && !d3.moved) { const now = performance.now(); if (now - lastMid < 400) { lastMid = 0; d3 = null; cv3.style.cursor = "grab"; fit3(); return; } lastMid = now; }   // double middle-click: fit
+  d3 = null; cv3.style.cursor = "grab"; saveCam(); });
+window.addEventListener("mousemove", e => {
+  if (!d3) { if (e.target === cv3 && !jdrag) { const m = snap3(); cv3.style.cursor = m && !INSPECT && joint3At(e, m === "side" ? DRAGGABLE : DEPTH_JOINTS) !== null ? (m === "side" ? "move" : "ns-resize") : "grab"; } return; }
+  if (d3.depth !== undefined) { const j = d3.depth, v = Math.max(0, Math.round((d3.d0 + (e.clientY - d3.y0) / (cam.s * Math.sin(rad(cam.pitch)))) * 2) / 2);
+    LEGS[ACTIVE].DEP[j] = v; if (depInputs[j]) { depInputs[j].r.value = v; depInputs[j].n.value = v; } barTable(); draw(); return; }
+  const dx = e.clientX - d3.x, dy = e.clientY - d3.y; if (Math.abs(dx) + Math.abs(dy) > 3) d3.moved = true;
+  if (d3.orbit) { cam.yaw = d3.yaw + dx * 0.4; cam.pitch = Math.max(-89, Math.min(89, d3.pitch + dy * 0.4)); }
+  else if (d3.t) { const { R, U } = camAxes(); cam.t = d3.t.map((v, i) => v - R[i] * dx / cam.s + U[i] * dy / cam.s); }
+  draw(); });
+cv3.addEventListener("wheel", e => { e.preventDefault(); if (!cam.t || !cam.s) return;
+  const r = cv3.getBoundingClientRect(), a = (e.clientX - r.left - r.width / 2) / cam.s, b = -(e.clientY - r.top - r.height / 2) / cam.s;
+  const k = Math.exp(-e.deltaY * 0.0015), { R, U } = camAxes();
+  cam.t = cam.t.map((v, i) => v + (R[i] * a + U[i] * b) * (1 - 1 / k)); cam.s *= k; saveCam(); draw(); }, { passive: false });
+cv3.addEventListener("keydown", e => { const m = { ArrowLeft: ["yaw", 5], ArrowRight: ["yaw", -5], ArrowUp: ["pitch", 5], ArrowDown: ["pitch", -5] }[e.key];
+  if (m) { cam[m[0]] += m[1]; cam.pitch = Math.max(-89, Math.min(89, cam.pitch)); }
+  else if (e.key === "+" || e.key === "=") cam.s *= 1.15; else if (e.key === "-") cam.s /= 1.15; else if (e.key === "f" || e.key === "F") { fit3(); return; } else return;
+  e.preventDefault(); saveCam(); draw(); });
+const setView = (yaw, pitch) => { cam.yaw = yaw; cam.pitch = pitch; cam.s = 0; cam.t = null; saveCam(); draw(); };
+document.getElementById("b-3dreset").onclick = () => setView(CAM0.yaw, CAM0.pitch);
+document.getElementById("b-3dfront").onclick = () => setView(0, 0);
+document.getElementById("b-3dtop").onclick = () => setView(0, 89);
+document.getElementById("b-3dside").onclick = () => setView(-90, 0);
+
+// ---------------------------------------------------------------- status
+function status() {
+  ruleList();
+  const s = document.getElementById("status");
+  const tile = (cls, k, v) => `<div class="stat ${cls}"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  const nf = ruleFails(P), rt = tile(nf ? "bad" : "good", "the six rules", nf ? `✗ ${nf} broken` : "✓ all kept");
+  if (!SW || !SW.frames.length) { s.innerHTML = tile("bad", "turn", "✗ cannot assemble at 0°") + rt; return; }
+  const F = SW.frames, xs = F.map(f => f.p.foot[0]), zs = F.map(f => f.p.foot[1]);
+  const stride = Math.max(...xs) - Math.min(...xs), lift = Math.max(...zs) - Math.min(...zs);
+  const zmin = Math.min(...zs), flat = F.filter(f => f.p.foot[1] < zmin + 5).length / F.length;   // 5 mm: the spring between 7 and 9
+  // angle at joint 8 between 8->6 and 8->9, measured on one consistent side (0-360); rule: never over 180
+  const ang8 = F.map(f => { const a = f.p[6], b = f.p[8], c = f.p[9];
+    let d = Math.atan2(a[1] - b[1], a[0] - b[0]) - Math.atan2(c[1] - b[1], c[0] - b[0]);
+    d = ((d * 180 / Math.PI) % 360 + 360) % 360; return d; });
+  const a8min = Math.min(...ang8), a8max = Math.max(...ang8);
+  const a8ok = a8max < 180 || a8min > 180;
+  s.innerHTML =
+    tile(SW.ok ? "good" : "bad", "turn", SW.ok ? "✓ all the way round" : `✗ jams at ${SW.jam}°`) + rt +
+    tile(a8ok ? "good" : "bad", "angle 6-8-9", a8ok ? `✓ ${(a8max < 180 ? a8min : 360 - a8max).toFixed(0)}–${(a8max < 180 ? a8max : 360 - a8min).toFixed(0)}°` : "✗ passes 180°") +
+    tile("", "stride", `${stride.toFixed(1)} mm`) + tile("", "lift", `${lift.toFixed(1)} mm`) +
+    tile("", "on the ground (5 mm)", `${(flat * 100).toFixed(0)}% of the turn`) +
+    tile("", "foot below the shaft", `${(-zmin).toFixed(1)} mm`) +
+    tile("", "assemblies at 0°", `${nBranches}${nBranches > 1 ? ` <button id="b-branch">Switch</button>` : ""}`) +
+    (COLL ? (() => { const nb = COLL.filter(r => r.gap < 0).length, nt = COLL.filter(r => r.gap >= 0 && r.gap < CS.margin).length;
+      return tile(nb ? "bad" : nt ? "" : "good", "collisions (Sideways tab)", nb ? `✗ ${nb} pair${nb > 1 ? "s" : ""} hit` : nt ? `! ${nt} tight` : "✓ none"); })() : "");
+  const bb = document.getElementById("b-branch"); if (bb) bb.onclick = () => { branch = (branch + 1) % nBranches; changed(true); };
+}
+
+// ---------------------------------------------------------------- wiring
+let pending = null;
+function changed(now, keep) {
+  localStorage.setItem("spiderLeg", JSON.stringify(P)); saveLegs();
+  clearTimeout(pending);
+  pending = setTimeout(() => { solveAll(keep ? keptStart() : null); LEGS[ACTIVE].SW = SW; angleRanges(); status(); barTable(); draw(); scheduleCollide(); }, now ? 0 : 30);
+}
+document.querySelectorAll("#side input[type=checkbox], #o-servo").forEach(e => e.addEventListener("change", draw));
+const thEl = document.getElementById("theta"), thv = document.getElementById("thv");
+thEl.addEventListener("input", () => { clearInspect(); theta = +thEl.value; playing = false; document.getElementById("b-play").textContent = "Play"; thv.textContent = theta + "°"; draw(); });
+const dirBtn = document.getElementById("b-dir");
+const showDir = () => { dirBtn.textContent = dir > 0 ? "Turning: ↺ anticlockwise" : "Turning: ↻ clockwise"; };
+dirBtn.onclick = () => { dir = -dir; localStorage.setItem("spiderLegDir", String(dir)); showDir(); };
+showDir();
+document.getElementById("b-play").onclick = e => { clearInspect(); playing = !playing; e.target.textContent = playing ? "Pause" : "Play"; };
+document.getElementById("b-copyall").onclick = () => { const t = JSON.stringify({ Emax: +emaxEl.value, legs: LEGS.map(L => ({ settings: L.P, depth: L.DEP, jog: L.JOG, phase: L.phase, branch: L.branch })) }, null, 1);
+  document.getElementById("io").value = t; navigator.clipboard && navigator.clipboard.writeText(t).catch(() => {}); };
+document.getElementById("b-copy").onclick = () => { const t = JSON.stringify(Object.assign({ Emax: +emaxEl.value }, P, { depth: DEP }), null, 1); document.getElementById("io").value = t; navigator.clipboard && navigator.clipboard.writeText(t).catch(() => {}); };
+document.getElementById("b-load").onclick = () => { try { const o = JSON.parse(document.getElementById("io").value);
+  if (Array.isArray(o.legs) && o.legs.length === 4) {   // all four legs
+    if (o.Emax) { emaxEl.value = o.Emax; emaxEl.dispatchEvent(new Event("change")); }
+    o.legs.forEach((l, i) => { for (const k in DEFAULTS) if (l.settings && k in l.settings) LEGS[i].P[k] = +l.settings[k];
+      for (const j of DEPTH_JOINTS) if (l.depth && j in l.depth) LEGS[i].DEP[j] = +l.depth[j]; LEGS[i].JOG = Object.assign({}, l.jog || {}); LEGS[i].phase = +l.phase || 0; LEGS[i].branch = +l.branch || 0; LEGS[i].SW = null; });
+    branch = LEGS[ACTIVE].branch; saveLegs(); legPicker(); syncInputs(); syncDep(); changed(true); return; }
+  if (o.Emax) { emaxEl.value = o.Emax; emaxEl.dispatchEvent(new Event("change")); } for (const k in DEFAULTS) if (k in o) P[k] = +o[k];
+  if (o.depth) { for (const j of DEPTH_JOINTS) if (j in o.depth) DEP[j] = +o.depth[j]; syncDep(); saveDep(); }
+  syncInputs(); changed(true); } catch (e) { alert("Not valid settings"); } };
+// optimiser presets (presets.js defines window.LEG_PRESETS; absent file = empty list)
+(function () {
+  const sel = document.getElementById("presets"), list = Array.isArray(window.LEG_PRESETS) ? window.LEG_PRESETS : [];
+  if (!list.length) return;
+  sel.options[0].textContent = `choose one of ${list.length}…`;
+  list.forEach((p, i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = p.name || `preset ${i + 1}`; sel.appendChild(o); });
+  sel.addEventListener("change", () => {
+    const p = list[+sel.value]; if (!p || !p.settings) return;
+    const o = p.settings;
+    if (o.Emax) { emaxEl.value = o.Emax; emaxEl.dispatchEvent(new Event("change")); }
+    for (const k in DEFAULTS) if (k in o) P[k] = +o[k];
+    branch = 0;   // pick the assembly nearest to the optimiser's angles at horn 0
+    if (typeof p.beta0 === "number" && typeof p.phi0 === "number") {
+      const w = a => Math.atan2(Math.sin(a), Math.cos(a)), st = seeds(0);
+      let best = Infinity;
+      st.forEach((s, i) => { const d = Math.abs(w(s[0] - p.beta0)) + Math.abs(w(s[1] - p.phi0)); if (d < best) { best = d; branch = i; } });
+    }
+    if (p.dir === 1 || p.dir === -1) { dir = p.dir; localStorage.setItem("spiderLegDir", String(dir)); showDir(); }
+    syncInputs(); changed(true);
+    document.getElementById("io").value = JSON.stringify(Object.assign({ Emax: +emaxEl.value }, P), null, 1);
+  });
+})();
+document.getElementById("b-reset").onclick = () => { Object.assign(P, DEFAULTS); branch = 0; syncInputs(); changed(true); };
+let drag = null;
+// ---- drag a joint: every other joint stays put; the bars and bends touching it are rewritten to fit
+const unM = (x, y) => [(x - view.ox) / view.s, (view.oy - y) / view.s];
+const DRAGGABLE = [2, 4, 6, 7, 8, 9, "foot"];
+function jointAt(e) {
+  const f = nearestFrame(); if (!f) return null;
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  let best = null, bd = 12;
+  for (const k of DRAGGABLE) { const A = M(f.p[k]), d = Math.hypot(A[0] - x, A[1] - y); if (d < bd) { bd = d; best = k; } }
+  return best;
+}
+function paramsFrom(p) {
+  const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]), nd = d => ((deg(d) % 360) + 540) % 360 - 180;
+  return { p2x: p[2][0], p2z: p[2][1], E: Math.hypot(p[4][0], p[4][1]), B26: dist(p[2], p[6]), B68: dist(p[6], p[8]),
+    bendB: nd(ang(p[6], p[8]) - ang(p[2], p[6])), D: dist(p[6], p[7]), F47: dist(p[4], p[7]), F79: dist(p[7], p[9]),
+    bendF: nd(ang(p[7], p[9]) - ang(p[4], p[7])), G: dist(p[8], p[9]), Gfoot: dist(p[9], p.foot), bendG: nd(ang(p[9], p.foot) - ang(p[8], p[9])) };
+}
+let jdrag = null, jpending = false;
+const JOINT_PARAMS = { 2: ["p2x", "p2z", "B26", "bendB"], 4: ["E", "F47", "bendF"], 6: ["B26", "B68", "bendB", "D"], 7: ["D", "F47", "F79", "bendF"],
+  8: ["B68", "bendB", "G", "bendG"], 9: ["F79", "bendF", "G", "Gfoot", "bendG"], foot: ["Gfoot", "bendG"] };
+function moveJoint(e) {
+  const q = jdrag.at ? jdrag.at(e) : (r => unM(e.clientX - r.left, e.clientY - r.top))(cv.getBoundingClientRect());
+  const p = Object.assign({}, jdrag.p0), k = jdrag.k;
+  // locked settings that depend on this joint: the joint may only move where they keep their values
+  const held = (JOINT_PARAMS[k] || []).filter(x => LOCKS.has(x));
+  const cOf = (key, pt) => { const t = Object.assign({}, p); t[k] = pt; const v = paramsFrom(t)[key] - P[key];
+    return key.startsWith("bend") ? ((v % 360) + 540) % 360 - 180 : v; };
+  const msg = document.getElementById("rulemsg");
+  if (k === 4) {   // the horn end turns the horn (whole degrees); its length can't pass the maximum
+    const th = Math.round(((deg(Math.atan2(q[1], q[0])) % 360) + 360) % 360), ux = Math.cos(rad(th)), uy = Math.sin(rad(th)), Emax = +emaxEl.value;
+    const others = held.filter(x => x !== "E");
+    let E = LOCKS.has("E") ? P.E : Math.min(Math.hypot(q[0], q[1]), Emax);
+    if (others.length > 1 || (others.length === 1 && LOCKS.has("E"))) { msg.textContent = `The horn end can only move where ${others.concat(LOCKS.has("E") ? ["E"] : []).join(" and ")} allow; with those locked, try a different horn angle.`; }
+    if (others.length === 1 && !LOCKS.has("E")) {   // find the horn length along this angle that keeps the locked setting
+      const c = e => cOf(others[0], [e * ux, e * uy]); let best = null, prev = c(0.3), pe = 0.3;
+      for (let i = 1; i <= 200; i++) { const e = 0.3 + (Emax - 0.3) * i / 200, ce = c(e);
+        if (prev * ce <= 0 && Math.abs(prev - ce) < 30) { let lo = pe, hi = e; for (let j = 0; j < 40; j++) { const m = (lo + hi) / 2; (c(lo) * c(m) <= 0) ? hi = m : lo = m; }
+          const root = (lo + hi) / 2; if (best === null || Math.abs(root - Math.hypot(q[0], q[1])) < Math.abs(best - Math.hypot(q[0], q[1]))) best = root; }
+        prev = ce; pe = e; }
+      if (best === null) { msg.textContent = `The horn can't point at ${th}° and keep ${others[0]} locked.`; return; }
+      E = best;
+    } else if (others.length >= 1 && Math.abs(cOf(others[0], [E * ux, E * uy])) > 1e-6) return;
+    p[4] = [E * ux, E * uy]; jdrag.th = th;
+  } else if (held.length >= 2) {
+    msg.textContent = `Joint ${k} can't move: ${held.join(" and ")} are locked and together they hold it in place.`; return;
+  } else if (held.length === 1) {   // slide along the path the locked setting allows, as close to the pointer as it gets
+    let pt = q.slice();
+    for (let i = 0; i < 30; i++) {
+      const c = cOf(held[0], pt), h = 1e-5;
+      const gx = (cOf(held[0], [pt[0] + h, pt[1]]) - c) / h, gy = (cOf(held[0], [pt[0], pt[1] + h]) - c) / h, g2 = gx * gx + gy * gy;
+      if (g2 < 1e-12) break;
+      pt = [pt[0] - c * gx / g2, pt[1] - c * gy / g2];
+      if (Math.abs(c) < 1e-9) break;
+    }
+    if (Math.abs(cOf(held[0], pt)) > 1e-6) return;
+    p[k] = pt;
+  } else p[k] = q;
+  const np = paramsFrom(p), snap = Object.assign({}, P), before = ruleFails(P);
+  for (const x of LOCKS) delete np[x];   // locked values are kept exactly, not re-derived with rounding
+  Object.assign(P, np);
+  if (document.getElementById("o-lock").checked && ruleFails(P) > before) {
+    const broke = RULES.filter(r => !r.ok(P) && r.ok(snap)).map(r => r.name).join(", ");
+    Object.assign(P, snap); document.getElementById("rulemsg").textContent = `Joint ${k} stopped: going further breaks ${broke}.`; return;
+  }
+  document.getElementById("rulemsg").textContent = "";
+  const th = jdrag.th;
+  theta = th; thEl.value = th; thv.textContent = th + "°";
+  const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
+  jdrag.start = carryToZero(th, ang(p[2], p[6]), ang(p[4], p[7]));
+  syncInputs(); localStorage.setItem("spiderLeg", JSON.stringify(P));
+  if (!jpending) { jpending = true; requestAnimationFrame(() => { jpending = false; if (!jdrag) return; solveAll(jdrag.start); angleRanges(); status(); draw(); }); }
+}
+cv.addEventListener("mousedown", e => {
+  const k = e.button === 0 ? jointAt(e) : null;
+  if (k !== null) {
+    playing = false; document.getElementById("b-play").textContent = "Play";
+    theta = Math.round(theta) % 360; const f = nearestFrame();
+    jdrag = { k, p0: Object.assign({}, f.p), th: theta }; cv.style.cursor = "move"; return;
+  }
+  if (e.button === 1) e.preventDefault();
+  drag = [e.clientX, e.clientY, view.ox, view.oy]; cv.style.cursor = "grabbing";
+});
+window.addEventListener("mouseup", () => { drag = null; if (jdrag) { const st = jdrag.start; jdrag = null; if (st) { solveAll(st); LEGS[ACTIVE].SW = SW; } changed(true, true); cv3.style.cursor = "grab"; } cv.style.cursor = "grab"; });
+window.addEventListener("mousemove", e => {
+  if (jdrag) { moveJoint(e); return; }
+  if (!drag) { cv.style.cursor = jointAt(e) !== null ? "move" : "grab"; return; }
+  view.ox = drag[2] + e.clientX - drag[0]; view.oy = drag[3] + e.clientY - drag[1]; draw(); });
+cv.addEventListener("wheel", e => { e.preventDefault(); const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; const k = Math.exp(-e.deltaY * 0.0015); view.ox = mx - (mx - view.ox) * k; view.oy = my - (my - view.oy) * k; view.s *= k; draw(); }, { passive: false });
+
+let last = performance.now();
+function tick(t) {
+  const dt = (t - last) / 1000; last = t;
+  if (playing) { theta = ((theta + dir * dt * +document.getElementById("speed").value) % 360 + 360) % 360; thEl.value = Math.round(theta); thv.textContent = Math.round(theta) + "°"; draw(); }
+  requestAnimationFrame(tick);
+}
+branch = LEGS[ACTIVE].branch; legPicker(); syncInputs(); syncDep(); syncColl(); barTable(); solveAll(); LEGS[ACTIVE].SW = SW; scheduleCollide(); angleRanges(); status(); resize(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>
