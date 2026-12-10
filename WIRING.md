@@ -1,6 +1,6 @@
 # Spider Bot wiring guide
 
-![Wiring diagram](docs/wiring.png)
+![Wiring diagram](docs/images/wiring.png)
 
 ## Before you start
 
