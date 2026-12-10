@@ -1,0 +1,8737 @@
+{
+ "boot": {
+  "file": "main.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 1586,
+    "runs": [
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " safe_mode_requested",
+      "text"
+     ],
+     [
+      "():",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1587,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "print",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"Safe mode: app not started, REPL available.\"",
+      "string"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1588,
+    "runs": [
+     [
+      "else",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1589,
+    "runs": [
+     [
+      "    machine",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "freq",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "240000000",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      "         ",
+      "text"
+     ],
+     [
+      "# some builds boot at 160 MHz",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1590,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1591,
+    "runs": [
+     [
+      "        setup_camera",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1592,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " Exception ",
+      "text"
+     ],
+     [
+      "as",
+      "keyword"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1593,
+    "runs": [
+     [
+      "        log",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "err",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"camera init failed: %s\"",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": null,
+    "runs": [
+     [
+      "    ...",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1596,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "raise",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 1597,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " mount_sd",
+      "text"
+     ],
+     [
+      "():",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1598,
+    "runs": [
+     [
+      "        log",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "ok",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"SD card mounted: %.1f GB free\"",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " sd_free",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1599,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "else",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1600,
+    "runs": [
+     [
+      "        log",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "err",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"SD card: %s\"",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " SD_TEXT",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "sd_state",
+      "text"
+     ],
+     [
+      "])",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1601,
+    "runs": [
+     [
+      "    setup_robot",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1602,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1603,
+    "runs": [
+     [
+      "        asyncio",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "run",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "main",
+      "text"
+     ],
+     [
+      "())",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1604,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " Exception ",
+      "text"
+     ],
+     [
+      "as",
+      "keyword"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ],
+     [
+      "              ",
+      "text"
+     ],
+     [
+      "# blast shield: anything that escapes is logged",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1605,
+    "runs": [
+     [
+      "        log",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "err",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"fatal: %s; restarting in 5 s\"",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1606,
+    "runs": [
+     [
+      "        time",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "sleep",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "5",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      "                   ",
+      "text"
+     ],
+     [
+      "# time to read it on the REPL, or hold safe mode",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1607,
+    "runs": [
+     [
+      "        machine",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "reset",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 88
+ },
+ "main": {
+  "file": "main.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 1571,
+    "runs": [
+     [
+      "async",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "def",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "main",
+      "func"
+     ],
+     [
+      "():",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1572,
+    "runs": [
+     [
+      "    ip ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " start_ap",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1573,
+    "runs": [
+     [
+      "    asyncio",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "create_task",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "camera_task",
+      "text"
+     ],
+     [
+      "())",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1574,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " walker ",
+      "text"
+     ],
+     [
+      "is",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "not",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1575,
+    "runs": [
+     [
+      "        asyncio",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "create_task",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "walker",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "run",
+      "text"
+     ],
+     [
+      "())",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1576,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "await",
+      "keyword"
+     ],
+     [
+      " asyncio",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "start_server",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "handle_client",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "\"0.0.0.0\"",
+      "string"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " PORT",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " backlog",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      "4",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1577,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "print",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"Web server running: http://%s/\"",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " ip",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1578,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "while",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "True",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1579,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1580,
+    "runs": [
+     [
+      "            ",
+      "text"
+     ],
+     [
+      "await",
+      "keyword"
+     ],
+     [
+      " asyncio",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "sleep",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "10",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1581,
+    "runs": [
+     [
+      "            gc",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "collect",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1582,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " Exception ",
+      "text"
+     ],
+     [
+      "as",
+      "keyword"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ],
+     [
+      "          ",
+      "text"
+     ],
+     [
+      "# blast shield: log it and keep serving",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1583,
+    "runs": [
+     [
+      "            log",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "err",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"main loop: %s\"",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 79
+ },
+ "routes": {
+  "file": "main.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 1517,
+    "runs": [
+     [
+      "            ",
+      "text"
+     ],
+     [
+      "break",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 1518,
+    "runs": []
+   },
+   {
+    "n": 1519,
+    "runs": [
+     [
+      "    route",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " _",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " query ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " path",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "partition",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"?\"",
+      "string"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1520,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " route ",
+      "text"
+     ],
+     [
+      "==",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "\"/\"",
+      "string"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": null,
+    "runs": [
+     [
+      "    ...",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1543,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "elif",
+      "keyword"
+     ],
+     [
+      " route ",
+      "text"
+     ],
+     [
+      "==",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "\"/jog\"",
+      "string"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1544,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "await",
+      "keyword"
+     ],
+     [
+      " handle_leg",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "writer",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " route",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " query",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": null,
+    "runs": [
+     [
+      "    ...",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1559,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "pass",
+      "keyword"
+     ],
+     [
+      "                        ",
+      "text"
+     ],
+     [
+      "# client disconnected or stalled; nothing to do",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1560,
+    "runs": [
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " Exception ",
+      "text"
+     ],
+     [
+      "as",
+      "keyword"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1561,
+    "runs": [
+     [
+      "    log",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "err",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"request error: %s\"",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1562,
+    "runs": [
+     [
+      "finally",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1563,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1564,
+    "runs": [
+     [
+      "        writer",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "close",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1565,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "await",
+      "keyword"
+     ],
+     [
+      " writer",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "wait_closed",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1566,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " Exception",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1567,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "pass",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 1568,
+    "runs": [
+     [
+      "    gc",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "collect",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 79
+ },
+ "browser": {
+  "file": "main.py",
+  "lang": "js",
+  "rows": [
+   {
+    "n": 492,
+    "runs": [
+     [
+      "// send while moving (the robot stops by itself if these stop arriving), then one stop",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 493,
+    "runs": [
+     [
+      "setInterval",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "function",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "{",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 494,
+    "runs": [
+     [
+      "  ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "driving ",
+      "text"
+     ],
+     [
+      "||",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "!",
+      "punct"
+     ],
+     [
+      "$",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "'settings'",
+      "string"
+     ],
+     [
+      ").",
+      "punct"
+     ],
+     [
+      "hidden",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "return",
+      "keyword"
+     ],
+     [
+      ";",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 495,
+    "runs": [
+     [
+      "  ",
+      "text"
+     ],
+     [
+      "var",
+      "keyword"
+     ],
+     [
+      " sp ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " speeds",
+      "text"
+     ],
+     [
+      "(),",
+      "punct"
+     ],
+     [
+      " key ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " sp",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "join",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "','",
+      "string"
+     ],
+     [
+      ");",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 496,
+    "runs": [
+     [
+      "  ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "key ",
+      "text"
+     ],
+     [
+      "===",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "'0,0'",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "&&",
+      "punct"
+     ],
+     [
+      " sent ",
+      "text"
+     ],
+     [
+      "===",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "'0,0'",
+      "string"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "return",
+      "keyword"
+     ],
+     [
+      ";",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 497,
+    "runs": [
+     [
+      "  driving ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "true",
+      "keyword"
+     ],
+     [
+      ";",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 498,
+    "runs": [
+     [
+      "  api",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "'/drive?l='",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " sp",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      "]",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "'&r='",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " sp",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "1",
+      "number"
+     ],
+     [
+      "]).",
+      "punct"
+     ],
+     [
+      "then",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "function",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "s",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "{",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 499,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "s",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "error",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " toast",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "s",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "error",
+      "text"
+     ],
+     [
+      ");",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "else",
+      "keyword"
+     ],
+     [
+      " sent ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " key",
+      "text"
+     ],
+     [
+      ";",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 500,
+    "runs": [
+     [
+      "  ",
+      "text"
+     ],
+     [
+      "},",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "function",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "{",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 501,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "key ",
+      "text"
+     ],
+     [
+      "!==",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "'0,0'",
+      "string"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " toast",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "'Robot not reachable. It stops by itself.'",
+      "string"
+     ],
+     [
+      ");",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 502,
+    "runs": [
+     [
+      "  ",
+      "text"
+     ],
+     [
+      "}).",
+      "punct"
+     ],
+     [
+      "then",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "function",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "{",
+      "punct"
+     ],
+     [
+      " driving ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "false",
+      "keyword"
+     ],
+     [
+      ";",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "});",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 503,
+    "runs": [
+     [
+      "},",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "150",
+      "number"
+     ],
+     [
+      ");",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 86
+ },
+ "drive": {
+  "file": "walk.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 34,
+    "runs": [
+     [
+      "def",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "drive",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " left",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " right",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 35,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "\"\"\"Returns an error message, or None when the speeds were taken.\"\"\"",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 36,
+    "runs": [
+     [
+      "    left ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "max",
+      "func"
+     ],
+     [
+      "(-",
+      "punct"
+     ],
+     [
+      "100",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "min",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "100",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "int",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "left",
+      "text"
+     ],
+     [
+      ")))",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 37,
+    "runs": [
+     [
+      "    right ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "max",
+      "func"
+     ],
+     [
+      "(-",
+      "punct"
+     ],
+     [
+      "100",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "min",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "100",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "int",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "right",
+      "text"
+     ],
+     [
+      ")))",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 38,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "left",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "right ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " left",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " right",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 39,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "last_cmd ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " time",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "ticks_ms",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 40,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " left ",
+      "text"
+     ],
+     [
+      "or",
+      "punct"
+     ],
+     [
+      " right",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 41,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "manual",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 42,
+    "runs": [
+     [
+      "            ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "servos",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "stop_all",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ],
+     [
+      "       ",
+      "text"
+     ],
+     [
+      "# leave hand control cleanly",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 43,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "manual ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "False",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 44,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "return",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": null,
+    "runs": [
+     [
+      "    ...",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 51,
+    "runs": [
+     [
+      "def",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "steer",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " dt",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 52,
+    "runs": [
+     [
+      "    step ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " RAMP_PER_S ",
+      "text"
+     ],
+     [
+      "*",
+      "punct"
+     ],
+     [
+      " dt",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 53,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "for",
+      "keyword"
+     ],
+     [
+      " side",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " want ",
+      "text"
+     ],
+     [
+      "in",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "((",
+      "punct"
+     ],
+     [
+      "\"L\"",
+      "string"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "left",
+      "text"
+     ],
+     [
+      "),",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"R\"",
+      "string"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "right",
+      "text"
+     ],
+     [
+      ")):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 54,
+    "runs": [
+     [
+      "        v ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "now",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "side",
+      "text"
+     ],
+     [
+      "]",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 55,
+    "runs": [
+     [
+      "        v ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "min",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "v ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " step",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " want",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " want ",
+      "text"
+     ],
+     [
+      ">",
+      "punct"
+     ],
+     [
+      " v ",
+      "text"
+     ],
+     [
+      "else",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "max",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "v ",
+      "text"
+     ],
+     [
+      "-",
+      "punct"
+     ],
+     [
+      " step",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " want",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 56,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "now",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "side",
+      "text"
+     ],
+     [
+      "]",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " v",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 57,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "servos",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "speed ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "{",
+      "punct"
+     ],
+     [
+      "ch",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "now",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "s",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "\"side\"",
+      "string"
+     ],
+     [
+      "]]",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "for",
+      "keyword"
+     ],
+     [
+      " ch",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " s ",
+      "text"
+     ],
+     [
+      "in",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "servos",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "by_ch",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "items",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 58,
+    "runs": [
+     [
+      "                         ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "now",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "s",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "\"side\"",
+      "string"
+     ],
+     [
+      "]]}",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 87
+ },
+ "run": {
+  "file": "walk.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 63,
+    "runs": [
+     [
+      "while",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "True",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 64,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "await",
+      "keyword"
+     ],
+     [
+      " asyncio",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "sleep_ms",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "int",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "dt ",
+      "text"
+     ],
+     [
+      "*",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "1000",
+      "number"
+     ],
+     [
+      "))",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 65,
+    "runs": [
+     [
+      "    now ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " time",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "ticks_ms",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 66,
+    "runs": [
+     [
+      "    elapsed ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "min",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "time",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "ticks_diff",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "now",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " last",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "/",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "1000",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0.1",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 67,
+    "runs": [
+     [
+      "    last ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " now",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 68,
+    "runs": [
+     [
+      "    moving ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "False",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 69,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "not",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "manual",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 70,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " time",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "ticks_diff",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "now",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "last_cmd",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      ">",
+      "punct"
+     ],
+     [
+      " DEADMAN_MS ",
+      "text"
+     ],
+     [
+      "and",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "left ",
+      "text"
+     ],
+     [
+      "or",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "right",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 71,
+    "runs": [
+     [
+      "            ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "left ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "right ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ]
+    ]
+   },
+   {
+    "n": 72,
+    "runs": [
+     [
+      "            log",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "err",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"drive commands stopped arriving: robot stopped\"",
+      "string"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 73,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "steer",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "elapsed",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 74,
+    "runs": [
+     [
+      "        moving ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "bool",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "servos",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "speed",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 75,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " moving ",
+      "text"
+     ],
+     [
+      "!=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "walking",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 76,
+    "runs": [
+     [
+      "            log",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "ok",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"walking: left %d, right %d\"",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "left",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "right",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " moving ",
+      "text"
+     ],
+     [
+      "else",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "\"stopped\"",
+      "string"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 77,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "walking ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " moving",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 78,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 79,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "servos",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "tick",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 80,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " OSError ",
+      "text"
+     ],
+     [
+      "as",
+      "keyword"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 81,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "stop",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 82,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "servos",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "jog ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "{}",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 83,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " time",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "ticks_diff",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "now",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "err_logged",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      ">=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "5000",
+      "number"
+     ],
+     [
+      ":",
+      "punct"
+     ],
+     [
+      "   ",
+      "text"
+     ],
+     [
+      "# it retries every tick",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 84,
+    "runs": [
+     [
+      "            ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "err_logged ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " now",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 85,
+    "runs": [
+     [
+      "            log",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "err",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "\"servo driver not answering (%s): robot stopped\"",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 99
+ },
+ "tick": {
+  "file": "servos.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 154,
+    "runs": [
+     [
+      "s ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "by_ch",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "ch",
+      "text"
+     ],
+     [
+      "]",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 155,
+    "runs": [
+     [
+      "sign ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "-",
+      "punct"
+     ],
+     [
+      "1",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " s",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "\"invert\"",
+      "string"
+     ],
+     [
+      "]",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "else",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "1",
+      "number"
+     ]
+    ]
+   },
+   {
+    "n": 156,
+    "runs": [
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " direction ",
+      "text"
+     ],
+     [
+      "==",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "or",
+      "punct"
+     ],
+     [
+      " pulse_offset ",
+      "text"
+     ],
+     [
+      "<=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 157,
+    "runs": [
+     [
+      "    direction",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " pulse_offset ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ]
+    ]
+   },
+   {
+    "n": 158,
+    "runs": [
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "running",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "get",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "ch",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "!=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "direction",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " pulse_offset",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 159,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "# forget what was sent until the write succeeds, so a failed stop is retried",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 160,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "running",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "pop",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "ch",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 161,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " direction ",
+      "text"
+     ],
+     [
+      "==",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 162,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "pca",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "off",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "ch",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 163,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "else",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 164,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "pca",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "pulse_us",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "ch",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " s",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "\"stop\"",
+      "string"
+     ],
+     [
+      "]",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " sign ",
+      "text"
+     ],
+     [
+      "*",
+      "punct"
+     ],
+     [
+      " direction ",
+      "text"
+     ],
+     [
+      "*",
+      "punct"
+     ],
+     [
+      " pulse_offset",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 165,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "running",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "ch",
+      "text"
+     ],
+     [
+      "]",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "direction",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " pulse_offset",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": null,
+    "runs": [
+     [
+      "    ...",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 178,
+    "runs": [
+     [
+      "    v ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "speed",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "get",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "ch",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 179,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "not",
+      "punct"
+     ],
+     [
+      " v",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 180,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "send",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "ch",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 181,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "continue",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 182,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "send",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "ch",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "1",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " v ",
+      "text"
+     ],
+     [
+      ">",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "else",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "-",
+      "punct"
+     ],
+     [
+      "1",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "int",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "cfg",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "\"cruise_us\"",
+      "string"
+     ],
+     [
+      "]",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "*",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "abs",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "v",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "/",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "100",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0.5",
+      "number"
+     ],
+     [
+      "))",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 86
+ },
+ "pca": {
+  "file": "servos.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 33,
+    "runs": [
+     [
+      "class",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "PCA9685",
+      "cls"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 34,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "def",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "__init__",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " i2c",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " addr",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      "PCA_ADDR",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 35,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "i2c ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " i2c",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 36,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "addr ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " addr",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 37,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "_w",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "_MODE1",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0x10",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      "                        ",
+      "text"
+     ],
+     [
+      "# sleep, so the prescaler can be set",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 38,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "_w",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "_PRESCALE",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "round",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "25000000",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "/",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "4096",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "*",
+      "punct"
+     ],
+     [
+      " FREQ_HZ",
+      "text"
+     ],
+     [
+      "))",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "-",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "1",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 39,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "_w",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "_MODE1",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0x20",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      "                        ",
+      "text"
+     ],
+     [
+      "# wake, register auto-increment on",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 40,
+    "runs": [
+     [
+      "        time",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "sleep_ms",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "1",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      "                             ",
+      "text"
+     ],
+     [
+      "# oscillator start-up",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 41,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "_w",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "_MODE2",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0x04",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      "                        ",
+      "text"
+     ],
+     [
+      "# totem-pole outputs",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 42,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "all_off",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 43,
+    "runs": []
+   },
+   {
+    "n": 44,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "def",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "_w",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " reg",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " value",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 45,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "i2c",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "writeto_mem",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "addr",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " reg",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "bytes",
+      "func"
+     ],
+     [
+      "([",
+      "punct"
+     ],
+     [
+      "value",
+      "text"
+     ],
+     [
+      "]))",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 46,
+    "runs": []
+   },
+   {
+    "n": 47,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "def",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "pulse_us",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ch",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " us",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 48,
+    "runs": [
+     [
+      "        ticks ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "int",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "us ",
+      "text"
+     ],
+     [
+      "*",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "4096",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "*",
+      "punct"
+     ],
+     [
+      " FREQ_HZ ",
+      "text"
+     ],
+     [
+      "/",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "1000000",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0.5",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 49,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "i2c",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "writeto_mem",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "addr",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " _LED0 ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "4",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "*",
+      "punct"
+     ],
+     [
+      " ch",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 50,
+    "runs": [
+     [
+      "                             ",
+      "text"
+     ],
+     [
+      "bytes",
+      "func"
+     ],
+     [
+      "([",
+      "punct"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ticks ",
+      "text"
+     ],
+     [
+      "&",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0xFF",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ticks ",
+      "text"
+     ],
+     [
+      ">>",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "8",
+      "number"
+     ],
+     [
+      "]))",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 51,
+    "runs": []
+   },
+   {
+    "n": 52,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "def",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "off",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ch",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 53,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "i2c",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "writeto_mem",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "self",
+      "func"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "addr",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " _LED0 ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "4",
+      "number"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "*",
+      "punct"
+     ],
+     [
+      " ch",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "b\"\\x00\\x00\\x00\\x10\"",
+      "string"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 89
+ },
+ "camera": {
+  "file": "main.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 1165,
+    "runs": [
+     [
+      "frame ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " cam",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "capture",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1166,
+    "runs": [
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " frame ",
+      "text"
+     ],
+     [
+      "is",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1167,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "await",
+      "keyword"
+     ],
+     [
+      " asyncio",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "sleep_ms",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "5",
+      "number"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1168,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "continue",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 1169,
+    "runs": [
+     [
+      "n ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "len",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "frame",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1170,
+    "runs": [
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1171,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " viewer ",
+      "text"
+     ],
+     [
+      "is",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "not",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1172,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1173,
+    "runs": [
+     [
+      "            view_offer",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "frame",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1174,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " OSError",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1175,
+    "runs": [
+     [
+      "            viewer ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " view_rest ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ],
+     [
+      "   ",
+      "text"
+     ],
+     [
+      "# gone; its handler closes the socket",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1176,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " recorder ",
+      "text"
+     ],
+     [
+      "is",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "not",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1177,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1178,
+    "runs": [
+     [
+      "            recorder",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "add",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "frame",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      "         ",
+      "text"
+     ],
+     [
+      "# straight from the driver's buffer",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1179,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " OSError ",
+      "text"
+     ],
+     [
+      "as",
+      "keyword"
+     ],
+     [
+      " e",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1180,
+    "runs": [
+     [
+      "            recording_failed",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "e",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1181,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " viewer ",
+      "text"
+     ],
+     [
+      "is",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "not",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "and",
+      "punct"
+     ],
+     [
+      " view_rest ",
+      "text"
+     ],
+     [
+      "is",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "not",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1182,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ],
+     [
+      "                            ",
+      "text"
+     ],
+     [
+      "# the card write gave Wi-Fi time to drain",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1183,
+    "runs": [
+     [
+      "            view_offer",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "frame",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1184,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " OSError",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1185,
+    "runs": [
+     [
+      "            viewer ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " view_rest ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 1186,
+    "runs": [
+     [
+      "finally",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1187,
+    "runs": [
+     [
+      "    cam",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "free_buffer",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ],
+     [
+      "                   ",
+      "text"
+     ],
+     [
+      "# give it back before anything else can run",
+      "comment"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 83
+ },
+ "offer": {
+  "file": "main.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 1120,
+    "runs": [
+     [
+      "def",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "view_offer",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "frame",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1121,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "\"\"\"Give the viewer this frame if it's ready for a new one, else push its backlog.\"\"\"",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1122,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "global",
+      "keyword"
+     ],
+     [
+      " view_rest",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " view_frames",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 1123,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " view_rest ",
+      "text"
+     ],
+     [
+      "is",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "not",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ],
+     [
+      "       ",
+      "text"
+     ],
+     [
+      "# still busy with an earlier frame",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1124,
+    "runs": [
+     [
+      "        n ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " view_write",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "view_rest",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1125,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " n ",
+      "text"
+     ],
+     [
+      "==",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "len",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "view_rest",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1126,
+    "runs": [
+     [
+      "            view_rest ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 1127,
+    "runs": [
+     [
+      "            view_frames ",
+      "text"
+     ],
+     [
+      "+=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "1",
+      "number"
+     ]
+    ]
+   },
+   {
+    "n": 1128,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "elif",
+      "keyword"
+     ],
+     [
+      " n",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1129,
+    "runs": [
+     [
+      "            view_rest ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " view_rest",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "n",
+      "text"
+     ],
+     [
+      ":]",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1130,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "return",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 1131,
+    "runs": [
+     [
+      "    head ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "PART ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "len",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "frame",
+      "text"
+     ],
+     [
+      ")).",
+      "punct"
+     ],
+     [
+      "encode",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1132,
+    "runs": [
+     [
+      "    n ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " view_write",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "head",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1133,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " n ",
+      "text"
+     ],
+     [
+      "==",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1134,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "return",
+      "keyword"
+     ],
+     [
+      "                      ",
+      "text"
+     ],
+     [
+      "# no room at all: skip this frame for the viewer",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1135,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " n ",
+      "text"
+     ],
+     [
+      "<",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "len",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "head",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1136,
+    "runs": [
+     [
+      "        keep_for_viewer",
+      "text"
+     ],
+     [
+      "((",
+      "punct"
+     ],
+     [
+      "memoryview",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "head",
+      "text"
+     ],
+     [
+      ")[",
+      "punct"
+     ],
+     [
+      "n",
+      "text"
+     ],
+     [
+      ":],",
+      "punct"
+     ],
+     [
+      " frame",
+      "text"
+     ],
+     [
+      "))",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1137,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "return",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 1138,
+    "runs": [
+     [
+      "    n ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " view_write",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "frame",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      "           ",
+      "text"
+     ],
+     [
+      "# straight from the camera's buffer when it fits",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 1139,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " n ",
+      "text"
+     ],
+     [
+      "==",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "len",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "frame",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1140,
+    "runs": [
+     [
+      "        view_frames ",
+      "text"
+     ],
+     [
+      "+=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "1",
+      "number"
+     ]
+    ]
+   },
+   {
+    "n": 1141,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "else",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 1142,
+    "runs": [
+     [
+      "        keep_for_viewer",
+      "text"
+     ],
+     [
+      "((",
+      "punct"
+     ],
+     [
+      "frame",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "n",
+      "text"
+     ],
+     [
+      ":],))",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 88
+ },
+ "log": {
+  "file": "eventlog.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 24,
+    "runs": [
+     [
+      "def",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "write",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "kind",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " message",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 25,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "\"\"\"Append one line. Never raises: a full or broken flash must not stop the robot.\"\"\"",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 26,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "global",
+      "keyword"
+     ],
+     [
+      " _size",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 27,
+    "runs": [
+     [
+      "    line ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "\"%d %s %s\\n\"",
+      "string"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "%",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "time",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "ticks_ms",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "//",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "1000",
+      "number"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " kind",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " message",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 28,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "print",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "line",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " end",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      "\"\"",
+      "string"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 29,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 30,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " _size ",
+      "text"
+     ],
+     [
+      "is",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "None",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 31,
+    "runs": [
+     [
+      "            _size ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " _current_size",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 32,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " _size ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "len",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "line",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      ">",
+      "punct"
+     ],
+     [
+      " MAX_BYTES",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 33,
+    "runs": [
+     [
+      "            ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 34,
+    "runs": [
+     [
+      "                os",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "remove",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "LOG_OLD",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 35,
+    "runs": [
+     [
+      "            ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " OSError",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 36,
+    "runs": [
+     [
+      "                ",
+      "text"
+     ],
+     [
+      "pass",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": 37,
+    "runs": [
+     [
+      "            os",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "rename",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "LOG_FILE",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " LOG_OLD",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 38,
+    "runs": [
+     [
+      "            _size ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "0",
+      "number"
+     ]
+    ]
+   },
+   {
+    "n": 39,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "with",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "open",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "LOG_FILE",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "\"a\"",
+      "string"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "as",
+      "keyword"
+     ],
+     [
+      " f",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 40,
+    "runs": [
+     [
+      "            f",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "write",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "line",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 41,
+    "runs": [
+     [
+      "        _size ",
+      "text"
+     ],
+     [
+      "+=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "len",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "line",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 42,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " OSError",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 88
+ },
+ "config": {
+  "file": "servos.py",
+  "lang": "py",
+  "rows": [
+   {
+    "n": 97,
+    "runs": [
+     [
+      "    cfg ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " default_config",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 98,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "try",
+      "keyword"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 99,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "with",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "open",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "CONFIG_FILE",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "as",
+      "keyword"
+     ],
+     [
+      " f",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 100,
+    "runs": [
+     [
+      "            saved ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " json",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "load",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "f",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 101,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "for",
+      "keyword"
+     ],
+     [
+      " key ",
+      "text"
+     ],
+     [
+      "in",
+      "punct"
+     ],
+     [
+      " SHARED_LIMITS",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 102,
+    "runs": [
+     [
+      "            ",
+      "text"
+     ],
+     [
+      "if",
+      "keyword"
+     ],
+     [
+      " key ",
+      "text"
+     ],
+     [
+      "in",
+      "punct"
+     ],
+     [
+      " saved",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 103,
+    "runs": [
+     [
+      "                cfg",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "key",
+      "text"
+     ],
+     [
+      "]",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " saved",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "key",
+      "text"
+     ],
+     [
+      "]",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": null,
+    "runs": [
+     [
+      "    ...",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 110,
+    "runs": [
+     [
+      "        check_config",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "cfg",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 111,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " OSError",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 112,
+    "runs": [
+     [
+      "        ",
+      "text"
+     ],
+     [
+      "pass",
+      "keyword"
+     ],
+     [
+      "                                         ",
+      "text"
+     ],
+     [
+      "# first start: defaults",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 113,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "except",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "ValueError",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " KeyError",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " TypeError",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 114,
+    "runs": [
+     [
+      "        cfg ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " default_config",
+      "text"
+     ],
+     [
+      "()",
+      "punct"
+     ],
+     [
+      "                       ",
+      "text"
+     ],
+     [
+      "# a broken file is not trusted",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 115,
+    "runs": [
+     [
+      "        cfg",
+      "text"
+     ],
+     [
+      "[",
+      "punct"
+     ],
+     [
+      "\"broken\"",
+      "string"
+     ],
+     [
+      "]",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "=",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "True",
+      "keyword"
+     ]
+    ]
+   },
+   {
+    "n": null,
+    "runs": [
+     [
+      "    ...",
+      "comment"
+     ]
+    ]
+   },
+   {
+    "n": 124,
+    "runs": [
+     [
+      "def",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "_write_json",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "path",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " data",
+      "text"
+     ],
+     [
+      "):",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 125,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "import",
+      "keyword"
+     ],
+     [
+      " os",
+      "text"
+     ]
+    ]
+   },
+   {
+    "n": 126,
+    "runs": [
+     [
+      "    ",
+      "text"
+     ],
+     [
+      "with",
+      "keyword"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "open",
+      "func"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "path ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "\".tmp\"",
+      "string"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "\"w\"",
+      "string"
+     ],
+     [
+      ")",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "as",
+      "keyword"
+     ],
+     [
+      " f",
+      "text"
+     ],
+     [
+      ":",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 127,
+    "runs": [
+     [
+      "        json",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "dump",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "data",
+      "text"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " f",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   },
+   {
+    "n": 128,
+    "runs": [
+     [
+      "    os",
+      "text"
+     ],
+     [
+      ".",
+      "punct"
+     ],
+     [
+      "rename",
+      "text"
+     ],
+     [
+      "(",
+      "punct"
+     ],
+     [
+      "path ",
+      "text"
+     ],
+     [
+      "+",
+      "punct"
+     ],
+     [
+      " ",
+      "text"
+     ],
+     [
+      "\".tmp\"",
+      "string"
+     ],
+     [
+      ",",
+      "punct"
+     ],
+     [
+      " path",
+      "text"
+     ],
+     [
+      ")",
+      "punct"
+     ]
+    ]
+   }
+  ],
+  "maxlen": 83
+ }
+}

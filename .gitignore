@@ -8,3 +8,4 @@ old-versions/
 wifi_secret.py
 board-backup/
 renders/_glow-*.png
+.~lock.*#
