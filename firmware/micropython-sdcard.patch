@@ -1,0 +1,130 @@
+diff --git i/ports/esp32/machine_sdcard.c w/ports/esp32/machine_sdcard.c
+index 0f8bd84..8080ead 100644
+--- i/ports/esp32/machine_sdcard.c
++++ w/ports/esp32/machine_sdcard.c
+@@ -39,6 +39,11 @@
+ #include "driver/sdspi_host.h"
+ #include "sdmmc_cmd.h"
+ #include "esp_log.h"
++#include "esp_heap_caps.h"
++#include "esp_memory_utils.h"
++#include "freertos/FreeRTOS.h"
++#include "freertos/semphr.h"
++#include "py/mpthread.h"
+ 
+ #define DEBUG 0
+ #if DEBUG
+@@ -458,6 +463,95 @@ static mp_obj_t sd_info(mp_obj_t self_in) {
+ }
+ static MP_DEFINE_CONST_FUN_OBJ_1(sd_info_obj, sd_info);
+ 
++// The SD hosts can only DMA to and from internal RAM. Given any other buffer (with
++// PSRAM, MicroPython's heap and camera frame buffers are all in PSRAM), esp-idf moves
++// one 512-byte sector per command through a temporary buffer, which limits a card to
++// ~0.3 MB/s. Staging the data through a larger internal buffer lets each command move
++// many sectors instead.
++#ifndef MICROPY_HW_SDCARD_BOUNCE_BYTES
++#define MICROPY_HW_SDCARD_BOUNCE_BYTES (16 * 1024)
++#endif
++
++static uint8_t *sdcard_bounce_buf;
++
++// Returns the staging buffer, or NULL to use esp-idf directly: when the caller's
++// buffer is already DMA-capable, or if the staging buffer can't be allocated.
++static uint8_t *sdcard_bounce_for(const void *buf) {
++    if (esp_ptr_dma_capable(buf) && ((uintptr_t)buf & 3) == 0) {
++        return NULL;
++    }
++    if (sdcard_bounce_buf == NULL) {
++        // allocated once and kept, so internal RAM doesn't fragment over time
++        sdcard_bounce_buf = heap_caps_malloc(MICROPY_HW_SDCARD_BOUNCE_BYTES, MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
++    }
++    return sdcard_bounce_buf;
++}
++
++// Card I/O runs without the GIL, so other Python threads (e.g. one sending on a socket)
++// keep running while the card is busy. The mutex protects the driver and the staging
++// buffer. FatFs itself is not reentrant: a program using threads must still make all
++// its filesystem calls on the card from one thread, or serialise them itself.
++static SemaphoreHandle_t sdcard_io_mutex;
++
++static void sdcard_io_begin(void) {
++    if (sdcard_io_mutex == NULL) {
++        sdcard_io_mutex = xSemaphoreCreateMutex();  // created while holding the GIL
++    }
++    MP_THREAD_GIL_EXIT();
++    xSemaphoreTake(sdcard_io_mutex, portMAX_DELAY);
++}
++
++static void sdcard_io_end(void) {
++    xSemaphoreGive(sdcard_io_mutex);
++    MP_THREAD_GIL_ENTER();
++}
++
++static esp_err_t sdcard_read_sectors(sdcard_card_obj_t *self, uint8_t *dst, size_t block, size_t count) {
++    uint8_t *bounce = sdcard_bounce_for(dst);
++    size_t sector = _SECTOR_SIZE(self);
++    size_t per_chunk = MICROPY_HW_SDCARD_BOUNCE_BYTES / sector;
++    esp_err_t err = ESP_OK;
++    sdcard_io_begin();
++    if (bounce == NULL) {
++        err = sdmmc_read_sectors(&self->card, dst, block, count);
++    } else {
++        while (count > 0 && err == ESP_OK) {
++            size_t n = count < per_chunk ? count : per_chunk;
++            err = sdmmc_read_sectors(&self->card, bounce, block, n);
++            if (err == ESP_OK) {
++                memcpy(dst, bounce, n * sector);
++                dst += n * sector;
++                block += n;
++                count -= n;
++            }
++        }
++    }
++    sdcard_io_end();
++    return err;
++}
++
++static esp_err_t sdcard_write_sectors(sdcard_card_obj_t *self, const uint8_t *src, size_t block, size_t count) {
++    uint8_t *bounce = sdcard_bounce_for(src);
++    size_t sector = _SECTOR_SIZE(self);
++    size_t per_chunk = MICROPY_HW_SDCARD_BOUNCE_BYTES / sector;
++    esp_err_t err = ESP_OK;
++    sdcard_io_begin();
++    if (bounce == NULL) {
++        err = sdmmc_write_sectors(&self->card, src, block, count);
++    } else {
++        while (count > 0 && err == ESP_OK) {
++            size_t n = count < per_chunk ? count : per_chunk;
++            memcpy(bounce, src, n * sector);
++            err = sdmmc_write_sectors(&self->card, bounce, block, n);
++            src += n * sector;
++            block += n;
++            count -= n;
++        }
++    }
++    sdcard_io_end();
++    return err;
++}
++
+ static mp_obj_t machine_sdcard_readblocks(mp_obj_t self_in, mp_obj_t block_num, mp_obj_t buf) {
+     sdcard_card_obj_t *self = self_in;
+     mp_buffer_info_t bufinfo;
+@@ -469,7 +563,7 @@ static mp_obj_t machine_sdcard_readblocks(mp_obj_t self_in, mp_obj_t block_num,
+     }
+ 
+     mp_get_buffer_raise(buf, &bufinfo, MP_BUFFER_WRITE);
+-    err = sdmmc_read_sectors(&(self->card), bufinfo.buf, mp_obj_get_int(block_num), bufinfo.len / _SECTOR_SIZE(self));
++    err = sdcard_read_sectors(self, bufinfo.buf, mp_obj_get_int(block_num), bufinfo.len / _SECTOR_SIZE(self));
+ 
+     return mp_obj_new_bool(err == ESP_OK);
+ }
+@@ -486,7 +580,7 @@ static mp_obj_t machine_sdcard_writeblocks(mp_obj_t self_in, mp_obj_t block_num,
+     }
+ 
+     mp_get_buffer_raise(buf, &bufinfo, MP_BUFFER_READ);
+-    err = sdmmc_write_sectors(&(self->card), bufinfo.buf, mp_obj_get_int(block_num), bufinfo.len / _SECTOR_SIZE(self));
++    err = sdcard_write_sectors(self, bufinfo.buf, mp_obj_get_int(block_num), bufinfo.len / _SECTOR_SIZE(self));
+ 
+     return mp_obj_new_bool(err == ESP_OK);
+ }

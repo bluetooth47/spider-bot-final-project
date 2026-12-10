@@ -1576,8 +1576,11 @@ async def main():
     await asyncio.start_server(handle_client, "0.0.0.0", PORT, backlog=4)
     print("Web server running: http://%s/" % ip)
     while True:
-        await asyncio.sleep(10)
-        gc.collect()
+        try:
+            await asyncio.sleep(10)
+            gc.collect()
+        except Exception as e:          # blast shield: log it and keep serving
+            log.err("main loop: %s" % e)
 
 
 if safe_mode_requested():
@@ -1596,4 +1599,9 @@ else:
     else:
         log.err("SD card: %s" % SD_TEXT[sd_state])
     setup_robot()
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except Exception as e:              # blast shield: anything that escapes is logged
+        log.err("fatal: %s; restarting in 5 s" % e)
+        time.sleep(5)                   # time to read it on the REPL, or hold safe mode
+        machine.reset()

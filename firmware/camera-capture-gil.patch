@@ -1,0 +1,27 @@
+diff --git i/src/modcamera.c w/src/modcamera.c
+index d7307f5..437a041 100644
+--- i/src/modcamera.c
++++ w/src/modcamera.c
+@@ -29,6 +29,7 @@
+ #include "esp_err.h"
+ #include "esp_log.h"
+ #include "mphalport.h"
++#include "py/mpthread.h"
+ 
+ #define TAG "MPY_CAMERA"
+ 
+@@ -219,7 +220,13 @@ mp_obj_t mp_camera_hal_capture(mp_camera_obj_t *self) {
+     }
+     
+     ESP_LOGI(TAG, "Capturing image");
+-    self->captured_buffer = esp_camera_fb_get();
++    // Waiting for the next frame can take a whole frame period; let other Python
++    // threads run meanwhile. Nothing here touches Python objects while the GIL is out.
++    camera_fb_t *fb;
++    MP_THREAD_GIL_EXIT();
++    fb = esp_camera_fb_get();
++    MP_THREAD_GIL_ENTER();
++    self->captured_buffer = fb;
+     if (!self->captured_buffer) {
+         ESP_LOGE(TAG, "Failed to capture image");
+         return mp_const_none;

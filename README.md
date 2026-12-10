@@ -1,7 +1,7 @@
 # Spider Bot
 
-Eight-legged scout robot on a Seeed XIAO ESP32S3 Sense. Started from the camera app in
-`~/Projects/xiao-cam` (which is left as it was) and adds walking and servo control.
+Eight-legged scout robot on a Seeed XIAO ESP32S3 Sense. It streams the camera to a web
+page served by the robot itself and walks from two sliders on that page.
 
 ## Files
 
@@ -11,17 +11,39 @@ Eight-legged scout robot on a Seeed XIAO ESP32S3 Sense. Started from the camera 
 | `servos.py` | PCA9685 driver and each servo's setup (saved to `/servos.json` on flash) |
 | `walk.py` | Tank-style walking from the two sliders, with a stop if commands stop arriving |
 | `eventlog.py` | Successes and errors to `/events.log` on flash, readable at `/log` |
+| `firmware/` | The MicroPython firmware the board runs, and the script and patches that build it |
 
 ## Putting it on the board
 
-Needs the custom camera firmware from `~/Projects/xiao-cam/firmware-custom/`. The
-Wi-Fi password is kept out of git: copy `wifi_secret.example.py` to `wifi_secret.py` and
-set a password of at least 8 characters. Then:
+You need the board plugged in by USB, Python 3 with `esptool` and `mpremote`
+(`pip install esptool mpremote`).
+
+**1. Flash the firmware (once).** The board runs a MicroPython build with the camera
+module and a faster SD card driver: `firmware/firmware.bin` (md5
+`f09c44f90a723b1c160d73be0b01e9dd`). `firmware/build.sh` rebuilds it from pinned
+sources if you want to; the two patches and `sdkconfig.xiao_cam` beside it are the changes.
+
+1. Unplug the XIAO, hold its BOOT button, plug it back in, let go.
+2. Flash it:
+
+       python -m esptool --chip esp32s3 --port /dev/ttyACM0 --before no_reset write_flash 0x0 firmware/firmware.bin
+       python -m esptool --chip esp32s3 --port /dev/ttyACM0 --before no_reset --after watchdog_reset chip_id
+
+   The second command boots it; without it the board stays in download mode.
+   On Windows the port is a `COM` number instead of `/dev/ttyACM0`.
+
+**2. Set the Wi-Fi password.** It is kept out of git: copy `wifi_secret.example.py` to
+`wifi_secret.py` and set a password of at least 8 characters.
+
+**3. Copy the code and restart:**
 
     mpremote cp main.py servos.py walk.py eventlog.py wifi_secret.py :
     mpremote reset
 
 Join the Wi-Fi network `SPIDER-BOT` with that password and open http://192.168.4.1/.
+
+**Safe mode:** press BOOT within 2 seconds of a reset and the app does not start, so the
+REPL stays free for `mpremote`.
 
 ## Using it
 

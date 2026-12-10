@@ -1,0 +1,8 @@
+# ESP-IDF settings applied on top of MicroPython's (build.sh writes them into the
+# build's sdkconfig after configuring).
+
+# Send buffer per TCP connection (ESP-IDF default 5760). With only 5.7 KB in flight the
+# live view stalls on every Wi-Fi round trip. 32 KB removes that limit for normal Wi-Fi
+# delays; the buffer lives in internal RAM, and 64 KB would leave too little of it free
+# (measured 144 KB free while streaming and recording, before Wi-Fi's own TX buffers).
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=32768
