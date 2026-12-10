@@ -4,6 +4,7 @@ const pptxgen = require("pptxgenjs");
 const React = require("react");
 const ReactDOMServer = require("react-dom/server");
 const sharp = require("sharp");
+const { roadmapSpider } = require("./roadmap-spiders.js");
 const fa = require("react-icons/fa");
 const gi = require("react-icons/gi");
 const { applyTheme } = require("/home/null/.claude/skills/synced/1792270d-e98b-41df-bcbb-162dbd7b8dd2_0a0d28d8-57d7-41af-a54e-a881cb67e484/pptx/scripts/apply_theme.js");
@@ -89,12 +90,12 @@ async function icon(Comp, color, size = 256) {
     { text: "and it watches you while it does.", options: { breakLine: true, color: C.accent1, italic: true } },
     { text: "Brydon Turner  ·  CMAP 2551 Capstone  ·  December 2026", options: { fontSize: 13 } },
   ], { placeholder: "body", paraSpaceAfter: 8 });
-  s.addNotes("Open with the robot, not code. One line: an eight-legged robot that streams video and walks where wheels get stuck. Then straight to the demo.");
+  s.addNotes("Open with the robot, not code. One line: an eight-legged robot that streams video and walks where wheels get stuck. Then the problem, then the live demo.");
 
   // ---------- 2. Problem
-  pres.addSection({ title: "Problem and demo" });
-  s = pres.addSlide({ masterName: "Web", sectionTitle: "Problem and demo" });
-  s.addText("Wheels stop where rubble starts", { placeholder: "title" });
+  pres.addSection({ title: "Problem" });
+  s = pres.addSlide({ masterName: "Web", sectionTitle: "Problem" });
+  s.addText("Problem and solution", { placeholder: "title" });
   s.addImage({ path: IMG + "hero-dark-crop-fade.png", x: 6.6, y: 1.65, w: 6.13, h: 4.09, altText: "The robot with its pink camera hat and glowing eyes", objectName: "Robot render" });
   const prob = [
     [gi.GiStoneBlock, C.accent5, HEX.amber, "The problem", "Rescue teams scout collapsed buildings themselves, because wheeled robots jam, flip or can't cross a gap."],
@@ -107,35 +108,14 @@ async function icon(Comp, color, size = 256) {
     txt(s, prob[i][3], { x: M + 0.95, y, w: 4.9, h: 0.4, fontSize: 20, bold: true, color: prob[i][1], fontFace: "+mj-lt" });
     txt(s, prob[i][4], { x: M + 0.95, y: y + 0.45, w: 4.9, h: 0.95, fontSize: 15, color: C.background2 });
   }
-  s.addNotes("Rescuers end up scouting dangerous ground themselves. Wheels and treads get stuck. Legs can step. Eight legs, a camera, and a web page served by the robot itself.");
-
-  // ---------- 3. Demo
-  s = pres.addSlide({ masterName: "Web", sectionTitle: "Problem and demo" });
-  s.addText("Live demo: let it loose", { placeholder: "title" });
-  const steps = [
-    [fa.FaWifi, HEX.venom, "Join its web", "The robot is its own Wi-Fi access point, SPIDER-BOT. No campus network."],
-    [gi.GiSpiderEye, HEX.pink, "Open 192.168.4.1", "The robot serves the page itself: its live eye-view plus two sliders."],
-    [gi.GiSpiderAlt, HEX.amber, "Make it crawl", "Both sliders up walks forward, opposite ways spins it. Let go and it freezes."],
-    [fa.FaClipboardList, HEX.violet, "Read its diary", "/log shows every success and error it wrote to its own flash."],
-  ];
-  const cw = (W - 2 * M - 3 * 0.3) / 4;
-  for (let i = 0; i < 4; i++) {
-    const x = M + i * (cw + 0.3);
-    thread(s, x + cw / 2, 1.45, 1.85, "Demo thread " + i);
-    card(s, x, 1.85, cw, 4.35, "Demo card " + i);
-    txt(s, String(i + 1), { x: x + 0.35, y: 2.1, w: 1, h: 0.9, fontSize: 48, bold: true, color: steps[i][1] === HEX.venom ? C.accent2 : steps[i][1] === HEX.pink ? C.accent1 : steps[i][1] === HEX.amber ? C.accent5 : C.accent4, fontFace: "+mj-lt" });
-    s.addImage({ data: await icon(steps[i][0], steps[i][1]), x: x + cw - 0.9, y: 2.3, w: 0.55, h: 0.55, altText: "", objectName: "Demo icon " + i });
-    txt(s, steps[i][2], { x: x + 0.35, y: 3.25, w: cw - 0.6, h: 0.5, fontSize: 19, bold: true, fontFace: "+mj-lt" });
-    txt(s, steps[i][3], { x: x + 0.35, y: 3.85, w: cw - 0.6, h: 2.1, fontSize: 15, color: C.background2 });
-  }
-  s.addNotes("Run the demo now. The page loads (socket connects), the camera streams, the sliders move the legs, and releasing them stops the robot (700 ms deadman). Finish on /log.");
+  s.addNotes("Rescuers end up scouting dangerous ground themselves. Wheels and treads get stuck. Legs can step. Eight legs, a camera, and a web page served by the robot itself.\n\nThen go straight to the live demo. Join the Wi-Fi network SPIDER-BOT and open 192.168.4.1. Both sliders up walks forward, opposite ways spins it, let go and it freezes (700 ms deadman). Finish on 192.168.4.1/log, the diary it writes to its own flash.");
 
   // ---------- 4. Hardware
   pres.addSection({ title: "Architecture" });
   s = pres.addSlide({ masterName: "Web", sectionTitle: "Architecture" });
   s.addText("What's under the hat", { placeholder: "title" });
-  card(s, 5.05, 1.5, 7.68, 5.0, "Wiring paper", C.background1);
-  s.addImage({ path: IMG + "wiring.png", x: 5.2, y: 1.62, w: 7.38, h: 4.7, altText: "Wiring diagram: PiSugar battery, XIAO ESP32-S3, PCA9685 servo driver and eight servos", objectName: "Wiring diagram" });
+  card(s, 5.05, 1.5, 7.68, 5.0, "Wiring card");
+  s.addImage({ path: IMG + "wiring-dark.png", x: 5.2, y: 1.62, w: 7.38, h: 4.7, altText: "Wiring diagram: PiSugar battery, XIAO ESP32-S3, PCA9685 servo driver and eight servos", objectName: "Wiring diagram" });
   const bom = [
     [gi.GiBrain, HEX.pink, "XIAO ESP32-S3 Sense", "Brain, eye and Wi-Fi"],
     [gi.GiNetworkBars, HEX.venom, "PCA9685 driver", "16 PWM channels over I2C"],
@@ -153,7 +133,7 @@ async function icon(Comp, color, size = 256) {
 
   // ---------- 5. Happy path
   s = pres.addSlide({ masterName: "Web", sectionTitle: "Architecture" });
-  s.addText("One twitch, from phone to leg", { placeholder: "title" });
+  s.addText("The code process", { placeholder: "title" });
   const flow = [
     [fa.FaMobileAlt, HEX.venom, "Browser", "Slider moves. The page sends /drive?l=&r= every 150 ms"],
     [fa.FaServer, HEX.violet, "handle_client()", "The asyncio socket server parses it and calls walker.drive()"],
@@ -178,108 +158,64 @@ async function icon(Comp, color, size = 256) {
   ], { x: M + 1.05, y: 5.62, w: W - 2 * M - 1.4, h: 0.75, fontSize: 16, valign: "middle" });
   s.addNotes("Don't read code. Walk the loop: browser sends /drive with left and right speeds; handle_client parses it and calls walker.drive; the walker task ramps speed and stops everything if commands stop for 700 ms; Servos.tick turns speed into a pulse; the PCA9685 drives the servos. Every step logs to flash.");
 
-  // ---------- 6. Reliability
-  s = pres.addSlide({ masterName: "Web", sectionTitle: "Architecture" });
-  s.addText("Built not to fail silently", { placeholder: "title" });
-  const stats = [["700 ms", "no command, and every leg freezes", C.accent1], ["0.25 s", "speed ramp, so eight servos never lunge at once", C.accent2], ["0", "passwords in the public repo", C.accent4]];
-  for (let i = 0; i < 3; i++) {
-    const x = M + i * 4.1;
-    txt(s, stats[i][0], { x, y: 1.6, w: 3.8, h: 1.1, fontSize: 60, bold: true, color: stats[i][2], fontFace: "+mj-lt" });
-    txt(s, stats[i][1], { x, y: 2.8, w: 3.5, h: 0.8, fontSize: 16, color: C.background2 });
-  }
-  const checks = [
-    [fa.FaKey, HEX.pink, "Secrets", "The Wi-Fi password lives in an ignored file; the repo ships a placeholder"],
-    [fa.FaShieldAlt, HEX.venom, "Blast shields", "The main loop and request handler catch, log and keep serving"],
-    [fa.FaFileAlt, HEX.amber, "Flash log", "Successes and errors appended to /events.log"],
-    [fa.FaPlug, HEX.violet, "Clean sockets", "Every connection closed in finally; sends time out"],
+  // ---------- 7. Designing the legs
+  pres.addSection({ title: "The legs" });
+  s = pres.addSlide({ masterName: "Web", sectionTitle: "The legs" });
+  s.addText("Designing the legs", { placeholder: "title" });
+  const design = [
+    ["design-servobar.png", "One motor per leg", "Each leg is a six-bar linkage. One 360° servo turns a crank, and the bars turn that spin into a step.", "Servo bar with eight six-bar legs", C.accent2],
+    ["design-leg-sim.png", "Simulate it", "A browser simulator draws every bar and traces the foot's path through a full turn.", "Leg simulator showing four legs and their foot paths", C.accent4],
+    ["design-legs-final.png", "Model, print, test", "The final bar lengths drove FreeCAD parts from one parameter sheet, then printed and fit-tested.", "Latest render of the robot with its pink camera hat", C.accent1],
   ];
-  for (let i = 0; i < 4; i++) {
-    const x = M + (i % 2) * 6.15, y = 4.1 + Math.floor(i / 2) * 1.3;
-    await eye(s, checks[i][0], x, y, checks[i][1], "Check " + i);
-    txt(s, checks[i][2], { x: x + 0.95, y: y - 0.02, w: 4.9, h: 0.35, fontSize: 17, bold: true });
-    txt(s, checks[i][3], { x: x + 0.95, y: y + 0.36, w: 4.9, h: 0.6, fontSize: 14, color: C.background2 });
+  const dw = (W - 2 * M - 2 * 0.3) / 3, iw = dw - 0.24, ih = iw / 1.5;
+  for (let i = 0; i < design.length; i++) {
+    const x = M + i * (dw + 0.3), d = design[i];
+    card(s, x, 1.55, dw, 4.95, "Design card " + i);
+    if (d[0]) {
+      s.addImage({ path: IMG + d[0], x: x + 0.12, y: 1.67, w: iw, h: ih, altText: d[3], objectName: "Design image " + i });
+    } else {
+      s.addShape(pres.shapes.RECTANGLE, { x: x + 0.12, y: 1.67, w: iw, h: ih, fill: { color: C.accent6 }, line: { type: "none" }, objectName: "Design stat box" });
+      txt(s, "31,201", { x: x + 0.12, y: 1.85, w: iw, h: 0.85, fontSize: 40, bold: true, color: d[4], align: "center", fontFace: "+mj-lt" });
+      txt(s, [{ text: "random designs tried,", options: { breakLine: true } }, { text: "only 11 worked" }], { x: x + 0.12, y: 2.7, w: iw, h: 0.6, fontSize: 13, color: C.background2, align: "center" });
+    }
+    txt(s, "0" + (i + 1), { x: x + 0.25, y: 4.2, w: 1, h: 0.4, fontSize: 18, bold: true, color: d[4], fontFace: "+mj-lt" });
+    txt(s, d[1], { x: x + 0.25, y: 4.6, w: dw - 0.4, h: 0.4, fontSize: 17, bold: true });
+    txt(s, d[2], { x: x + 0.25, y: 5.1, w: dw - 0.5, h: 1.3, fontSize: 14, color: C.background2 });
   }
-  s.addNotes("The Milestone 2 code-review checklist: no secrets in git, try/except blast shields, append-mode flash log, sockets closed even on error, timeouts on sends.");
+  s.addNotes("How a leg was designed. One continuous servo per leg turns a crank; a six-bar linkage turns that rotation into a stepping foot. I built a browser simulator to see every bar and the foot path over a full turn. Finding bar lengths that actually work is the next slide. Those lengths went into FreeCAD through one parameter spreadsheet, then print, fit-test and repeat. The whole robot went through 46 design mock-ups.");
 
-  // ---------- 7. Design journey
-  pres.addSection({ title: "Process" });
-  s = pres.addSlide({ masterName: "Web", sectionTitle: "Process" });
-  s.addText("46 mock-ups: how it grew its legs", { placeholder: "title" });
-  const journey = [
-    ["mockup1.png", "A box of four servos", 1380 / 643, -3],
-    ["servobar.png", "Servo bar and six-bar legs", 862 / 748, 2],
-    ["legs-old.png", "Legs that never touch", 884 / 598, -2],
-    ["face-glow.png", "A hat that holds the eye", 1920 / 1080, 3],
-  ];
-  const jw = (W - 2 * M - 3 * 0.35) / 4, jh = 2.75;
-  for (let i = 0; i < 4; i++) {
-    const x = M + i * (jw + 0.35), rot = journey[i][3];
-    thread(s, x + jw / 2, 1.45, 1.98, "Journey thread " + i);
-    // a pinned "photo": light frame, picture inside, both turned a little
-    s.addShape(pres.shapes.RECTANGLE, { x, y: 1.95, w: jw, h: jh, fill: { color: C.background1 }, line: { type: "none" }, rotate: rot, shadow: { type: "outer", color: "000000", blur: 10, offset: 4, angle: 90, opacity: 0.5 }, objectName: "Photo frame " + i });
-    let w = jw - 0.3, h = w / journey[i][2];
-    if (h > jh - 0.75) { h = jh - 0.75; w = h * journey[i][2]; }
-    s.addImage({ path: IMG + journey[i][0], x: x + (jw - w) / 2, y: 2.1 + (jh - 0.6 - h) / 2, w, h, rotate: rot, altText: journey[i][1], objectName: "Journey image " + i });
-    txt(s, "0" + (i + 1), { x, y: 5.05, w: jw, h: 0.5, fontSize: 24, bold: true, color: C.accent1, fontFace: "+mj-lt" });
-    txt(s, journey[i][1], { x, y: 5.6, w: jw - 0.2, h: 0.8, fontSize: 15, color: C.background2 });
-  }
-  s.addNotes("Every part was designed in FreeCAD, rendered and reviewed before printing. Plain servo box, then servo bar and six-bar legs, then leg shapes that clear each other, and last the hat that carries the stock camera.");
-
-  // ---------- 8. Things that bit us
-  s = pres.addSlide({ masterName: "Web", sectionTitle: "Process" });
-  s.addText("Things that bit us along the way", { placeholder: "title" });
-  const bites = [
-    [gi.GiSpiderEye, HEX.pink, "The camera wouldn't fit", "Six head designs later, the hat itself became the camera holder."],
-    [fa.FaSyncAlt, HEX.venom, "360° servos don't know where they are", "Went speed-only: legs are set by hand with jog arrows, no zeroing."],
-    [fa.FaSdCard, HEX.amber, "SD card too slow for video", "Custom MicroPython build: writes went from 0.3 to 2 MB/s."],
-    [fa.FaKey, HEX.eye, "Wi-Fi password nearly went public", "Caught before the push; history rebuilt, password moved to an ignored file."],
-    [gi.GiSnowflake1, HEX.violet, "FreeCAD kept freezing", "Traced to the accessibility bus; heavy CAD now runs headless with a memory cap."],
-    [gi.GiSpiderWeb, HEX.web, "Most leg shapes jammed", "An optimiser screened designs against six geometry rules before any CAD."],
-  ];
-  const bw = (W - 2 * M - 2 * 0.3) / 3, bh = 2.25;
-  for (let i = 0; i < 6; i++) {
-    const x = M + (i % 3) * (bw + 0.3), y = 1.6 + Math.floor(i / 3) * (bh + 0.3);
-    card(s, x, y, bw, bh, "Bite card " + i);
-    s.addImage({ data: await icon(bites[i][0], bites[i][1]), x: x + 0.3, y: y + 0.3, w: 0.45, h: 0.45, altText: "", objectName: "Bite icon " + i });
-    txt(s, bites[i][2], { x: x + 0.95, y: y + 0.28, w: bw - 1.2, h: 0.75, fontSize: 16, bold: true, valign: "top" });
-    txt(s, bites[i][3], { x: x + 0.3, y: y + 1.1, w: bw - 0.6, h: 1.0, fontSize: 14, color: C.background2 });
-  }
-  s.addNotes("Optional slide: the smaller problems and how each was solved. Skip it if time is short.");
-
-  // ---------- 9. AI
-  s = pres.addSlide({ masterName: "Web", sectionTitle: "Process" });
-  s.addText("AI as a sounding board, never the judge", { placeholder: "title" });
+  // ---------- 9. How AI found the legs
+  s = pres.addSlide({ masterName: "Web", sectionTitle: "The legs" });
+  s.addText("How AI found the legs", { placeholder: "title" });
   const ai = [
-    [fa.FaComments, HEX.venom, "Plan", "Describe the goal by voice; one model writes a plan with numbers and reasons"],
-    [fa.FaCode, HEX.amber, "Build", "A second model writes the code or CAD script from that plan"],
-    [fa.FaSearch, HEX.violet, "Review", "A different model reviews it read-only, so its blind spots differ"],
-    [fa.FaCheckCircle, HEX.pink, "Verify", "Mock tests, the leg simulator and renders prove it before commit"],
+    [fa.FaDice, HEX.venom, "Generate", "AI wrote a generator that built 31,201 random six-bar legs and turned each one through a full crank turn, in eight separate batches."],
+    [fa.FaSearch, HEX.amber, "Find the rules", "It compared the legs that worked with the ones that jammed and kept only rules with zero exceptions in every batch: six hard rules, then seven more for good legs."],
+    [fa.FaChartLine, HEX.violet, "Optimise", "A Python optimiser searched the bar lengths for the foot path I wanted, skipping anything that breaks a rule, and re-checked the winner at 720 positions."],
   ];
-  for (let i = 0; i < 4; i++) {
-    const y = 1.65 + i * 1.2;
+  for (let i = 0; i < ai.length; i++) {
+    const y = 1.65 + i * 1.6;
     await eye(s, ai[i][0], M, y, ai[i][1], "AI " + i);
-    txt(s, ai[i][2], { x: M + 0.95, y: y - 0.02, w: 5, h: 0.4, fontSize: 19, bold: true, fontFace: "+mj-lt" });
-    txt(s, ai[i][3], { x: M + 0.95, y: y + 0.38, w: 5.0, h: 0.7, fontSize: 15, color: C.background2 });
+    txt(s, ai[i][2], { x: M + 0.95, y: y - 0.02, w: 5.2, h: 0.4, fontSize: 19, bold: true, fontFace: "+mj-lt" });
+    txt(s, ai[i][3], { x: M + 0.95, y: y + 0.38, w: 5.2, h: 1.05, fontSize: 14, color: C.background2 });
   }
   card(s, 7.1, 1.65, 5.63, 4.65, "Example card", C.accent6);
   s.addImage({ data: COBWEB, x: 11.3, y: 1.65, w: 1.43, h: 1.43, transparency: 85, altText: "", objectName: "Card web" });
-  txt(s, "CAUGHT IN THE WEB", { x: 7.5, y: 1.95, w: 4.8, h: 0.4, fontSize: 13, bold: true, color: C.accent2, charSpacing: 2 });
-  txt(s, "A servo test failed, and the AI blamed the maths", { x: 7.5, y: 2.35, w: 4.6, h: 1.0, fontSize: 21, bold: true, fontFace: "+mj-lt" });
+  txt(s, "A RULE WITH NO EXCEPTIONS", { x: 7.5, y: 1.95, w: 4.8, h: 0.4, fontSize: 13, bold: true, color: C.accent2, charSpacing: 2 });
+  txt(s, "In each loop of bars, the longest must be shorter than the other three put together", { x: 7.5, y: 2.35, w: 4.8, h: 1.3, fontSize: 20, bold: true, fontFace: "+mj-lt" });
   txt(s, [
-    { text: "Checking the numbers showed the PCA9685 rounds pulses to about 5 µs, so the code was right and the test was too strict.", options: { breakLine: true } },
-    { text: "Rule: nothing is committed until a test, a render or the hardware agrees.", options: { bold: true, color: C.accent1 } },
-  ], { x: 7.5, y: 3.6, w: 4.8, h: 2.5, fontSize: 15, color: C.background2, paraSpaceAfter: 12 });
-  s.addNotes("The workflow: voice prompts, a plan from one model, implementation by another, review by a third (Codex), verification with the simulator, mock tests and renders. The example: a failing pulse test that was the driver's 5 microsecond resolution, not a bug.");
+    { text: "5,210 random legs broke it. Not one of them could even be assembled.", options: { breakLine: true } },
+    { text: "Only 11 of the 31,201 random legs passed every rule. Screening with the rules made good legs about 3.5 times as common, without losing any.", options: { bold: true, color: C.accent1 } },
+  ], { x: 7.5, y: 3.85, w: 4.8, h: 2.3, fontSize: 15, color: C.background2, paraSpaceAfter: 12 });
+  s.addNotes("This is the part of the AI work I'm proudest of. Instead of guessing leg shapes, I had the AI generate 31,201 random six-bar legs and simulate each through a full turn, in eight independent batches. Then it mined the results for rules: comparisons between bar lengths that no working leg ever broke. Example: in the loop of bars 6-7-9-8, the longest bar must be shorter than the other three together; 5,210 random legs broke that and none assembled. Three rounds of mining gave six hard rules (the leg simulator now enforces them live and won't let you break one) and seven more that separate good legs from merely working ones. Only 11 of 31,201 random legs passed everything, so random search was hopeless; the optimiser searches bar lengths against a target foot path, skips anything that breaks a rule, and re-checks the best result at 720 positions.");
 
   // ---------- 10. Hardest problem (animated)
-  pres.addSection({ title: "Retrospective" });
-  s = pres.addSlide({ masterName: "Web", sectionTitle: "Retrospective" });
+  s = pres.addSlide({ masterName: "Web", sectionTitle: "The legs" });
   s.addText("Hardest problem: legs hitting legs", { placeholder: "title" });
   card(s, 5.35, 1.5, 7.38, 5.05, "Animation frame", C.accent6);
   s.addImage({ path: IMG + "sim-collision.gif", x: 5.5, y: 1.62, w: 7.08, h: 4.75, altText: "Animation: the leg simulator turns all four legs through a full crank turn with no collisions", objectName: "Simulator animation" });
   const hard = [
     ["The bite", "Eight legs on a small body swung into each other, so the code needed calibration, zeroing and a guard to keep neighbours apart.", C.accent3],
-    ["The fix", "A 3D leg simulator and an optimiser tried linkage shapes until neighbours clear at every crank angle.", C.accent2],
+    ["The fix", "The rules and the optimiser gave leg shapes whose neighbours clear each other at every crank angle.", C.accent2],
     ["The payoff", "Collisions are now physically impossible, so all that calibration code was deleted.", C.accent1],
   ];
   for (let i = 0; i < 3; i++) {
@@ -289,23 +225,54 @@ async function icon(Comp, color, size = 256) {
   }
   s.addNotes("The animation is the simulator turning the final legs through a full turn: every status tile stays green and collisions read none. Instead of more software guards, the legs were redesigned so they can't touch, and the calibration and collision code was deleted.");
 
+  // ---------- 8. Things that bit us
+  pres.addSection({ title: "Retrospective" });
+  s = pres.addSlide({ masterName: "Web", sectionTitle: "Retrospective" });
+  s.addText("Things that bit us along the way", { placeholder: "title" });
+  const bites = [
+    [gi.GiSpiderEye, HEX.pink, "The camera wouldn't fit", "Six head designs later, the hat itself became the camera holder."],
+    [fa.FaSyncAlt, HEX.venom, "360° servos don't know where they are", "Went speed-only: legs are set by hand with jog arrows, no zeroing."],
+    [fa.FaSdCard, HEX.amber, "SD card too slow for video", "Custom MicroPython build: writes went from 0.3 to 2 MB/s."],
+    [gi.GiSnowflake1, HEX.violet, "FreeCAD kept freezing", "Traced to the accessibility bus; heavy CAD now runs headless with a memory cap."],
+  ];
+  const bw = (W - 2 * M - 0.3) / 2, bh = 2.25;
+  for (let i = 0; i < bites.length; i++) {
+    const x = M + (i % 2) * (bw + 0.3), y = 1.6 + Math.floor(i / 2) * (bh + 0.3);
+    card(s, x, y, bw, bh, "Bite card " + i);
+    s.addImage({ data: await icon(bites[i][0], bites[i][1]), x: x + 0.3, y: y + 0.3, w: 0.45, h: 0.45, altText: "", objectName: "Bite icon " + i });
+    txt(s, bites[i][2], { x: x + 0.95, y: y + 0.28, w: bw - 1.2, h: 0.75, fontSize: 16, bold: true, valign: "top" });
+    txt(s, bites[i][3], { x: x + 0.3, y: y + 1.1, w: bw - 0.6, h: 1.0, fontSize: 14, color: C.background2 });
+  }
+  s.addNotes("Optional slide: the smaller problems and how each was solved. Skip it if time is short.");
+
   // ---------- 11. Went well
   s = pres.addSlide({ masterName: "Web", sectionTitle: "Retrospective" });
   s.addText("What went well: the camera hat", { placeholder: "title" });
-  s.addImage({ path: IMG + "face-glow-fade.png", x: M, y: 1.55, w: 7.2, h: 4.05, altText: "Close-up of the pink hat holding the camera, with the robot's eyes glowing below the brim", objectName: "Hat close-up" });
-  txt(s, [
-    { text: "It holds the stock camera with no extra parts.", options: { breakLine: true, bold: true, color: C.background1 } },
-    { text: "A fork in front and a plate behind clamp the board.", options: { breakLine: true } },
-    { text: "The lens hole cones out, so the view clears 90°.", options: { breakLine: true } },
-    { text: "Flat base: it glues on and prints without supports.", options: { breakLine: true } },
-    { text: "Cables drop straight down a channel through the body." },
-  ], { x: 8.2, y: 1.65, w: 4.0, h: 4.2, fontSize: 16, color: C.background2, paraSpaceAfter: 14 });
-  s.addNotes("The head is the piece I'm proudest of: it works with the camera I already had, prints flat, and gives a wide view without seeing the hat.");
+  const pw = (W - 2 * M - 0.3) / 2, ph = pw * 9 / 16;
+  [["face-glow.png", "The finished hat: pink, with the camera lens in its band and the robot's eyes glowing below the brim"],
+   ["hat-exploded.png", "Exploded view: the hat lifted off its base, showing the camera held inside and the board below"]].forEach((pic, i) => {
+    s.addImage({ path: IMG + pic[0], x: M + i * (pw + 0.3), y: 1.5, w: pw, h: ph, altText: pic[1], objectName: "Hat picture " + i });
+  });
+  const hat = [
+    [gi.GiSpiderEye, HEX.pink, "Stock camera", "Holds Seeed's own camera with no extra parts"],
+    [fa.FaEye, HEX.venom, "90° view", "The lens hole cones out, so the brim stays out of shot"],
+    [fa.FaPuzzlePiece, HEX.amber, "Two printed parts", "The hat slides onto a base that prints flat"],
+    [fa.FaLevelDownAlt, HEX.violet, "Clean cabling", "Cables drop through the floor into the body"],
+  ];
+  const hw = (W - 2 * M - 3 * 0.3) / 4, hy = 1.5 + ph + 0.25;
+  for (let i = 0; i < hat.length; i++) {
+    const x = M + i * (hw + 0.3);
+    card(s, x, hy, hw, 6.55 - hy, "Hat card " + i);
+    s.addImage({ data: await icon(hat[i][0], hat[i][1]), x: x + 0.22, y: hy + 0.22, w: 0.4, h: 0.4, altText: "", objectName: "Hat icon " + i });
+    txt(s, hat[i][2], { x: x + 0.75, y: hy + 0.2, w: hw - 0.9, h: 0.4, fontSize: 15, bold: true, valign: "middle" });
+    txt(s, hat[i][3], { x: x + 0.22, y: hy + 0.72, w: hw - 0.44, h: 6.55 - hy - 0.85, fontSize: 13, color: C.background2 });
+  }
+  s.addNotes("The head is the piece I'm proudest of. It holds the camera I already had with no extra parts: a fork in front and a plate behind clamp it. The lens hole cones out so the view clears 90 degrees without seeing the brim. It's two printed parts: the base prints flat and glues on, and the hat slides onto it. The camera and LED cables drop straight down through the floor into the body.");
 
   // ---------- 12. Roadmap
   s = pres.addSlide({ masterName: "Web", sectionTitle: "Retrospective" });
   s.addText("Three more months and a budget", { placeholder: "title" });
-  s.addShape(pres.shapes.LINE, { x: M + 0.33, y: 2.38, w: W - 2 * M - 0.66, h: 0, line: { color: C.background2, width: 1, dashType: "dash" }, objectName: "Timeline silk" });
+  s.addShape(pres.shapes.LINE, { x: M + 0.33, y: 1.93, w: W - 2 * M - 0.66, h: 0, line: { color: C.background2, width: 1, dashType: "dash" }, objectName: "Timeline silk" });
   const road = [
     [fa.FaSyncAlt, HEX.venom, C.accent2, "Month 1", "Know where each leg is", "A sensor on every crank, so the gait stays in step on its own instead of drifting."],
     [gi.GiSpiderEye, HEX.violet, C.accent4, "Month 2", "See what's ahead", "Use the camera and a distance sensor to stop at drops and steer around obstacles."],
@@ -314,10 +281,11 @@ async function icon(Comp, color, size = 256) {
   const rw = (W - 2 * M - 2 * 0.4) / 3;
   for (let i = 0; i < 3; i++) {
     const x = M + i * (rw + 0.4);
-    await eye(s, road[i][0], x, 2.05, road[i][1], "Road " + i);
-    txt(s, road[i][3], { x, y: 3.0, w: rw, h: 0.35, fontSize: 14, bold: true, color: road[i][2] });
-    txt(s, road[i][4], { x, y: 3.4, w: rw - 0.2, h: 0.5, fontSize: 22, bold: true, fontFace: "+mj-lt" });
-    txt(s, road[i][5], { x, y: 4.0, w: rw - 0.3, h: 1.4, fontSize: 15, color: C.background2 });
+    await eye(s, road[i][0], x, 1.6, road[i][1], "Road " + i);
+    txt(s, road[i][3], { x, y: 2.45, w: rw, h: 0.35, fontSize: 14, bold: true, color: road[i][2] });
+    txt(s, road[i][4], { x, y: 2.8, w: rw - 0.2, h: 0.5, fontSize: 22, bold: true, fontFace: "+mj-lt" });
+    txt(s, road[i][5], { x, y: 3.35, w: rw - 0.3, h: 1.2, fontSize: 15, color: C.background2 });
+    s.addImage({ data: await roadmapSpider(i, HEX), x: x - 0.15, y: 4.45, w: rw + 0.3, h: (rw + 0.3) / 2, altText: ["A basic stick spider with a glowing sensor on every joint", "A spider with a head, a glowing camera eye and a sensor beam", "An armoured spider with jointed legs, an antenna and a battery gauge, standing on rubble"][i], objectName: "Roadmap spider " + i });
   }
   s.addNotes("Next: position sensing, because continuous servos drift out of step. Then simple autonomy from the camera, then ruggedising for real terrain.");
 
