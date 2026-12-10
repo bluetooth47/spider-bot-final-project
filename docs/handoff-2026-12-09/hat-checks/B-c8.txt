@@ -1,6 +1,6 @@
-== hat_body_hole.py 2026-12-09 15:32:28
+== hat_body_hole.py 2026-12-09 18:39:28
 source /home/null/Projects/spider-bot/cad/spoide_center_body.FCStd sha256 3a34cea2b8713399 mtime 2026-12-09 08:36:01
-source /home/null/Projects/spider-bot/cad/spoide_assembly.FCStd sha256 7644698d1750eb4c mtime 2026-12-09 14:29:08
+source /home/null/Projects/spider-bot/cad/spoide_assembly.FCStd sha256 7a27c7345ad29832 mtime 2026-12-09 18:39:18
 CenterBody Tip before: RailCornerBevel ; CableChannel Suppressed: True
 objects touched/invalid on load: none
 placements: asm HalfA_placed Placement [Pos=(0,22.75,38), Yaw-Pitch-Roll=(0,0,-90)], asm HalfB Placement [Pos=(0,22.75,38), Yaw-Pitch-Roll=(0,0,-90)], cb HalfB Placement [Pos=(0,22.75,38), Yaw-Pitch-Roll=(0,0,-90)], cb HalfA_placed Placement [Pos=(0,22.75,38), Yaw-Pitch-Roll=(0,0,-90)]

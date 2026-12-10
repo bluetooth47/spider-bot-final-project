@@ -4,15 +4,18 @@ Job: `HAT-PROMPT.md` (build the hat from mock-up 46). Plan: `HAT-PLAN.md`. Lead 
 
 ## Now
 
-- 2026-12-09 17:25. FINISHED except the gated apply. Checks C1..C12 pass; Codex final review done (5 runs, last PASS);
-  hat file, hat STLs and body-half STLs (with the hole) are in place; CAD-NOTES and PARTS-LIST updated.
-- WAITING: body cable hole and hat-in-assembly are staged, not applied (FreeCAD has unsaved changes in
-  spoide_assembly). `cad/spoide_center_body.FCStd` (sha 3a34cea2) and `cad/spoide_assembly.FCStd` (7644698d) unchanged.
-  `print/body_half*_rail.stl` are ahead of them. After the apply do NOT re-export the body STLs.
-- Stage is `/tmp/hat/stage/` (kept, with `/tmp/hat/out/`). All other `/tmp/hat` scratch deleted. A reboot loses the
-  stage: re-run `freecadcmd docs/cad-scripts/hat_body_hole.py` (it rebuilds the stage from the CAD files; without
-  `/tmp/hat/out/Hat_Base.brep` it only skips its coaxial check).
-- A second FreeCAD window (pid 3297608) with only `spoide_hat.FCStd` is open on workspace 12 for the user.
+- 2026-12-09 18:45. ALL DONE, including the apply. Nothing is waiting, nothing of this session is running.
+- 18:39 user said "save and clean up": saved the open spoide_assembly from the GUI, rebuilt the stage, ran
+  `hat_apply_stage.py` in the GUI at 18:40 (13 of 13 [ok]). `cad/spoide_center_body.FCStd` (sha 071812ae) now has
+  CableHole; `cad/spoide_assembly.FCStd` (f0fc6367) has the cut halves, Hat_Base, Hat_Shell, Dome hidden.
+  Headless re-open (read-only): 88 and 58 objects, none touched or invalid; hole axis open in all four halves;
+  `print/body_half*_rail.stl` (2126 facets, solid) match the CAD halves and were not re-exported.
+- First apply attempt refused on the Hat_Shell bounding box (GUI BoundBox uses the display mesh, 0.015 short in y);
+  nothing had changed. Fixed the check to `optimalBoundingBox(False, False)` and re-ran.
+- Backups: `cad/old-versions/spoide_center_body.before-hat.FCStd`, `spoide_assembly.before-hat.FCStd` (18:39 save),
+  `spoide_assembly.before-hat-as-saved-1429.FCStd` (as the other session left it).
+- Cleaned up: `/tmp/hat` deleted, second FreeCAD window (hat viewer) and my three render viewers closed.
+  `spoide_legs` in the main FreeCAD still shows a leftover "modified" flag; not mine, not touched (file sha b09a6e9e).
 
 ## Findings from the reading that change numbers (details in HAT-PLAN section 1 and 2)
 
@@ -57,7 +60,7 @@ Reported, not pass/fail (for the user): 90 deg and 66 deg view cones meet the br
 along the sides (`C-wedge.txt`); the four base corners stick out past the brim oval by up to about 0.58; LED 5.0 in
 5.0 hole is line to line; base rim above the USB window is exactly 1.000.
 
-## Staged, not applied
+## Staged, not applied (HISTORY: applied 18:40, stage deleted)
 
 - Body cable hole: `/tmp/hat/stage/{HalfA_placed.brep,HalfB.brep,manifest.json}`; hat solids for the assembly:
   `/tmp/hat/out/Hat_Base.brep`, `Hat_Shell.brep`. NOT applied yet (waits for step 7).
@@ -69,12 +72,11 @@ along the sides (`C-wedge.txt`); the four base corners stick out past the brim o
 
 ## Scratch to clean up at the end
 
-- Done 17:25: everything under `/tmp/hat/` deleted except `/tmp/hat/stage/` and `/tmp/hat/out/` (both needed until the apply).
+- Done 18:44: all of `/tmp/hat/` deleted.
 
 ## Running jobs
 
-- None of the agents. Second FreeCAD GUI pid 3297608 (hat only) is open for the user on workspace 12: close it
-  at the end only if the user is done with it. Codex review: see Now.
+- None. The second FreeCAD GUI (hat viewer) was closed 18:44.
 
 ## Codex final review (plan step 6)
 
@@ -138,7 +140,7 @@ both FIXED, "No new defects found within the requested scope. VERDICT: PASS".
 **Codex final review: DONE, last verdict PASS.** Open design point from run 1 (finding 6, camera can sag in the slot)
 is reported to the user, not changed.
 
-## Step 7 (gated apply): NOT APPLIED, left staged
+## Step 7 (gated apply): APPLIED 2026-12-09 18:40 (see Now); the 17:24 note below is history
 
 2026-12-09 17:24: tmux `spider-cad` idle at its prompt, but the FreeCAD GUI (pid 2691608) reports
 `spoide_assembly` Modified True and `spoide_legs` Modified True (no undo entries; volumes and vertex counts of all 56

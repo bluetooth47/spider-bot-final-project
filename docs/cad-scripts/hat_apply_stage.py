@@ -269,8 +269,10 @@ if "hat_in_assembly" in PARTS:
         s = o.Shape
         if s.isNull() or not (s.isValid() and len(s.Solids) == 1):
             refuse("%s in %s is not one valid solid (valid %s, solids %d)" % (n, HATDOC, s.isValid(), len(s.Solids)))
-        bb = s.BoundBox
-        off = [(k, getattr(bb, k), v) for k, v in EXPECT[n].items() if abs(getattr(bb, k) - v) > 0.01]
+        # exact box from the geometry: s.BoundBox uses the display mesh when the shape has one (a file saved from the
+        # GUI), which reads up to 0.015 short on the curved brim (seen 2026-12-09 on the first real apply)
+        bb = s.optimalBoundingBox(False, False)
+        off =[(k, getattr(bb, k), v) for k, v in EXPECT[n].items() if abs(getattr(bb, k) - v) > 0.01]
         if off: refuse("%s in %s: bounding box %s is not the expected one (%s)" % (n, HATDOC, bb, ", ".join("%s %.4f, expected %.4f" % t for t in off)))
         if abs(s.Volume - HAT_VOL[n]) > TOL_HAT_VOL:
             refuse("%s in %s: volume %.4f is not the reviewed %.4f (+- %g)" % (n, HATDOC, s.Volume, HAT_VOL[n], TOL_HAT_VOL))

@@ -686,7 +686,17 @@ raw check output docs/handoff-2026-12-09/hat-checks/.
   on the ribs (not clipped); sharp printed edges at the lens-hole rim, brim rim and where the cable hole cuts the rear
   rib; base rim above the USB window is 1.0; the slot cannot lift a camera that sits low, so set the camera upright
   before lowering the hat; crush ribs (0.2) to be tuned after the first print.
-- STATE at the end of the hat session (2026-12-09 17:25): the hat file and all four STLs are final. The body hole and
+- APPLIED 2026-12-09 18:40 (user said "save and clean up"): the open spoide_assembly was saved from the GUI (its
+  "unsaved" flag was left over from an earlier doc.save(), which does not clear the GUI flag), the stage was rebuilt
+  against it (hat_body_hole.py, same C8 numbers) and hat_apply_stage.py ran in the GUI: 13 of 13 checks ok. Now
+  cad/spoide_center_body.FCStd has CableHole (tip of CenterBody, halves 54140.985 each) and cad/spoide_assembly.FCStd
+  has the cut halves plus Hat_Base and Hat_Shell, Dome hidden (not deleted). Re-opened headless: no touched or invalid
+  objects; print/body_half*_rail.stl match the CAD halves (they were NOT re-exported). Backups in cad/old-versions/:
+  spoide_center_body.before-hat.FCStd, spoide_assembly.before-hat.FCStd (as saved 18:39) and
+  spoide_assembly.before-hat-as-saved-1429.FCStd (the file as the other session left it). One script change on the
+  way: the Hat_Shell bounding-box check now uses optimalBoundingBox (the plain BoundBox read 0.015 short in the GUI).
+  /tmp/hat is deleted; the text below describes the state BEFORE the apply and how the apply works.
+- STATE at the end of the hat session (2026-12-09 17:25), superseded by the line above: the hat file and all four STLs are final. The body hole and
   the hat-in-assembly step are STAGED, NOT APPLIED: cad/spoide_center_body.FCStd and cad/spoide_assembly.FCStd are
   unchanged (FreeCAD had unsaved changes in spoide_assembly and spoide_legs, so the rule "only when open cleanly"
   stopped it). So print/body_half*_rail.stl (with the hole, exported from a copy with the stage applied) are ahead
