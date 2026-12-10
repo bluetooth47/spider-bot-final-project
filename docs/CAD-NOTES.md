@@ -716,3 +716,15 @@ raw check output docs/handoff-2026-12-09/hat-checks/.
   (hat-checks/codex-review-1..5.txt). Its one design point left open: nothing but the ribbon holds the camera UP in
   the slot (the fork is open at the bottom), and the lens-hole margin is 0.56, so a camera that sags more than about
   half a millimetre starts to clip the 90 deg cone. Fix if the first print shows it: a small ledge under the camera.
+
+## Body: one piece, servo-bar pilots (2026-12-09 evening)
+- USER: the body should not be two halves, and it needs holes to screw the servo bars down.
+- spoide_center_body: new Body_OnePiece = Part::Cut(BodyJoined [MultiFuse of HalfB + HalfA_placed, refined],
+  TabPilots [six Part::Cylinder TabPilotA1..B3]). Pilots 2.2 x 8 deep, at x 21.125 / 46.125 / 71.125, z 27, from each
+  side wall (y 45.5 inward, y 0 outward), coaxial with the bar tabs' 2.8 holes. M2.5 x 10 leaves 7 of thread.
+  Valid single solid, 108099.5 mm3; no overlap with either servo bar. Halves hidden, not deleted.
+- spoide_assembly: Body_OnePiece added as a Part::Feature copy (assembly halves matched the body file's exactly,
+  symmetric difference 0.000); HalfB / HalfA_placed hidden. No overlap with any visible part.
+- Print: print/body_one_piece.stl (closed mesh, no self-intersections), body bottom on the bed. Unlike the halves it
+  needs supports in the side servo pockets. Old half STLs in cad/old-versions/print-2026-12-09-before-onepiece/.
+- Backups: cad/old-versions/spoide_center_body.before-onepiece.FCStd, spoide_assembly.before-onepiece.FCStd.

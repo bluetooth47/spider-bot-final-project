@@ -17,7 +17,7 @@ and its mirror image, so every leg part below is printed twice per robot.
 | leg_D_MidLegs.stl | 4 | flat; the same part on both sides |
 | horn_E.stl | 8 | inner face down; the same part on both sides. Print ONE and test it on a servo first (see below) |
 | servo_bar_A.stl, servo_bar_B.stl | 1 each | wall face down; the same shape, exported for each side |
-| body_halfA_rail.stl, body_halfB_rail.stl | 1 each | as exported (bottom on the bed); with the Ø6 hat cable groove since 2026-12-09 |
+| body_one_piece.stl | 1 | one piece since 2026-12-09 (was two halves); body bottom on the bed; needs supports in the side servo pockets; has the 6 servo-bar pilots |
 | abdomen3_bowl.stl, abdomen3_lid.stl, abdomen3_hourglass.stl | 1 each | the bowl needs full support under its roof as exported (review A6) |
 | hat_base.stl | 1 | glue face down, no supports. Glued flat on the body front (replaces the dome) |
 | hat_shell.stl | 1 | upright on its seat; supports under the brim curl and under the crown ceiling behind the back plate, or resin. Press fit on the base lips |
@@ -37,7 +37,7 @@ heights come from the CAD: plates 4.0 thick, 0.3 running gaps. Lengths marked "c
 | 8 (B-G) | B's outer cheek on G | M2.5 x 12 | 8 screws, 8 nuts, 16 washers, 8 sleeves 8.5 | B 4.0 + gap 0.3 + G 4.0 = 8.3 (G has a flat r 3.5 seat, 4.0 thick, round the hole); washer + sleeve 8.5 + washer + nut = 11.5 |
 | 9 (F-G) | F's outer cheek on G | M2.5 x 12 | 8 screws, 8 nuts, 16 washers, 8 sleeves 8.5 | F 4.0 + gap 0.3 + G 4.0 = 8.3, as joint 8 (G is spot-faced at 9 too) |
 | 2 (B on the servo bar) | B on the rail | M2.5 x 12, threaded into the rail's 2.2 pilot | 8 screws, 8 washers, 8 sleeves 4.5 | washer 0.5 + sleeve 4.5 (B 4.0 + gap 0.3 + 0.2) leaves 7.2 of thread in the plastic (no insert, no nut) |
-| Servo bar tabs | rail to body | M2.5 x 10 (check) | 6 (3 per rail) | tabs 4.5 thick, Ø2.8 clearance hole, Ø5.2 x 1.5 counterbore: the head clamps 3.0, leaving 7.0 of thread in the body (at least 12 of solid behind, at x 21.125 / 46.125 / 71.125, z 27). The 2.2 pilots in the body halves are NOT modelled: drill them. |
+| Servo bar tabs | rail to body | M2.5 x 10 (check) | 6 (3 per rail) | tabs 4.5 thick, Ø2.8 clearance hole, Ø5.2 x 1.5 counterbore: the head clamps 3.0, leaving 7.0 of thread in the body (at least 12 of solid behind, at x 21.125 / 46.125 / 71.125, z 27). The 2.2 x 8 pilots are modelled in the body (since 2026-12-09). |
 | 1 (servo shaft) | horn E on the servo | the servo's own screw | 8 | through the horn's 2.3 mm cap hole. A 4 x 1.5 head tops out 1.5 under F on all legs (the middle-leg F arm was rebuilt without its lip, 2026-12-09). Measure the real head: over 3.0 high touches F. |
 
 ## Totals per robot
